@@ -6,8 +6,8 @@ hero:
   text: "AI 工程實戰 × 韌體系統實驗室"
   tagline: "探索 AI Coding Agent、嵌入式韌體、BLE 藍牙、SELD 聲學定位與硬體密碼學的互動式技術知識庫。"
   image:
-    src: /logo.svg
-    alt: Aurora Engineering Lab Mascot
+    src: /mascot.jpg
+    alt: Aurora Engineering Lab Cockatiel Mascot
   actions:
     - theme: brand
       text: 進入 AI 韌體實戰講義
