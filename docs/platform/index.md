@@ -1,73 +1,104 @@
-# Aurora Engineering Lab 平台規劃與成本分析
+# Aurora Engineering Lab 平台技術工作流
 
-不用錢！VitePress 本身是完全免費、MIT 授權的開源框架。搭配 GitHub Pages，就能做到零成本架設專業教學網站。
-
-## 費用明細
+**Aurora Engineering Lab** 是一套以 **Docs-as-Code** 為核心的工程知識與互動教學平台，結合 **VitePress (Vue 3)**、**SVG 視覺化元件**、**GitHub Actions CI/CD** 與 **AI Agent 自動化內容管線**，實現零維運成本、可版本控制且持續進化的線上講義系統。
 
 <div class="aurora-kpi-grid">
   <div class="aurora-kpi-card">
-    <div class="aurora-kpi-label">基本教學網站預估每月營運成本</div>
-    <div class="aurora-kpi-value">NT$0</div>
-    <div class="aurora-kpi-sub">採用 GitHub 公開專案及免費託管方案</div>
+    <div class="aurora-kpi-label">靜態網站與互動框架</div>
+    <div class="aurora-kpi-value">VitePress + Vue 3</div>
+    <div class="aurora-kpi-sub">Markdown 內容與自訂互動元件無縫整合</div>
   </div>
   <div class="aurora-kpi-card">
-    <div class="aurora-kpi-label">技術架構</div>
-    <div class="aurora-kpi-value">VitePress + Vue 3</div>
-    <div class="aurora-kpi-sub">MIT 授權開源，Git Push 後自動部署</div>
+    <div class="aurora-kpi-label">自動化建置與發布</div>
+    <div class="aurora-kpi-value">GitHub Actions</div>
+    <div class="aurora-kpi-sub">Push 至 main 分支即自動編譯並發布 Pages</div>
+  </div>
+  <div class="aurora-kpi-card">
+    <div class="aurora-kpi-label">平台維運與託管成本</div>
+    <div class="aurora-kpi-value">NT$0</div>
+    <div class="aurora-kpi-sub">全靜態輸出 + HTTPS + 本機關鍵字搜尋</div>
   </div>
 </div>
 
-| 項目 | 費用 |
+## 平台端到端技術工作流
+
+<ArchitectureDiagram kind="platform-workflow" />
+
+整個平台的運作分成四個明確階段，從內容與程式碼來源一路自動化到線上發布：
+
+### 1. 內容撰寫與單一來源同步（Single Source of Truth）
+
+- **純文字 Markdown 管理**：所有講義、技術筆記與研究週報皆保存在 `docs/` 目錄，天然支援 Git Diff、分支審查與版本回滾。
+- **程式碼實作同步引用**：實戰範例專案獨立放在 `labs/wifi-driver-demo/`（含 `src/`、`tests/`、`Makefile`、`build.sh`、`AGENTS.md`），講義頁面透過 VitePress `<<<` 語法與 `::: code-group` 直接匯入，確保網頁呈現的程式碼永遠與可編譯專案一致。
+
+### 2. 互動式前端渲染與本機搜尋
+
+透過 `docs/.vitepress/theme/` 註冊全域 Vue 3 元件，讓靜態網頁具備完整教學互動能力，同時不依賴後端伺服器或資料庫：
+
+| 全域元件 | 技術實作與用途 |
 | --- | --- |
-| VitePress | 免費 |
-| Node.js | 免費 |
-| Vue 3 | 免費 |
-| VS Code | 免費 |
-| GitHub 公開 Repository | 免費 |
-| GitHub Pages 網站託管 | 免費 |
-| GitHub Actions 公開專案部署 | 免費 |
-| HTTPS 安全憑證 | 免費 |
-| SVG 精緻圖表 | 免費 |
-| 互動式教學元件 | 免費 |
-| 自訂網域（非必要） | 約 NT$300～1,000／年 |
+| `ArchitectureDiagram.vue` | 響應式純 SVG 圖表，使用 CSS 變數自動適配深色／淺色主題 |
+| `PromptCard.vue` | 一鍵複製 Prompt 與訊息範本卡片，含狀態回饋 |
+| `InteractiveChecklist.vue` | `0/N` 進度條與核取清單，透過瀏覽器 `localStorage` 持久化記錄進度 |
+| `TestDemoCompare.vue` | 互動切換 `BEFORE FIX` / `AFTER FIX` 測試終端機輸出 |
 
-## 免費版可以做到什麼？
+另外透過 `docs/.vitepress/config.mts` 啟用 VitePress 內建 `local` 搜尋索引，使用者不需外接 Algolia 即可全站搜尋中文與程式碼關鍵字。
 
-- 無限新增教學章節（受 GitHub 儲存及服務限制）。
-- 精緻的 SVG 架構圖，不會像 HackMD 那樣跑版。
-- 互動式圖表、課程進度條（本網站已內建 `0/8` 與 `0/9` 互動進度元件）。
-- 一鍵複製程式碼及 Prompt。
-- 深淺色主題切換。
-- 手機、平板、電腦自適應。
-- 全站關鍵字搜尋。
-- Git Push 後自動更新網站（已配置 `.github/workflows/deploy.yml`）。
+### 3. Git Push 自動部署流水線（CI/CD）
 
-## 跟 HackMD 最大的差別
+專案根目錄的 `.github/workflows/deploy.yml` 定義了完整的自動化建置流程：
 
-| 功能 | HackMD | VitePress |
-| --- | --- | --- |
-| 線上直接編輯 | ✅ | 需透過 Git 或編輯器 |
-| 自訂 CSS | 有限 | ✅ |
-| 自訂互動元件 | 有限 | ✅ |
-| 圖表排版自由度 | 較低 | 極高 |
-| 專屬品牌設計 | 有限 | ✅ |
-| 自動部署 | 不需要 | ✅ |
-| 免費架站 | ✅ | ✅ |
+1. 開發者或 AI Agent 將修改推入 `main` 分支（或手動觸發 `workflow_dispatch`）。
+2. GitHub Actions 在 `ubuntu-latest` 環境中安裝 Node.js 22 並執行 `npm ci`。
+3. `config.mts` 會依 `GITHUB_REPOSITORY` 環境變數自動推導 GitHub Pages 的 `base` 路徑（例如 `/aurora_engineering_lab/`），而本機預覽則維持 `/`。
+4. 執行 `npm run docs:build` 輸出靜態檔案至 `docs/.vitepress/dist`，再透過 `actions/upload-pages-artifact` 與 `actions/deploy-pages` 自動發布至 HTTPS 網站。
 
-::: warning 注意事項
-免費 GitHub Pages 方案通常是公開網站。如果未來你想做付費課程、會員登入、學員專屬教材，就需要額外的身分驗證與存取控制機制。
-:::
+### 4. AI 協作與自動化內容擴充
 
-## 工作流建議：VitePress ＋ GitHub Pages ＋ Codex
+本平台刻意將版面配置與日常內容分離，讓 AI 可以安全參與維護：
 
-將網站建構成自己的教學平台 **Aurora Engineering Lab**，持續擴充六大專欄：
+- **一般內容更新**：只要修改或新增 `docs/platform/` 下的 Markdown（例如每日將 `## YYYY-MM-DD｜主題` 寫入 `docs/platform/ai-daily.md`），完全不需更動 `config.mts` 即可自動顯示右側目錄並上線。
+- **外部自動化串接**：可搭配 Codex、n8n 或 Gmail + Google Apps Script 呼叫 GitHub REST API，將每日 AI 知識日報自動提交至 `main` 分支，觸發網站自動更新。
 
-1. **AI 工程實戰教學** — 以 [進階 AI 韌體工程實戰講義](/courses/firmware-ai-workflow/) 作為首發課程範本
-2. **[韌體開發技術筆記](/platform/firmware-notes)** — C 語言、狀態機、Build Script 與實機驗證經驗
-3. **[Edge AI 研究週報](/platform/edge-ai-weekly)** — Edge 模型與嵌入式工程前沿追蹤
-4. **[AI 技術知識日報](/platform/ai-daily)** — 每日 Prompt 與 Agent 工作流摘錄
-5. **[課前準備與教學策略](/courses/firmware-ai-workflow/05-prep-and-strategy)** — 課前環境檢查、確認訊息與實戰導入架構
-6. **[個人技術作品集](/platform/portfolio)** — 專案成果與工程自動化實績展示
+---
 
-未來只要透過 Codex 或 Antigravity 新增 Markdown 章節、設計 SVG 圖表並 `git push`，GitHub Actions 就會自動完成建置與網站更新。
+## 儲存庫技術結構一覽
 
+```text
+aurora_engineering_lab/
+├── .github/workflows/deploy.yml       # GitHub Pages 自動建置與部署工作流
+├── docs/
+│   ├── index.md                       # 平台首頁 (Hero + 功能入口)
+│   ├── .vitepress/
+│   │   ├── config.mts                 # 導覽列、側邊欄、搜尋與動態 base 設定
+│   │   └── theme/
+│   │       ├── index.ts               # 全域元件註冊
+│   │       ├── custom.css             # 淺色 / 深色主題色票與版面樣式
+│   │       └── components/            # Vue 3 互動元件與 SVG 圖表
+│   ├── courses/firmware-ai-workflow/  # 進階 AI 韌體工程實戰講義 (01–16)
+│   └── platform/                      # 本頁工作流與四大知識專欄
+└── labs/wifi-driver-demo/             # 獨立 C 語言除錯演練專案
+```
+
+## 本機開發與部署指令
+
+```powershell
+# 啟動本機即時預覽伺服器
+npm run docs:dev
+
+# 執行靜態建置與連結驗證
+npm run docs:build
+
+# 推送至 GitHub 觸發自動部署
+git add .
+git commit -m "Update platform content"
+git push
+```
+
+## 平台專欄與課程入口
+
+1. **[進階 AI 韌體工程實戰講義](/courses/firmware-ai-workflow/)** — AI Agent × 韌體開發 × 遠端編譯 × 自動 Debug 實戰課程
+2. **[韌體開發技術筆記](/platform/firmware-notes)** — 狀態機防呆、Build Script `pipefail` 與實機驗證界線
+3. **[Edge AI 研究週報](/platform/edge-ai-weekly)** — 邊緣端推論與嵌入式系統結合 AI Agent 追蹤
+4. **[AI 技術知識日報](/platform/ai-daily)** — 日常可複用的 Prompt 與工程工作流模式
+5. **[個人技術作品集](/platform/portfolio)** — 自動化工程實績與履歷亮點整理

@@ -13,7 +13,7 @@ hero:
       text: 進入 AI 韌體實戰講義
       link: /courses/firmware-ai-workflow/
     - theme: alt
-      text: 查看平台架構與費用明細
+      text: 查看平台技術工作流
       link: /platform/
 
 features:

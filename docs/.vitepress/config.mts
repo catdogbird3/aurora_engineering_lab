@@ -26,7 +26,7 @@ export default defineConfig({
       {
         text: '平台專欄',
         items: [
-          { text: '平台架構與費用規劃', link: '/platform/' },
+          { text: '平台技術工作流', link: '/platform/' },
           { text: '韌體開發技術筆記', link: '/platform/firmware-notes' },
           { text: 'Edge AI 研究週報', link: '/platform/edge-ai-weekly' },
           { text: 'AI 技術知識日報', link: '/platform/ai-daily' },
@@ -50,9 +50,9 @@ export default defineConfig({
       ],
       '/platform/': [
         {
-          text: 'Aurora Engineering Lab 平台',
+          text: 'Aurora Engineering Lab 平台工作流',
           items: [
-            { text: '平台架構與零成本規劃', link: '/platform/' },
+            { text: '平台技術工作流與架構', link: '/platform/' },
             { text: '韌體開發技術筆記', link: '/platform/firmware-notes' },
             { text: 'Edge AI 研究週報', link: '/platform/edge-ai-weekly' },
             { text: 'AI 技術知識日報', link: '/platform/ai-daily' },

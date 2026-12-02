@@ -1,6 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-  kind: 'system' | 'state-machine' | 'delivery' | 'maturity'
+  kind: 'system' | 'state-machine' | 'delivery' | 'maturity' | 'platform-workflow'
 }>()
 </script>
 
@@ -174,6 +174,75 @@ defineProps<{
         />
       </g>
       <text x="460" y="188" text-anchor="middle" class="svg-sub">完整交付包應包含 firmware.bin、firmware.bin.sha256、build.log、test_report.txt、version.txt 與 CHANGELOG.md</text>
+    </svg>
+
+    <!-- 5. Platform Technical Workflow -->
+    <svg
+      v-else-if="kind === 'platform-workflow'"
+      viewBox="0 0 920 310"
+      role="img"
+      aria-label="Aurora Engineering Lab 平台技術工作流架構圖"
+      class="aurora-svg"
+    >
+      <defs>
+        <marker id="pw-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0ea5e9" />
+        </marker>
+        <marker id="pw-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+        </marker>
+      </defs>
+
+      <!-- Step 1: Authoring -->
+      <rect x="16" y="28" width="200" height="196" rx="14" class="svg-box" />
+      <text x="116" y="56" text-anchor="middle" class="svg-tag">1. 內容與程式來源</text>
+      <text x="116" y="82" text-anchor="middle" class="svg-title">Markdown + Labs</text>
+      <rect x="34" y="102" width="164" height="32" rx="8" class="svg-pill" />
+      <text x="116" y="122" text-anchor="middle" class="svg-pill-text">docs/ 講義與專欄</text>
+      <rect x="34" y="142" width="164" height="32" rx="8" class="svg-pill" />
+      <text x="116" y="162" text-anchor="middle" class="svg-pill-text">labs/ 實戰 C 原始碼</text>
+      <text x="116" y="200" text-anchor="middle" class="svg-sub">&lt;&lt;&lt; 單一來源同步引用</text>
+
+      <line x1="218" y1="126" x2="250" y2="126" stroke="#0ea5e9" stroke-width="2.5" marker-end="url(#pw-sky)" />
+
+      <!-- Step 2: VitePress Build -->
+      <rect x="254" y="28" width="204" height="196" rx="14" class="svg-box" />
+      <text x="356" y="56" text-anchor="middle" class="svg-tag">2. 互動前端與建置</text>
+      <text x="356" y="82" text-anchor="middle" class="svg-title">VitePress + Vue 3</text>
+      <rect x="272" y="102" width="168" height="32" rx="8" class="svg-pill" />
+      <text x="356" y="122" text-anchor="middle" class="svg-pill-text">SVG 圖表 / 互動元件</text>
+      <rect x="272" y="142" width="168" height="32" rx="8" class="svg-pill" />
+      <text x="356" y="162" text-anchor="middle" class="svg-pill-text">全站本機關鍵字搜尋</text>
+      <text x="356" y="200" text-anchor="middle" class="svg-sub">localStorage 記憶學習進度</text>
+
+      <line x1="460" y1="126" x2="492" y2="126" stroke="#0ea5e9" stroke-width="2.5" marker-end="url(#pw-sky)" />
+
+      <!-- Step 3: GitHub Actions CI/CD -->
+      <rect x="496" y="28" width="204" height="196" rx="14" class="svg-box-highlight" />
+      <text x="598" y="56" text-anchor="middle" class="svg-tag">3. CI/CD 自動部署</text>
+      <text x="598" y="82" text-anchor="middle" class="svg-title">GitHub Actions</text>
+      <rect x="514" y="102" width="168" height="32" rx="8" class="svg-pill" />
+      <text x="598" y="122" text-anchor="middle" class="svg-pill-text">git push main 觸發</text>
+      <rect x="514" y="142" width="168" height="32" rx="8" class="svg-pill" />
+      <text x="598" y="162" text-anchor="middle" class="svg-pill-text">npm ci &amp; docs:build</text>
+      <text x="598" y="200" text-anchor="middle" class="svg-sub">自動偵測 Pages base 路徑</text>
+
+      <line x1="702" y1="126" x2="734" y2="126" stroke="#10b981" stroke-width="2.5" marker-end="url(#pw-emerald)" />
+
+      <!-- Step 4: Hosting & Automation -->
+      <rect x="738" y="28" width="166" height="196" rx="14" class="svg-box" />
+      <text x="821" y="56" text-anchor="middle" class="svg-tag">4. 線上網站與擴充</text>
+      <text x="821" y="82" text-anchor="middle" class="svg-title">GitHub Pages</text>
+      <rect x="754" y="102" width="134" height="32" rx="8" class="svg-fix-pill" />
+      <text x="821" y="122" text-anchor="middle" class="svg-fix-text">HTTPS 全球發布</text>
+      <rect x="754" y="142" width="134" height="32" rx="8" class="svg-pill" />
+      <text x="821" y="162" text-anchor="middle" class="svg-pill-text">AI 日報自動同步</text>
+      <text x="821" y="200" text-anchor="middle" class="svg-sub">零伺服器維運成本</text>
+
+      <!-- Bottom Strip -->
+      <rect x="16" y="242" width="888" height="50" rx="10" class="svg-note-bg" />
+      <text x="460" y="264" text-anchor="middle" class="svg-note-title">Git-Driven Documentation &amp; AI Automation Pipeline</text>
+      <text x="460" y="282" text-anchor="middle" class="svg-sub">人工撰寫、Codex 協作或 Gmail Apps Script 呼叫 GitHub API 寫入 Markdown → 自動編譯成靜態網站並上線</text>
     </svg>
 
     <!-- 4. AI Maturity Levels -->
