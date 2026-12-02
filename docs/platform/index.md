@@ -80,19 +80,19 @@ aurora_engineering_lab/
 └── labs/wifi-driver-demo/             # 獨立 C 語言除錯演練專案
 ```
 
-## 本機開發與部署指令
+## 本機開發、內容管理與部署指令
+
+本平台採用資料夾自動掃描（`docs/.vitepress/sidebar-builder.mts`），並內建 **Aurora Content Studio** 本機網頁管理台，可直接透過介面**新增資料夾、移動文章、建立新文章並自動同步目錄與小箭頭**：
 
 ```powershell
+# 啟動本機「資料夾與文章管理台」 (http://127.0.0.1:5174)
+npm run studio
+
 # 啟動本機即時預覽伺服器
 npm run docs:dev
 
 # 執行靜態建置與連結驗證
 npm run docs:build
-
-# 推送至 GitHub 觸發自動部署
-git add .
-git commit -m "Update platform content"
-git push
 ```
 
 ## 平台專欄與課程入口

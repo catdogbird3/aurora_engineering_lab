@@ -8,10 +8,10 @@
 
 ## 自動化工具與實作案例
 
-- [打造 PC Tool 測試系統介面 (HTML)](/platform/dev-tools/case-html-pc-test-tool)
-- [Gmail 支出記錄自動化](/platform/dev-tools/case-gmail-expense-tracker)
-- [自動化 Google 表單訂飲料](/platform/dev-tools/case-auto-drink-order)
-- [用 Python 壓縮圖片](/platform/dev-tools/case-python-image-compress)
-- [基於 FPGA 之 Crystal-Kyber 演算法實現](/platform/edge-ai/fpga-crystal-kyber)
+- [打造 PC Tool 測試系統介面 (HTML)](/platform/dev-tools/04-automation-cases/case-html-pc-test-tool)
+- [Gmail 支出記錄自動化](/platform/dev-tools/04-automation-cases/case-gmail-expense-tracker)
+- [自動化 Google 表單訂飲料](/platform/dev-tools/04-automation-cases/case-auto-drink-order)
+- [用 Python 壓縮圖片](/platform/dev-tools/04-automation-cases/case-python-image-compress)
+- [基於 FPGA 之 Crystal-Kyber 演算法實現](/platform/edge-ai/03-crypto-fpga-kyber/fpga-crystal-kyber)
 
 > 查看如何將實戰成果轉化為履歷文字：[15｜如何轉化成履歷競爭力](/courses/firmware-ai-workflow/04-git-maturity-career)
