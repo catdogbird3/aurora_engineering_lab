@@ -252,7 +252,7 @@ function rollRandomNote() {
 
 .kawaii-pill.active {
   border-color: var(--vp-c-brand-1);
-  background: linear-gradient(135deg, rgba(244, 114, 182, 0.22), rgba(167, 139, 250, 0.22));
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(45, 212, 191, 0.22));
   color: var(--vp-c-brand-1);
 }
 
@@ -290,12 +290,12 @@ function rollRandomNote() {
   padding: 9px 18px;
   border-radius: 999px;
   border: none;
-  background: linear-gradient(135deg, #ec4899, #a78bfa);
+  background: linear-gradient(135deg, #0ea5e9, #14b8a6);
   color: #ffffff;
   font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 8px 18px -6px rgba(236, 72, 153, 0.45);
+  box-shadow: 0 8px 18px -6px rgba(20, 184, 166, 0.45);
   transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -314,7 +314,7 @@ function rollRandomNote() {
 .kawaii-kpi-link:hover {
   transform: translateY(-5px);
   border-color: var(--vp-c-brand-1);
-  box-shadow: 0 14px 28px -10px rgba(244, 114, 182, 0.35);
+  box-shadow: 0 14px 28px -10px rgba(20, 184, 166, 0.35);
 }
 </style>
 

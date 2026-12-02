@@ -1,55 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
   <defs>
-    <linearGradient id="kawaiiBg" x1="12" y1="116" x2="116" y2="12" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fff0f6" />
-      <stop offset="50%" stop-color="#f3e8ff" />
-      <stop offset="100%" stop-color="#e0f7fa" />
+    <linearGradient id="macaronBg" x1="12" y1="116" x2="116" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f7fa" />
+      <stop offset="50%" stop-color="#d1fae5" />
+      <stop offset="100%" stop-color="#e0f2fe" />
     </linearGradient>
-    <linearGradient id="kawaiiBorder" x1="10" y1="10" x2="118" y2="118" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f472b6" />
-      <stop offset="50%" stop-color="#a78bfa" />
+    <linearGradient id="macaronBorder" x1="10" y1="10" x2="118" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#2dd4bf" />
       <stop offset="100%" stop-color="#34d399" />
     </linearGradient>
     <linearGradient id="kittyBody" x1="34" y1="36" x2="94" y2="104" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="100%" stop-color="#fff5f9" />
+      <stop offset="100%" stop-color="#f0fdfa" />
     </linearGradient>
   </defs>
 
   <!-- Rounded Badge -->
-  <rect x="8" y="8" width="112" height="112" rx="34" fill="url(#kawaiiBg)" stroke="url(#kawaiiBorder)" stroke-width="4" />
+  <rect x="8" y="8" width="112" height="112" rx="34" fill="url(#macaronBg)" stroke="url(#macaronBorder)" stroke-width="4" />
 
   <!-- Twinkling Stars -->
-  <path d="M25 32L27 26L29 32L35 34L29 36L27 42L25 36L19 34Z" fill="#f472b6" />
-  <path d="M101 26L102.5 21.5L104 26L108.5 27.5L104 29L102.5 33.5L101 29L96.5 27.5Z" fill="#34d399" />
-  <circle cx="102" cy="96" r="3.5" fill="#a78bfa" />
-  <circle cx="24" cy="92" r="3" fill="#38bdf8" />
+  <path d="M25 32L27 26L29 32L35 34L29 36L27 42L25 36L19 34Z" fill="#38bdf8" />
+  <path d="M101 26L102.5 21.5L104 26L108.5 27.5L104 29L102.5 33.5L101 29L96.5 27.5Z" fill="#14b8a6" />
+  <circle cx="102" cy="96" r="3.5" fill="#34d399" />
+  <circle cx="24" cy="92" r="3" fill="#7dd3fc" />
 
   <!-- Cute Cat Ears + Face -->
-  <path d="M32 62C32 45 45 36 64 36C83 36 96 45 96 62V82C96 96 82 104 64 104C46 104 32 96 32 82Z" fill="url(#kittyBody)" stroke="#f472b6" stroke-width="3.2" />
-  <path d="M33 56L29 28L52 40" fill="url(#kittyBody)" stroke="#f472b6" stroke-width="3.2" stroke-linejoin="round" />
-  <path d="M95 56L99 28L76 40" fill="url(#kittyBody)" stroke="#f472b6" stroke-width="3.2" stroke-linejoin="round" />
+  <path d="M32 62C32 45 45 36 64 36C83 36 96 45 96 62V82C96 96 82 104 64 104C46 104 32 96 32 82Z" fill="url(#kittyBody)" stroke="#14b8a6" stroke-width="3.2" />
+  <path d="M33 56L29 28L52 40" fill="url(#kittyBody)" stroke="#14b8a6" stroke-width="3.2" stroke-linejoin="round" />
+  <path d="M95 56L99 28L76 40" fill="url(#kittyBody)" stroke="#14b8a6" stroke-width="3.2" stroke-linejoin="round" />
 
-  <!-- Inner Pink Ears -->
-  <path d="M36 49L34 34L47 41Z" fill="#fbcfe8" />
-  <path d="M92 49L94 34L81 41Z" fill="#fbcfe8" />
+  <!-- Inner Sky-Mint Ears -->
+  <path d="M36 49L34 34L47 41Z" fill="#a5f3fc" />
+  <path d="M92 49L94 34L81 41Z" fill="#a5f3fc" />
 
   <!-- Kawaii Eyes & Glossy Highlights -->
-  <circle cx="49" cy="67" r="5.5" fill="#3b2d54" />
-  <circle cx="79" cy="67" r="5.5" fill="#3b2d54" />
+  <circle cx="49" cy="67" r="5.5" fill="#134e4a" />
+  <circle cx="79" cy="67" r="5.5" fill="#134e4a" />
   <circle cx="47" cy="65" r="2" fill="#ffffff" />
   <circle cx="77" cy="65" r="2" fill="#ffffff" />
 
-  <!-- Rosy Blush Cheeks -->
-  <ellipse cx="41" cy="76" rx="6" ry="3.5" fill="#fda4af" fill-opacity="0.7" />
-  <ellipse cx="87" cy="76" rx="6" ry="3.5" fill="#fda4af" fill-opacity="0.7" />
+  <!-- Warm Peach Blush Cheeks -->
+  <ellipse cx="41" cy="76" rx="6" ry="3.5" fill="#fda4af" fill-opacity="0.65" />
+  <ellipse cx="87" cy="76" rx="6" ry="3.5" fill="#fda4af" fill-opacity="0.65" />
 
   <!-- Cute Nose & Smile -->
-  <ellipse cx="64" cy="72" rx="2.6" ry="2" fill="#f472b6" />
-  <path d="M58 77C60 80 63 80 64 76C65 80 68 80 70 77" stroke="#3b2d54" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse cx="64" cy="72" rx="2.6" ry="2" fill="#14b8a6" />
+  <path d="M58 77C60 80 63 80 64 76C65 80 68 80 70 77" stroke="#134e4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
 
-  <!-- Mint Aurora Ribbon Bow -->
-  <path d="M56 98L48 93V103Z" fill="#34d399" />
-  <path d="M72 98L80 93V103Z" fill="#34d399" />
-  <circle cx="64" cy="98" r="4" fill="#a78bfa" />
+  <!-- Macaron Sky & Mint Ribbon Bow -->
+  <path d="M56 98L48 93V103Z" fill="#38bdf8" />
+  <path d="M72 98L80 93V103Z" fill="#38bdf8" />
+  <circle cx="64" cy="98" r="4" fill="#2dd4bf" />
 </svg>
