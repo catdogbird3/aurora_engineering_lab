@@ -3,17 +3,17 @@ layout: home
 
 hero:
   name: "Aurora Engineering Lab"
-  text: "可愛又實戰的 AI × 韌體小宇宙 🌸"
-  tagline: "陪你一起玩轉 AI Coding Agent、嵌入式韌體、BLE 藍牙、SELD 聽聲辨位與 FPGA 密碼學的互動式技術樂園 ✨"
+  text: "AI 工程實戰 × 韌體系統實驗室"
+  tagline: "探索 AI Coding Agent、嵌入式韌體、BLE 藍牙、SELD 聲學定位與硬體密碼學的互動式技術知識庫。"
   image:
     src: /logo.svg
     alt: Aurora Engineering Lab Mascot
   actions:
     - theme: brand
-      text: 🚀 進入 AI 韌體實戰講義
+      text: 進入 AI 韌體實戰講義
       link: /courses/firmware-ai-workflow/
     - theme: alt
-      text: 🧁 探索知識庫與工作流
+      text: 探索知識庫與工作流
       link: /platform/
 
 features:
@@ -43,7 +43,7 @@ features:
     link: /platform/ai-daily
 ---
 
-## 互動式知識專區探索 🍡
+## 互動式知識專區探索
 
 點選上方標籤可以即時篩選專區，每張卡片與底部進度卡都可以直接點擊互動：
 
