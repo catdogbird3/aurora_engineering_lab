@@ -55,7 +55,7 @@ const zones: ZoneCard[] = [
     category: 'ai',
     tag: 'FPGA / PQC',
     emoji: '🔐',
-    count: '6 篇',
+    count: '5 篇',
     title: 'Crystal-Kyber 密碼學專區',
     desc: 'FPGA 實現、FFT vs NTT 效能剖析、HMAC 安全性與 Mermaid 泳道加解密流程圖。',
     href: '/platform/edge-ai/03-crypto-fpga-kyber/',

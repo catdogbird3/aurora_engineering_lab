@@ -1,4 +1,6 @@
-# 第 21 章｜新唐 Nuvoton 官方教學｜從零到 Endpoint AI
+# Part 4｜Edge AI 實戰：新唐 Nuvoton 路線
+
+## 4.1｜新唐 Nuvoton 官方教學｜從零到 Endpoint AI
 
 ::: info 來源說明
 本文由 HackMD 公開筆記彙整收錄（原文 ID：`Tfc3qikYSwaWtlRwHI-Law`）。
@@ -12,7 +14,7 @@
 > 會基本 C、想做感測 AI：NuMaker-IoT-M467 → NuEdgeWise／TFLite Micro → 感測器分類。
 > 熟悉嵌入式、想學 NPU：NuMaker-X-M55M1D → NuML Studio → M55M1 上板推論。
 
-## 先收藏這 6 個官方入口
+### 先收藏這 6 個官方入口
 
 | **資源**                         | **可學到什麼**                                    | **如何使用**                   |
 |----------------------------------|---------------------------------------------------|--------------------------------|
@@ -28,7 +30,7 @@
 > Level 1 是可持續使用的教學影片與範例；2024 年 Level 2 AI Workshop 屬於活動檔案（2024/07/10）。
 > 教材可參考，但開課日期、名額、板子借用、講義下載權限要以官方最新頁面為準。
 
-## 新唐工具名稱一次分清楚
+### 新唐工具名稱一次分清楚
 
 - BSP／Sample Code：硬體周邊操作程式（先搞定 GPIO、UART、Timer、ADC）。
 
@@ -40,7 +42,7 @@
 
 - Ethos-U55 NPU：M55M1 晶片的硬體加速單元；不是所有 NuMicro 板子都有 NPU。
 
-# 第 22 章｜新唐開發板選購｜照課程選，比看規格有效
+## 4.2｜新唐開發板選購｜照課程選，比看規格有效
 
 *先決定要學韌體基礎、感測器 TinyML，還是搭 NPU 的視覺／語音。*
 
@@ -54,7 +56,7 @@
 
 上表是「可學到什麼」的定位，不表示每塊板子都含相機、螢幕、麥克風或所有感測器；配件、介面、SDK 與範例都要逐項核對。未查核實際報價，因此不將猜測價格寫入選購表。
 
-## 買哪塊？一張決策表
+### 買哪塊？一張決策表
 
 > 1\. 沒碰過嵌入式／C：先只看 Level 1 影片；確認喜歡後選 M032SE（官方 Workshop 有直接推薦）。
 >
@@ -71,7 +73,7 @@
 > □ 官方影片用的是不是同一塊板　□ 感測器／相機／麥克風是否需外接
 > □ 文件下載權限及工具授權　□ 是否有適用範例與常見問題紀錄
 
-## 英飛凌 vs 新唐：兩條路線怎麼選？
+### 英飛凌 vs 新唐：兩條路線怎麼選？
 
 | **你的第一個目標** | **英飛凌方向**                  | **新唐方向**                  |
 |--------------------|---------------------------------|-------------------------------|
@@ -80,11 +82,11 @@
 | 進階 MCU AI        | PSOC Edge E84 與工具鏈          | M55M1＋NuML Studio／Ethos-U55 |
 | 主要考量           | 先有清楚 Lab／BSP／感測器支援   | 先有清楚 Lab／BSP／感測器支援 |
 
-# 第 23 章｜新唐動手做 Lab｜從周邊控制做到 NPU 推論
+## 4.3｜新唐動手做 Lab｜從周邊控制做到 NPU 推論
 
 *每一關都有「輸入、步驟、驗收」。先確認官方範例相容，再自行加功能。*
 
-## Lab N1｜GPIO 呼吸燈（M032SE，Level 1）
+### Lab N1｜GPIO 呼吸燈（M032SE，Level 1）
 
 > 1\. 準備：選 M032SE（或該 Level 1 影片實際示範的支援板）、USB 連線、官方 BSP、編譯／燒錄工具；依原廠教學確認板上 LED 管腳與有效電位。
 >
@@ -99,7 +101,7 @@
 > 先查：板型／BSP 版本、LED pinmux、active high/low、USB 供電、PWM channel、設定腳是否被其他模組占用。
 > 不要直接複製網路上其他 NuMicro 型號的 pin 定義。
 
-## Lab N2｜UART 可變長封包＋ADC（Level 1）
+### Lab N2｜UART 可變長封包＋ADC（Level 1）
 
 > 1\. 先跑 UART Sample Code：用終端機發送不同長度字串，確認 timeout 收包機制，記錄鮑率和緩衝區長度。
 >
@@ -113,7 +115,7 @@
 >
 > 官方 UART timeout 與 ADC bandgap 影片使用特定系列／設定；移植其他開發板時請逐項檢查 ADC 參考電壓、硬體通道、時脈與 API 差異。
 
-## Lab N3｜M467 感測器手勢分類（2024 教材路線）
+### Lab N3｜M467 感測器手勢分類（2024 教材路線）
 
 > 1\. 先看 2024 Level 2 AI Workshop 講義：NuMaker-IoT-M467、G-Sensor 與 TensorFlow Lite 手勢辨識課程大綱。
 >
@@ -125,11 +127,11 @@
 >
 > 5\. 驗收：有混淆矩陣、成功／失敗 log，以及模型大小與 RAM／推論延遲的實測紀錄。
 
-# 第 24 章｜NuML Studio｜新唐 2026 Endpoint AI 工具上手
+## 4.4｜NuML Studio｜新唐 2026 Endpoint AI 工具上手
 
 *官方 2026/05/13 公告：從資料採集、轉換到 AI 專案產生的 GUI 工作流程。*
 
-## Lab N4｜M55M1：做一次可量測的板上模型
+### Lab N4｜M55M1：做一次可量測的板上模型
 
 > 1\. 先看 NuML Studio 官方教學影片和 M55M1 Board 文件；確認 NuML Studio、工具鏈、板版次與韌體的相容性。
 >
@@ -148,7 +150,7 @@
 > M467 舊版工作坊較常看到 NuEdgeWise；NuML Studio 是 2026 年發布的新一代 GUI 流程。
 > 不同系列與不同版本的模型轉換、TFLite Micro／NPU 支援可能不一樣；「能匯入模型」不代表所有算子都可在 NPU 上加速。
 
-## 四種最常見的 Edge AI 卡關
+### 四種最常見的 Edge AI 卡關
 
 | **症狀**           | **排查方向**                                         |
 |--------------------|------------------------------------------------------|
@@ -157,7 +159,7 @@
 | 電腦準、板上不準   | 裝置感測器差異、環境噪音、資料洩漏、推論前處理不一致 |
 | 沒看到 NPU 加速    | NPU 支援算子／編譯與執行設定、是否回退 CPU           |
 
-## 新唐官方資源｜可點擊網址
+### 新唐官方資源｜可點擊網址
 
 **• 官方 Level 1 中文教學播放清單  
 ** [https://www.nuvoton.com/support/video-zone/playlist/youtube-PL-PL0M6qIz4YrQ0rQsbNkfPQqJuni76b-5yQ/?listId=youtube-PL-PL0M6qIz4YrQ0rQsbNkfPQqJuni76b-5yQ](https://www.nuvoton.com/support/video-zone/playlist/youtube-PL-PL0M6qIz4YrQ0rQsbNkfPQqJuni76b-5yQ/?listId=youtube-PL-PL0M6qIz4YrQ0rQsbNkfPQqJuni76b-5yQ)

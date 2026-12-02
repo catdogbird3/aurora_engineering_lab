@@ -1,4 +1,4 @@
-# 第 31 章｜OpenMV AE3：Alif 雙 NPU 視覺開發板 × OpenMV IDE 實戰
+# Part 5｜Edge AI 實戰：OpenMV AE3 雙 NPU
 
 ::: info 來源說明
 本文由 HackMD 公開筆記彙整收錄（原文 ID：`Gm-SapSDS4qEfo6em4gQAw`）。
@@ -8,7 +8,7 @@
 
 ![OpenMV AE3 正面實物（圖片來源：OpenMV 官方）](https://openmv.io/cdn/shop/files/ae3-front-v6_1000x.jpg?v=1770061369)
 
-## 31.1 它到底是什麼？使用哪家 IC？
+## 5.1｜它到底是什麼？使用哪家 IC？
 
 **OpenMV 是開發板／韌體／IDE 生態系統；Alif Semiconductor 才是 AE3 主控晶片的製造商。** OpenMV AE3 不是採用新唐或英飛凌作為主控，而是使用 **Alif Semiconductor 的 Ensemble E3 SoC**。OpenMV 官方提供的核心處理器資料表列出型號 **AE302F80F55D5AE**。
 
@@ -31,7 +31,7 @@
 
 **官方查證：** [OpenMV AE3 產品頁／原理圖與資料表](https://openmv.io/products/openmv-ae3)｜[OpenMV AE3 繁體中文硬體與 API 快速參考](https://docs.openmv.io/v5.0.1/zh_TW/openmvcam/quickref/openmv-ae3.html)｜[Alif Ensemble E3 產品規格](https://alifsemi.com/ensemble-e3-series/)。
 
-## 31.2 OpenMV IDE 是它自己的嗎？可以做哪些事情？
+## 5.2｜OpenMV IDE 是它自己的嗎？可以做哪些事情？
 
 **是。OpenMV 有專門的 OpenMV IDE，基於 Qt Creator 編輯器核心，為 OpenMV Cam 的 MicroPython 與機器視覺除錯量身設計。** 這是本機電腦上的 IDE，程式執行通常是在 AE3 開發板，而不是在 PC 上跑一個完整模擬器。
 
@@ -49,14 +49,14 @@
 
 官方下載：[OpenMV IDE（Windows／macOS／Linux）](https://openmv.io/pages/download)；官方教學：[OpenMV IDE 全功能介紹](https://docs.openmv.io/v5.0.1/openmvcam/tutorial/tools/ide/index.html)；官方專案原始碼：[OpenMV GitHub](https://github.com/openmv/openmv)。
 
-## 31.3 30 分鐘第一次上板：不必先會訓練 AI
+## 5.3｜30 分鐘第一次上板：不必先會訓練 AI
 
 1. 準備 **OpenMV AE3**、可傳資料的 USB-C 線、Windows／macOS／Linux 電腦。先別接 5 V UART 或外部電源。
 2. 從上方 OpenMV 下載頁安裝相對應的 IDE；用 USB-C 接上板子；按 IDE 的 **Connect**（插頭圖示），如有韌體更新提示，先閱讀版本與風險再進行。
 3. 進入 **File → Examples**，選擇適用目前板子／韌體版本的相機或 AI 範例。按 **Run**（綠色箭頭），從 Frame Buffer 和 Serial Terminal 確認輸出。
 4. 接著跑以下兩個簡單 Lab。範例採用 OpenMV 2026 年新版 `machine`／`csi` API；若手上韌體較舊，請依 IDE 內建相容範例調整。
 
-### Lab A：控制 RGB LED（約 5 分鐘）
+#### Lab A：控制 RGB LED（約 5 分鐘）
 
 ```python
 # OpenMV AE3 / MicroPython
@@ -74,7 +74,7 @@ print("LED lab done")
 
 **驗收：**綠色 LED 閃爍 5 次，Serial Terminal 顯示 `LED lab done`。若失敗，檢查是否連到正確裝置及韌體 API 是否與範例一致。
 
-### Lab B：相機即時取像（約 10 分鐘）
+#### Lab B：相機即時取像（約 10 分鐘）
 
 ```python
 # OpenMV AE3 / MicroPython：只取像，不需要下載額外模型
@@ -95,13 +95,13 @@ while True:
 
 **驗收：**Frame Buffer 有即時畫面；Serial Terminal 有畫面尺寸與 FPS。影像速度與 USB 畫面更新不同，量測 FPS 要先固定光線、解析度及執行版本。
 
-### Lab C：用板上的模型跑 AI（約 15 分鐘）
+#### Lab C：用板上的模型跑 AI（約 15 分鐘）
 
 選 **File → Examples** 中 AE3 可用的 **BlazeFace 人臉偵測**或 **YOLOv8 物件偵測**範例；透過 `ml` 模組與板上 `/rom` 模型檔執行。在 Frame Buffer 看辨識框，至少記錄 ① 明亮／昏暗光線結果，② 距離改變的辨識效果，③ FPS，④ 誤判／漏判案例。**不要直接把官方宣稱的 30 FPS 當作自己實測值。**
 
 官方一步一步教學：[OpenMV 繁中快速入門](https://docs.openmv.io/v5.0.1/zh_TW/openmvcam/tutorial/quickstart.html)｜[AE3 AI 推論與雙核心範例](https://docs.openmv.io/v5.0.1/openmvcam/quickref/openmv-ae3.html)。
 
-## 31.4 延伸專案：讓攝影機的辨識結果控制 MCU
+## 5.4｜延伸專案：讓攝影機的辨識結果控制 MCU
 
 **原型架構：**`AE3（Camera → NPU 推論 → 事件） → UART／I²C／CAN → 另一顆 MCU（燈號／馬達／警報）`。
 
@@ -116,7 +116,7 @@ while True:
 
 > **電氣安全一定要看：**側邊 P0–P5 為 3.3 V 邏輯；背面 B2B 的 P6–P9 以及 SWD／JTAG 等部分腳位為 **1.8 V** 參考。**AE3 不耐 5 V GPIO。**在混接 5 V UART 或 3.3 V→1.8 V 訊號時，必須先使用合適的準位轉換器。不要把「板上 USB-C 接受 5 V 供電」誤以為 GPIO 也能吃 5 V。腳位以官網 AE3 Pinout 與硬體版本為準。
 
-## 31.5 應該先選新唐、英飛凌，還是 OpenMV AE3？
+## 5.5｜應該先選新唐、英飛凌，還是 OpenMV AE3？
 
 | 你想學的核心能力 | 優先路線 | 適合第一個成果 |
 |---|---|---|
@@ -128,11 +128,11 @@ while True:
 
 **我的建議：**如果對方是 AI／程式新手，先在電腦上學一週 Python，再用 **OpenMV IDE 跑官方範例**；如果對方已有 C／MCU 經驗，則直接做「AE3 偵測事件＋UART 控制外部 MCU」會很有成就感。買板前先確認官方範例是否能對應目前產品硬體與韌體版本、配件需求和交期。
 
-## 31.6 給 AI Coding 工具的一個高品質指令
+## 5.6｜給 AI Coding 工具的一個高品質指令
 
 > 你是熟悉 OpenMV AE3 的 MicroPython 工程師。**主控是 Alif Ensemble E3，開發環境是 OpenMV IDE，程式須符合最新版 OpenMV 官方 `csi`、`machine` 與 `ml` 文件。**請幫我設計「攝影機偵測到指定物件後，透過 UART4 通知另一顆 MCU」的最小範例。先列：對應官方 API 文件、板子接腳、UART 電平、封包格式（長度與 CRC）、錯誤處理、FPS 量測、測試方法。先輸出可在 OpenMV IDE 貼上測試的程式，**禁止捏造不存在的函式或引腳**；沒有官方 API 依據的地方標示待確認。不要替我自動燒錄、修改 bootloader 或執行外部命令。
 
-## 31.7 官方連結索引（方便直接照做）
+## 5.7｜官方連結索引（方便直接照做）
 
 - [OpenMV AE3 官方產品頁：規格、原理圖與主控 Datasheet](https://openmv.io/products/openmv-ae3)
 - [Alif Semiconductor Ensemble E3 SoC 官方產品介紹](https://alifsemi.com/ensemble-e3-series/)

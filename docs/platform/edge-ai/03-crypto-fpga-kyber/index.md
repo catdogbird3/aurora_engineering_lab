@@ -9,4 +9,3 @@ Crystal-Kyber FPGA 實現、FFT vs NTT 效能比較、HMAC 安全性與泳道架
 - [🔒 1. 為何 Kyber + HMAC 更安全？](/platform/edge-ai/03-crypto-fpga-kyber/kyber-hmac-security)
 - [與 Crystal-Kyber 公版做比較](/platform/edge-ai/03-crypto-fpga-kyber/kyber-ref-comparison)
 - [Kyber-1024 會議金鑰建立與加解密驗證架構](/platform/edge-ai/03-crypto-fpga-kyber/kyber-swimlane-architecture)
-- [不合理之處](/platform/edge-ai/03-crypto-fpga-kyber/paper-critique-methodology)
