@@ -24,11 +24,11 @@ features:
   - icon: 🔧
     title: 韌體開發技術筆記
     details: 整理 Wi-Fi Driver 狀態機、Build Script pipefail、Toolchain 與實機驗證的工程實務。
-    link: /platform/firmware-notes
+    link: /platform/firmware-notes/
   - icon: 📡
     title: Edge AI 研究週報
     details: 追蹤邊緣裝置推論、模型輕量化與嵌入式系統結合 AI Agent 的最新技術動態。
-    link: /platform/edge-ai-weekly
+    link: /platform/edge-ai/
   - icon: 📰
     title: AI 技術知識日報
     details: 每日精選 Prompt Engineering、Coding Agent 與自動化測試工作流的實戰技巧。
