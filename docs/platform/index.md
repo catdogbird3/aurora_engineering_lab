@@ -98,7 +98,9 @@ git push
 ## 平台專欄與課程入口
 
 1. **[進階 AI 韌體工程實戰講義](/courses/firmware-ai-workflow/)** — AI Agent × 韌體開發 × 遠端編譯 × 自動 Debug 實戰課程
-2. **[韌體開發技術筆記](/platform/firmware-notes)** — 狀態機防呆、Build Script `pipefail` 與實機驗證界線
-3. **[Edge AI 研究週報](/platform/edge-ai-weekly)** — 邊緣端推論與嵌入式系統結合 AI Agent 追蹤
-4. **[AI 技術知識日報](/platform/ai-daily)** — 日常可複用的 Prompt 與工程工作流模式
-5. **[個人技術作品集](/platform/portfolio)** — 自動化工程實績與履歷亮點整理
+2. **[韌體開發技術筆記（21 篇）](/platform/firmware-notes)** — MCU、RTOS、驅動時序、BLE 藍牙與 Bootloader
+3. **[Edge AI 與研究筆記（18 篇）](/platform/edge-ai-weekly)** — OpenMV AE3、AI Coding IDE、聲學定位與 FPGA Kyber
+4. **[開發環境與實戰案例（19 篇）](/platform/dev-tools/)** — Docker、AWS IoT、C++/Python 與自動化案例
+5. **[演算法練功坊（12 篇）](/platform/algorithms/)** — LeetCode Day 1–12 題解筆記
+6. **[AI 技術知識日報](/platform/ai-daily)** — 日常可複用的 Prompt 與工程工作流模式
+7. **[個人技術作品集](/platform/portfolio)** — 自動化工程實績與履歷亮點整理
