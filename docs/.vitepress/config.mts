@@ -31,7 +31,7 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}logo.svg` }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
-    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;800&family=Quicksand:wght@600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap' }],
   ],
   themeConfig: {
     logo: '/logo.svg',
@@ -54,6 +54,7 @@ export default defineConfig({
         text: 'AI 與研究',
         items: [
           { text: 'Edge AI 與研究總覽', link: '/platform/edge-ai/' },
+          { text: 'Edge AI 歷史研究週報', link: '/platform/edge-ai-weekly' },
           { text: 'AI 新手大禮包', link: '/platform/edge-ai/01-ai-starter-pack/' },
           { text: 'SELD 聲學定位專區', link: '/platform/edge-ai/02-audio-seld/' },
           { text: 'FPGA / Kyber 密碼學專區', link: '/platform/edge-ai/03-crypto-fpga-kyber/' },

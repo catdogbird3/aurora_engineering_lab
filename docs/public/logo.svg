@@ -1,26 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
   <defs>
-    <linearGradient id="bgGrad" x1="12" y1="116" x2="116" y2="12" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#071124" />
-      <stop offset="100%" stop-color="#0f172a" />
+    <linearGradient id="kawaiiBg" x1="12" y1="116" x2="116" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff0f6" />
+      <stop offset="50%" stop-color="#f3e8ff" />
+      <stop offset="100%" stop-color="#e0f7fa" />
     </linearGradient>
-    <linearGradient id="auroraStroke" x1="20" y1="108" x2="108" y2="20" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38bdf8" />
-      <stop offset="50%" stop-color="#10b981" />
-      <stop offset="100%" stop-color="#a78bfa" />
+    <linearGradient id="kawaiiBorder" x1="10" y1="10" x2="118" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f472b6" />
+      <stop offset="50%" stop-color="#a78bfa" />
+      <stop offset="100%" stop-color="#34d399" />
     </linearGradient>
-    <radialGradient id="coreGlow" cx="50%" cy="42%" r="50%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38" />
-      <stop offset="60%" stop-color="#10b981" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
-    </radialGradient>
+    <linearGradient id="kittyBody" x1="34" y1="36" x2="94" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#fff5f9" />
+    </linearGradient>
   </defs>
-  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bgGrad)" stroke="url(#auroraStroke)" stroke-width="3.5" />
-  <circle cx="64" cy="58" r="46" fill="url(#coreGlow)" />
-  <path d="M24 94C38 74 54 78 68 58C80 41 92 44 104 28" stroke="#10b981" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" />
-  <path d="M34 92L64 30L94 92" stroke="url(#auroraStroke)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M45 72H83" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" />
-  <circle cx="64" cy="30" r="6" fill="#34d399" />
-  <circle cx="34" cy="92" r="4" fill="#38bdf8" />
-  <circle cx="94" cy="92" r="4" fill="#a78bfa" />
+
+  <!-- Rounded Badge -->
+  <rect x="8" y="8" width="112" height="112" rx="34" fill="url(#kawaiiBg)" stroke="url(#kawaiiBorder)" stroke-width="4" />
+
+  <!-- Twinkling Stars -->
+  <path d="M25 32L27 26L29 32L35 34L29 36L27 42L25 36L19 34Z" fill="#f472b6" />
+  <path d="M101 26L102.5 21.5L104 26L108.5 27.5L104 29L102.5 33.5L101 29L96.5 27.5Z" fill="#34d399" />
+  <circle cx="102" cy="96" r="3.5" fill="#a78bfa" />
+  <circle cx="24" cy="92" r="3" fill="#38bdf8" />
+
+  <!-- Cute Cat Ears + Face -->
+  <path d="M32 62C32 45 45 36 64 36C83 36 96 45 96 62V82C96 96 82 104 64 104C46 104 32 96 32 82Z" fill="url(#kittyBody)" stroke="#f472b6" stroke-width="3.2" />
+  <path d="M33 56L29 28L52 40" fill="url(#kittyBody)" stroke="#f472b6" stroke-width="3.2" stroke-linejoin="round" />
+  <path d="M95 56L99 28L76 40" fill="url(#kittyBody)" stroke="#f472b6" stroke-width="3.2" stroke-linejoin="round" />
+
+  <!-- Inner Pink Ears -->
+  <path d="M36 49L34 34L47 41Z" fill="#fbcfe8" />
+  <path d="M92 49L94 34L81 41Z" fill="#fbcfe8" />
+
+  <!-- Kawaii Eyes & Glossy Highlights -->
+  <circle cx="49" cy="67" r="5.5" fill="#3b2d54" />
+  <circle cx="79" cy="67" r="5.5" fill="#3b2d54" />
+  <circle cx="47" cy="65" r="2" fill="#ffffff" />
+  <circle cx="77" cy="65" r="2" fill="#ffffff" />
+
+  <!-- Rosy Blush Cheeks -->
+  <ellipse cx="41" cy="76" rx="6" ry="3.5" fill="#fda4af" fill-opacity="0.7" />
+  <ellipse cx="87" cy="76" rx="6" ry="3.5" fill="#fda4af" fill-opacity="0.7" />
+
+  <!-- Cute Nose & Smile -->
+  <ellipse cx="64" cy="72" rx="2.6" ry="2" fill="#f472b6" />
+  <path d="M58 77C60 80 63 80 64 76C65 80 68 80 70 77" stroke="#3b2d54" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Mint Aurora Ribbon Bow -->
+  <path d="M56 98L48 93V103Z" fill="#34d399" />
+  <path d="M72 98L80 93V103Z" fill="#34d399" />
+  <circle cx="64" cy="98" r="4" fill="#a78bfa" />
 </svg>
