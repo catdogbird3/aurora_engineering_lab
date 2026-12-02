@@ -200,10 +200,10 @@ $$\text{vtotal} = \text{vdisplay} + \text{VFP} + \text{VSYNC} + \text{VBP}$$
 - `.clock = 40000`：單位為 **kHz**，即 **$40,000\,\text{kHz} = 40\,\text{MHz}$**（每秒發出 40,000,000 個像素點）。
 
 #### 更新率計算公式：
-$$\text{FPS} = \frac{\text{Pixel Clock&#125;&#125;{\text{htotal} \times \text{vtotal&#125;&#125;$$
+$$\text{FPS} = \frac{\text{Pixel Clock}}{\text{htotal} \times \text{vtotal}}$$
 
 代入數值：
-$$\text{FPS} = \frac{40,000,000}{1056 \times 628} = \frac{40,000,000}{663,168} \approx \mathbf{60.32\,\text{Hz&#125;&#125;$$
+$$\text{FPS} = \frac{40,000,000}{1056 \times 628} = \frac{40,000,000}{663,168} \approx \mathbf{60.32\,\text{Hz}}$$
 
 > 💡 這組參數精準定義了標準的 **$800 \times 600$ @ $60\,\text{Hz}$** 顯示規格！
 
@@ -261,8 +261,8 @@ sequenceDiagram
 
 頻寬計算三步驟：
 1. $\text{總視訊頻寬 (bps)} = \text{Pixel Clock} \times \text{每像素位元數 (bpp)}$
-2. $\text{單通道速率 (bps/lane)} = \frac{\text{總視訊頻寬&#125;&#125;{\text{Lane 數量&#125;&#125;$
-3. $\text{MIPI 差分時脈 (MHz)} = \frac{\text{單通道速率&#125;&#125;{2} \quad (\text{DDR 雙邊沿採樣})$
+2. $\text{單通道速率 (bps/lane)} = \frac{\text{總視訊頻寬}}{\text{Lane 數量}}$
+3. $\text{MIPI 差分時脈 (MHz)} = \frac{\text{單通道速率}}{2} \quad (\text{DDR 雙邊沿採樣})$
 
 ---
 
@@ -281,8 +281,8 @@ sequenceDiagram
 
 | 通道配置 | 單通道傳輸速率 (Bitrate/lane) | MIPI 差分時脈 (Clock Frequency) | 評估建議 |
 | :--- | :--- | :--- | :--- |
-| **2-Lane** | $\mathbf{\approx 1.78\,\text{Gbps&#125;&#125;$ | $\mathbf{\approx 891\,\text{MHz&#125;&#125;$ | **極限邊緣**！逼近 D-PHY v1.1 上限，PCB 佈線極易產生反射與干擾。 |
-| **4-Lane** | $\mathbf{\approx 891\,\text{Mbps&#125;&#125;$ | $\mathbf{\approx 445\,\text{MHz&#125;&#125;$ | **業界標準配置**！時脈在 500MHz 以內，訊號品質與穩定度極高。 |
+| **2-Lane** | $\mathbf{\approx 1.78\,\text{Gbps}}$ | $\mathbf{\approx 891\,\text{MHz}}$ | **極限邊緣**！逼近 D-PHY v1.1 上限，PCB 佈線極易產生反射與干擾。 |
+| **4-Lane** | $\mathbf{\approx 891\,\text{Mbps}}$ | $\mathbf{\approx 445\,\text{MHz}}$ | **業界標準配置**！時脈在 500MHz 以內，訊號品質與穩定度極高。 |
 
 ---
 

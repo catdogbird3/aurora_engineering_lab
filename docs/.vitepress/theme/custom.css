@@ -136,6 +136,22 @@
   border-left-width: 5px;
 }
 
+.aurora-embed-wrap {
+  margin: 18px 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid var(--aurora-card-border);
+  background: var(--aurora-card-bg);
+  box-shadow: 0 10px 26px -12px rgba(20, 184, 166, 0.25);
+}
+
+.aurora-embed-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 760px;
+  border: 0;
+}
+
 /* Kawaii Bento Grid */
 .aurora-bento-grid {
   display: grid;
@@ -274,14 +290,14 @@
 }
 
 /* Cute Multi-level Sidebar Hierarchy */
-.VPSidebar .VPSidebarItem.level-0 > .item > .text {
+.VPSidebar .VPSidebarItem.level-0>.item>.text {
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--vp-c-brand-1);
 }
 
-.VPSidebar .VPSidebarItem.level-1.collapsible > .item,
-.VPSidebar .VPSidebarItem.level-2.collapsible > .item {
+.VPSidebar .VPSidebarItem.level-1.collapsible>.item,
+.VPSidebar .VPSidebarItem.level-2.collapsible>.item {
   margin-top: 6px;
   padding: 5px 10px;
   border-radius: 12px;
@@ -289,21 +305,21 @@
   border: 1px solid var(--aurora-card-border);
 }
 
-.VPSidebar .VPSidebarItem.level-1.collapsible > .item .text,
-.VPSidebar .VPSidebarItem.level-2.collapsible > .item .text {
+.VPSidebar .VPSidebarItem.level-1.collapsible>.item .text,
+.VPSidebar .VPSidebarItem.level-2.collapsible>.item .text {
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--vp-c-text-1);
 }
 
-.VPSidebar .VPSidebarItem.level-1 > .items,
-.VPSidebar .VPSidebarItem.level-2 > .items {
+.VPSidebar .VPSidebarItem.level-1>.items,
+.VPSidebar .VPSidebarItem.level-2>.items {
   margin-left: 10px;
   padding-left: 10px;
   border-left: 2px dotted var(--aurora-card-border);
 }
 
-.VPSidebar .VPSidebarItem.level-2 > .item > .link > .text,
-.VPSidebar .VPSidebarItem.level-3 > .item > .link > .text {
+.VPSidebar .VPSidebarItem.level-2>.item>.link>.text,
+.VPSidebar .VPSidebarItem.level-3>.item>.link>.text {
   font-size: 0.84rem;
 }

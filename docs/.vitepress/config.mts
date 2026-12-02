@@ -16,6 +16,7 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: false,
   markdown: {
+    math: true,
     config(md) {
       const defaultFence = md.renderer.rules.fence?.bind(md.renderer.rules)
       md.renderer.rules.fence = (tokens, idx, options, env, self) => {
