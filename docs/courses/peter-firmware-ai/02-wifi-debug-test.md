@@ -102,10 +102,31 @@ Peter 曾特別問過：**要使用 Test Case 驗證，還是直接使用 AI Deb
 
 ## 實戰模擬專案 {#實戰模擬專案}
 
-本平台已於儲存庫內附帶完整的演練專案 `labs/wifi-driver-demo/`，包含：
+以下為完整的演練專案 `labs/wifi-driver-demo/` 原始碼，可直接切換分頁瀏覽並點擊右上角一鍵複製：
 
-- `AGENTS.md`：專案規範檔
-- `src/wifi_driver.c` 與 `src/wifi_driver.h`：含刻意植入狀態機 Bug 的驅動程式範例
-- `tests/test_wifi.c`：重現 `TC01`～`TC03` 與斷線重連失敗的測試案例
-- `Makefile` 與 `build.sh`：含 `set -euo pipefail` 的自動化編譯與測試腳本
+::: code-group
+
+<<< ../../../labs/wifi-driver-demo/src/wifi_driver.h{c} [src/wifi_driver.h]
+
+<<< ../../../labs/wifi-driver-demo/src/wifi_driver.c [src/wifi_driver.c]
+
+<<< ../../../labs/wifi-driver-demo/src/main.c [src/main.c]
+
+<<< ../../../labs/wifi-driver-demo/tests/test_wifi.c [tests/test_wifi.c]
+
+<<< ../../../labs/wifi-driver-demo/Makefile [Makefile]
+
+<<< ../../../labs/wifi-driver-demo/build.sh [build.sh]
+
+<<< ../../../labs/wifi-driver-demo/AGENTS.md [AGENTS.md]
+
+:::
+
+### 本機或遠端 Server 執行方式
+
+```bash
+chmod +x build.sh
+./build.sh
+make test
+```
 
