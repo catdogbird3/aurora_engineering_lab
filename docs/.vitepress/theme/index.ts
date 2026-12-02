@@ -1,0 +1,18 @@
+import DefaultTheme from 'vitepress/theme'
+import type { Theme } from 'vitepress'
+import PromptCard from './components/PromptCard.vue'
+import InteractiveChecklist from './components/InteractiveChecklist.vue'
+import ArchitectureDiagram from './components/ArchitectureDiagram.vue'
+import TestDemoCompare from './components/TestDemoCompare.vue'
+import './custom.css'
+
+export default {
+  extends: DefaultTheme,
+  enhanceApp({ app }) {
+    app.component('PromptCard', PromptCard)
+    app.component('InteractiveChecklist', InteractiveChecklist)
+    app.component('ArchitectureDiagram', ArchitectureDiagram)
+    app.component('TestDemoCompare', TestDemoCompare)
+  },
+} satisfies Theme
+
