@@ -26,8 +26,8 @@ defineProps<{
       <!-- Zone 1: Personal Laptop -->
       <rect x="18" y="28" width="190" height="206" rx="14" class="svg-box" />
       <text x="113" y="56" text-anchor="middle" class="svg-tag">1. 個人筆電</text>
-      <text x="113" y="82" text-anchor="middle" class="svg-title">Peter 遠端端點</text>
-      <text x="113" y="106" text-anchor="middle" class="svg-sub">32 GB RAM / 1 TB SSD</text>
+      <text x="113" y="82" text-anchor="middle" class="svg-title">遠端開發端點</text>
+      <text x="113" y="106" text-anchor="middle" class="svg-sub">個人開發筆電</text>
       <rect x="38" y="128" width="150" height="36" rx="8" class="svg-pill" />
       <text x="113" y="151" text-anchor="middle" class="svg-pill-text">公司核准 VPN</text>
       <rect x="38" y="174" width="150" height="36" rx="8" class="svg-pill" />

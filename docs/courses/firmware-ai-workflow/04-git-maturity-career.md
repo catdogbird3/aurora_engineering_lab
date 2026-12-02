@@ -2,7 +2,7 @@
 
 ## 11｜DEMO 8：Git 版本控制與緊急修復
 
-既然 Peter 已經會 Git，不需重複講解基礎指令，而是直接演練如何搭配 AI 進行安全的 Hotfix：
+針對已熟悉 Git 基本操作的工程師，不需重複講解基礎指令，而是直接演練如何搭配 AI 進行安全的 Hotfix：
 
 ```bash
 git status
@@ -48,13 +48,13 @@ git commit -m "Fix WiFi reconnect state transition"
 | **Lv.4** | AI Debug Agent | 自動重現、修正、測試與迭代 | 課堂核心實作 |
 | **Lv.5** | AI Engineering Workflow | 串接遠端環境、驗證、版本與交付 | **課程目標** |
 
-依照 Peter 的描述，目前大約落在 **Level 2～3**，而這次教學要帶他跨入 **Level 4～5**。
+多數已使用 AI 協助開發的工程師目前大約落在 **Level 2～3**，而這套實戰工作流的目標是帶團隊跨入 **Level 4～5**。
 
 ---
 
 ## 15｜如何轉化成履歷競爭力
 
-Peter 有提到職涯轉換規劃，也希望在履歷上呈現專業的 AI 工程應用能力。當這套工作流實際在專案落地後，即可整理成具體履歷實績：
+若想在履歷或技術作品集中呈現專業的 AI 工程應用能力，當這套工作流實際在專案落地後，即可整理成具體實績：
 
 ::: tip 履歷項目範例（英文）
 **AI-Assisted Firmware Engineering**

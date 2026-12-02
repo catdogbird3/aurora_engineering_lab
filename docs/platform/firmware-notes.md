@@ -7,5 +7,5 @@
 - **Mock Test 與實機界線**：Host 端單元測試能快速驗證狀態邏輯，但 RF、中斷時序、DMA 與硬體暫存器行為仍必須透過實機驗證。
 - **版本與交付紀錄**：每次產出 `firmware.bin` 應同時附帶 `.sha256`、`build.log`、`test_report.txt` 與 `version.txt`。
 
-> 延伸閱讀：[DEMO 3：Wi-Fi Driver 自動 Debug](/courses/peter-firmware-ai/02-wifi-debug-test)
+> 延伸閱讀：[DEMO 3：Wi-Fi Driver 自動 Debug](/courses/firmware-ai-workflow/02-wifi-debug-test)
 

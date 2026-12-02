@@ -62,11 +62,11 @@
 
 將網站建構成自己的教學平台 **Aurora Engineering Lab**，持續擴充六大專欄：
 
-1. **AI 工程實戰教學** — 以 [Peter 專屬講義](/courses/peter-firmware-ai/) 作為首發範本
+1. **AI 工程實戰教學** — 以 [進階 AI 韌體工程實戰講義](/courses/firmware-ai-workflow/) 作為首發課程範本
 2. **[韌體開發技術筆記](/platform/firmware-notes)** — C 語言、狀態機、Build Script 與實機驗證經驗
 3. **[Edge AI 研究週報](/platform/edge-ai-weekly)** — Edge 模型與嵌入式工程前沿追蹤
 4. **[AI 技術知識日報](/platform/ai-daily)** — 每日 Prompt 與 Agent 工作流摘錄
-5. **[客製化學員講義](/courses/peter-firmware-ai/05-prep-and-strategy)** — 針對不同學員規劃的實戰教材
+5. **[課前準備與教學策略](/courses/firmware-ai-workflow/05-prep-and-strategy)** — 課前環境檢查、確認訊息與實戰導入架構
 6. **[個人技術作品集](/platform/portfolio)** — 專案成果與工程自動化實績展示
 
 未來只要透過 Codex 或 Antigravity 新增 Markdown 章節、設計 SVG 圖表並 `git push`，GitHub Actions 就會自動完成建置與網站更新。

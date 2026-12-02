@@ -10,8 +10,8 @@ hero:
     alt: Aurora Engineering Lab Logo
   actions:
     - theme: brand
-      text: 進入 Peter 專屬進階講義
-      link: /courses/peter-firmware-ai/
+      text: 進入 AI 韌體實戰講義
+      link: /courses/firmware-ai-workflow/
     - theme: alt
       text: 查看平台架構與費用明細
       link: /platform/
@@ -20,7 +20,7 @@ features:
   - icon: 🤖
     title: AI 工程實戰教學
     details: 圍繞真實工程場景，從 Context Engineering、AGENTS.md 到 Codex 自主編譯與迭代 Debug。
-    link: /courses/peter-firmware-ai/
+    link: /courses/firmware-ai-workflow/
   - icon: 🔧
     title: 韌體開發技術筆記
     details: 整理 Wi-Fi Driver 狀態機、Build Script pipefail、Toolchain 與實機驗證的工程實務。
@@ -35,8 +35,8 @@ features:
     link: /platform/ai-daily
   - icon: 🎓
     title: 客製化學員講義
-    details: 依學員背景量身設計 120～150 分鐘實戰課表、互動式 0/8 教學進度與課前檢查清單。
-    link: /courses/peter-firmware-ai/05-prep-and-strategy
+    details: 依工程師實戰需求設計 120～150 分鐘課表、互動式 0/8 教學進度與課前檢查清單。
+    link: /courses/firmware-ai-workflow/05-prep-and-strategy
   - icon: 💼
     title: 個人技術作品集
     details: 整合遠端編譯、回歸測試與版本交付的自動化工程實績，直接轉化為履歷亮點。
@@ -52,9 +52,9 @@ features:
     <div class="aurora-kpi-sub">VitePress (MIT) + GitHub Pages 公開專案免費託管</div>
   </div>
   <div class="aurora-kpi-card">
-    <div class="aurora-kpi-label">首發客製化實戰講義</div>
+    <div class="aurora-kpi-label">首發實戰課程講義</div>
     <div class="aurora-kpi-value">140 min</div>
-    <div class="aurora-kpi-sub">Peter 專屬：AI × 韌體開發 × 遠端編譯 × 自動 Debug</div>
+    <div class="aurora-kpi-sub">通用實戰版：AI × 韌體開發 × 遠端編譯 × 自動 Debug</div>
   </div>
   <div class="aurora-kpi-card">
     <div class="aurora-kpi-label">互動式教學模組</div>

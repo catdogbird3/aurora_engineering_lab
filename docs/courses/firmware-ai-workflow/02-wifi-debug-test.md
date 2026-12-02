@@ -17,7 +17,7 @@ const prompt02 = `目前 Wi-Fi 斷線後無法自動重新連線。
 課前刻意準備一個有 Bug 的 C 語言專案（可直接使用本儲存庫附帶的 `labs/wifi-driver-demo`），模擬 **Wi-Fi 斷線後無法重新連線**。
 
 ::: info 教學說明
-以下為教學用的簡化狀態機，並非 Peter 公司實際的 Driver。
+以下為教學用的簡化狀態機，並非任何實際產品的 Driver。
 :::
 
 <ArchitectureDiagram kind="state-machine" />
@@ -72,7 +72,7 @@ void wifi_process(void)
 
 ## 07｜DEMO 4：Test Case 與 AI Debug 的結合
 
-Peter 曾特別問過：**要使用 Test Case 驗證，還是直接使用 AI Debug？**
+實務上最常遇到的問題是：**要使用 Test Case 驗證，還是直接使用 AI Debug？**
 
 進階工程做法是**兩者結合**：先讓 AI 自己建立可重現的 Test Case（確保修正前確實失敗），再利用同一組 Test Case 驗證自己的修正。
 

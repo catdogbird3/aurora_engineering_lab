@@ -12,7 +12,7 @@ const prompt03 = `請執行現有 Build Script，檢查 Exit Code 與 Compiler L
 
 ## 08｜DEMO 5：遠端連線開發環境
 
-這是 Peter 在機場遇到緊急狀況時，最想實現的遠端工作能力。
+當工程師出差、外出或無法進辦公室處理突發故障時，這套遠端開發工作流能直接派上用場。
 
 ### 工具選擇
 
@@ -31,7 +31,7 @@ const prompt03 = `請執行現有 Build Script，檢查 Exit Code 與 Compiler L
 在公司工作電腦的 Terminal 執行：
 
 ```bash
-ssh peter@build-server
+ssh dev@build-server
 ```
 
 登入後確認環境：
@@ -51,7 +51,7 @@ gcc --version
 ```ssh-config
 Host company-build
     HostName build-server
-    User peter
+    User dev
     Port 22
 ```
 
@@ -133,7 +133,7 @@ chmod +x build.sh
 
 ## 10｜DEMO 7：燒錄檔自動交付
 
-Peter 最終希望達成的端到端七步驟流程：
+端到端燒錄檔自動化交付七步驟流程：
 
 <ArchitectureDiagram kind="delivery" />
 

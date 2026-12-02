@@ -22,7 +22,7 @@ export default defineConfig({
     siteTitle: 'Aurora Engineering Lab',
     nav: [
       { text: '首頁', link: '/' },
-      { text: 'Peter 專屬講義', link: '/courses/peter-firmware-ai/' },
+      { text: 'AI 韌體實戰講義', link: '/courses/firmware-ai-workflow/' },
       {
         text: '平台專欄',
         items: [
@@ -35,16 +35,16 @@ export default defineConfig({
       },
     ],
     sidebar: {
-      '/courses/peter-firmware-ai/': [
+      '/courses/firmware-ai-workflow/': [
         {
-          text: 'Peter 專屬進階 AI 工程實戰講義',
+          text: '進階 AI 韌體工程實戰講義',
           items: [
-            { text: '總覽：目標、架構與課表 (01–03)', link: '/courses/peter-firmware-ai/' },
-            { text: 'DEMO 1–2：ChatGPT、Codex 與 AGENTS.md (04–05)', link: '/courses/peter-firmware-ai/01-chatgpt-codex' },
-            { text: 'DEMO 3–4：Wi-Fi Driver Debug 與測試 (06–07)', link: '/courses/peter-firmware-ai/02-wifi-debug-test' },
-            { text: 'DEMO 5–7：遠端 SSH、編譯與交付 (08–10)', link: '/courses/peter-firmware-ai/03-remote-build' },
-            { text: 'DEMO 8 & 進階：Git、成熟度與履歷 (11–12, 15)', link: '/courses/peter-firmware-ai/04-git-maturity-career' },
-            { text: '課前準備、訊息與教學策略 (13–14, 16)', link: '/courses/peter-firmware-ai/05-prep-and-strategy' },
+            { text: '總覽：目標、架構與課表 (01–03)', link: '/courses/firmware-ai-workflow/' },
+            { text: 'DEMO 1–2：ChatGPT、Codex 與 AGENTS.md (04–05)', link: '/courses/firmware-ai-workflow/01-chatgpt-codex' },
+            { text: 'DEMO 3–4：Wi-Fi Driver Debug 與測試 (06–07)', link: '/courses/firmware-ai-workflow/02-wifi-debug-test' },
+            { text: 'DEMO 5–7：遠端 SSH、編譯與交付 (08–10)', link: '/courses/firmware-ai-workflow/03-remote-build' },
+            { text: 'DEMO 8 & 進階：Git、成熟度與履歷 (11–12, 15)', link: '/courses/firmware-ai-workflow/04-git-maturity-career' },
+            { text: '課前準備、訊息與教學策略 (13–14, 16)', link: '/courses/firmware-ai-workflow/05-prep-and-strategy' },
           ],
         },
       ],
