@@ -52,6 +52,7 @@ function extractTitle(filePath: string, fallback: string): string {
 }
 
 function formatFallbackName(slug: string): string {
+  if (slug === '05-website-building') return '網站建置'
   return slug.replace(/^\d+-/, '').replace(/-/g, ' ')
 }
 
