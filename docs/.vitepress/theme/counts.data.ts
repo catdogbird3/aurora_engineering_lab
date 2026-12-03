@@ -34,8 +34,20 @@ function countMd(absDir: string, includeIndex = false): number {
   return total
 }
 
+function resolveDocsRoot(): string {
+  const fromMeta = path.resolve(import.meta.dirname, '..', '..')
+  if (fs.existsSync(path.join(fromMeta, 'platform'))) {
+    return fromMeta
+  }
+  const fromCwd = path.resolve(process.cwd(), 'docs')
+  if (fs.existsSync(path.join(fromCwd, 'platform'))) {
+    return fromCwd
+  }
+  return fromMeta
+}
+
 function computeCounts(): DomainCounts {
-  const docsRoot = path.resolve(import.meta.dirname, '..')
+  const docsRoot = resolveDocsRoot()
   const courses = countMd(path.join(docsRoot, 'courses/firmware-ai-workflow'), true)
   const firmwareNotes = countMd(path.join(docsRoot, 'platform/firmware-notes'), false)
   const bleAndAnt = countMd(path.join(docsRoot, 'platform/firmware-notes/05-ble-and-ant'), false)
