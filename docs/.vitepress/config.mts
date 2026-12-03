@@ -177,7 +177,7 @@ export default defineConfig({
     returnToTopLabel: '回到頂部',
     footer: {
       message: 'Built with VitePress · Hosted on GitHub Pages · NT$0 Open-Source Stack',
-      copyright: 'Aurora Engineering Lab',
+      copyright: 'Aurora Engineering Lab · 網站建立日期：2026-12-02',
     },
   },
 })
