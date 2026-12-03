@@ -459,8 +459,8 @@ function toggleShowAll() {
 }
 
 .kawaii-day.empty {
-  color: var(--aurora-text-muted);
-  opacity: 0.35;
+  color: var(--vp-c-text-2);
+  opacity: 0.62;
 }
 
 .kawaii-day.has-entry {
