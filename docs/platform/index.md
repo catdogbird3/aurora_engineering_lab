@@ -33,7 +33,7 @@
 
 ### 2. 互動式前端渲染與本機搜尋
 
-透過 `docs/.vitepress/theme/` 註冊 **12 個全域 Vue 3 互動元件／插件**，讓靜態網頁具備完整教學互動、資料視覺化與美術氛圍能力，同時完全零後端資料庫維運：
+透過 `docs/.vitepress/theme/` 註冊 **13 個全域 Vue 3 互動元件／插件**，讓靜態網頁具備完整教學互動、RAG 知識檢索、資料視覺化與美術氛圍能力，同時完全零伺服器維運：
 
 | 全域元件 / 插件 | 技術實作與用途 |
 | --- | --- |
@@ -49,6 +49,7 @@
 | `AuroraBackdrop.vue` | Canvas 全站極光幕波動、飄雪粒子與雪山湖泊／銀喉長尾山雀視覺背景層 |
 | `AuroraStarIntro.vue` | 聚星聚合進場粒子動畫（支援跨頁自動記憶與隨時手動重播） |
 | `VisitorCounter.vue` | 左下角銀喉長尾山雀可愛浮動拜訪人數計數插件（串接 `Vercount` 計數與本機備援） |
+| `RagAssistant.vue` | 右下角知識雲浮動 RAG 小助手，建置期自動切塊並串接 Cloudflare Worker + Gemini 跨筆記檢索作答 |
 
 另外透過 `docs/.vitepress/config.mts` 啟用 VitePress 內建 `local` 搜尋索引，使用者不需外接 Algolia 即可全站搜尋中文與程式碼關鍵字。
 

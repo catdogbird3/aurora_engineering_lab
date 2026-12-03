@@ -13,6 +13,7 @@ import AuroraBackdrop from './components/AuroraBackdrop.vue'
 import VisitorCounter from './components/VisitorCounter.vue'
 import PortfolioShowcase from './components/PortfolioShowcase.vue'
 import ArticleCountBadge from './components/ArticleCountBadge.vue'
+import RagAssistant from './components/RagAssistant.vue'
 import './custom.css'
 
 export default {
@@ -20,7 +21,7 @@ export default {
   Layout() {
     return h(DefaultTheme.Layout, null, {
       'layout-top': () => [h(AuroraBackdrop), h(AuroraStarIntro)],
-      'layout-bottom': () => h(VisitorCounter),
+      'layout-bottom': () => [h(VisitorCounter), h(RagAssistant)],
     })
   },
   enhanceApp({ app }) {
@@ -36,5 +37,6 @@ export default {
     app.component('VisitorCounter', VisitorCounter)
     app.component('PortfolioShowcase', PortfolioShowcase)
     app.component('ArticleCountBadge', ArticleCountBadge)
+    app.component('RagAssistant', RagAssistant)
   },
 } satisfies Theme
