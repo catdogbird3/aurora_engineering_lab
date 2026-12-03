@@ -17,10 +17,43 @@ async function renderDiagram() {
   if (typeof window === 'undefined') return
   try {
     const mermaid = (await import('mermaid')).default
+    const dark = isDark.value
     mermaid.initialize({
       startOnLoad: false,
-      theme: isDark.value ? 'dark' : 'default',
+      theme: 'base',
       securityLevel: 'loose',
+      flowchart: {
+        htmlLabels: false,
+        useMaxWidth: true,
+        wrappingWidth: 420,
+        nodeSpacing: 46,
+        rankSpacing: 56,
+        padding: 18,
+        curve: 'basis',
+      },
+      themeVariables: dark
+        ? {
+            background: 'transparent',
+            primaryColor: '#13313d',
+            primaryTextColor: '#e6fffa',
+            primaryBorderColor: '#2dd4bf',
+            lineColor: '#38bdf8',
+            secondaryColor: '#152938',
+            tertiaryColor: '#1a2742',
+            fontFamily: '"Quicksand", "Noto Sans TC", sans-serif',
+            fontSize: '14px',
+          }
+        : {
+            background: 'transparent',
+            primaryColor: '#e6f9f6',
+            primaryTextColor: '#0d2628',
+            primaryBorderColor: '#0d9488',
+            lineColor: '#0284c7',
+            secondaryColor: '#eef8ff',
+            tertiaryColor: '#f3f0ff',
+            fontFamily: '"Quicksand", "Noto Sans TC", sans-serif',
+            fontSize: '14px',
+          },
     })
     renderCounter += 1
     const id = `aurora-mermaid-${Date.now()}-${renderCounter}-${Math.floor(Math.random() * 10000)}`

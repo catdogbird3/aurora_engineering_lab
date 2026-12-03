@@ -1,6 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-  kind: 'system' | 'state-machine' | 'delivery' | 'maturity' | 'platform-workflow'
+  kind: 'system' | 'state-machine' | 'delivery' | 'maturity' | 'platform-workflow' | 'hand-gesture-game'
 }>()
 </script>
 
@@ -243,6 +243,152 @@ defineProps<{
       <rect x="16" y="242" width="888" height="50" rx="10" class="svg-note-bg" />
       <text x="460" y="264" text-anchor="middle" class="svg-note-title">Git-Driven Documentation &amp; AI Automation Pipeline</text>
       <text x="460" y="282" text-anchor="middle" class="svg-sub">人工撰寫、Codex 協作或 Gmail Apps Script 呼叫 GitHub API 寫入 Markdown → 自動編譯成靜態網站並上線</text>
+    </svg>
+
+    <!-- 6. HandGestureGame Edge AI Architecture -->
+    <svg
+      v-else-if="kind === 'hand-gesture-game'"
+      viewBox="0 0 1040 430"
+      role="img"
+      aria-label="HandGestureGame Edge AI 雙手體感節奏遊戲系統架構圖"
+      class="aurora-svg hgg-svg"
+    >
+      <defs>
+        <linearGradient id="hgg-grad-card" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.10" />
+        </linearGradient>
+        <linearGradient id="hgg-grad-npu" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.26" />
+          <stop offset="100%" stop-color="#34d399" stop-opacity="0.12" />
+        </linearGradient>
+        <linearGradient id="hgg-grad-gpu" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#818cf8" stop-opacity="0.14" />
+        </linearGradient>
+        <marker id="hgg-arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0ea5e9" />
+        </marker>
+        <marker id="hgg-arrow-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#14b8a6" />
+        </marker>
+        <marker id="hgg-arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#818cf8" />
+        </marker>
+      </defs>
+
+      <!-- Top Row Stage 1: Network Camera (x=14..234, w=220) -->
+      <rect x="14" y="20" width="220" height="174" rx="16" class="svg-box" />
+      <rect x="14" y="20" width="220" height="174" rx="16" fill="url(#hgg-grad-card)" />
+      <rect x="28" y="34" width="94" height="22" rx="11" class="svg-pill" />
+      <text x="75" y="49" text-anchor="middle" class="svg-pill-text" font-size="11">1. 影像輸入</text>
+      <text x="124" y="79" text-anchor="middle" class="svg-title" font-size="14.5">網路攝影機串流節點</text>
+      <text x="124" y="100" text-anchor="middle" class="svg-sub">WebSocket 640×640</text>
+      <rect x="28" y="116" width="192" height="28" rx="8" class="svg-pill" />
+      <text x="124" y="134" text-anchor="middle" class="svg-pill-text" font-size="11">JSON + Base64 JPEG</text>
+      <rect x="28" y="152" width="192" height="28" rx="8" class="svg-pill" />
+      <text x="124" y="170" text-anchor="middle" class="svg-pill-text" font-size="11">Wi-Fi / USB 網路雙模</text>
+
+      <!-- Arrow 1 -> 2 -->
+      <line x1="236" y1="106" x2="262" y2="106" stroke="#0ea5e9" stroke-width="2.5" marker-end="url(#hgg-arrow-sky)" />
+      <text x="249" y="95" text-anchor="middle" class="svg-edge" font-size="10.5">WS</text>
+
+      <!-- Top Row Stage 2: Stream Receiver (x=268..500, w=232) -->
+      <rect x="268" y="20" width="232" height="174" rx="16" class="svg-box" />
+      <rect x="268" y="20" width="232" height="174" rx="16" fill="url(#hgg-grad-card)" />
+      <rect x="282" y="34" width="110" height="22" rx="11" class="svg-pill" />
+      <text x="337" y="49" text-anchor="middle" class="svg-pill-text" font-size="11">2. 抗卡頓接收層</text>
+      <text x="384" y="79" text-anchor="middle" class="svg-title" font-size="14.5">recamera_receiver.py</text>
+      <text x="384" y="100" text-anchor="middle" class="svg-sub">接收與解碼雙執行緒解耦</text>
+      <rect x="282" y="116" width="204" height="28" rx="8" class="svg-pill" />
+      <text x="384" y="134" text-anchor="middle" class="svg-pill-text" font-size="11">TCP_NODELAY + Drop-Oldest</text>
+      <rect x="282" y="152" width="204" height="28" rx="8" class="svg-pill" />
+      <text x="384" y="170" text-anchor="middle" class="svg-pill-text" font-size="11">1.8s Watchdog 快速重連</text>
+
+      <!-- Arrow 2 -> 3 -->
+      <line x1="502" y1="106" x2="530" y2="106" stroke="#0ea5e9" stroke-width="2.5" marker-end="url(#hgg-arrow-sky)" />
+      <text x="516" y="95" text-anchor="middle" class="svg-edge" font-size="10.5">Frame</text>
+
+      <!-- Top Row Stage 3: Detector Orchestrator (x=536..768, w=232) -->
+      <rect x="536" y="20" width="232" height="174" rx="16" class="svg-box" />
+      <rect x="536" y="20" width="232" height="174" rx="16" fill="url(#hgg-grad-card)" />
+      <rect x="550" y="34" width="114" height="22" rx="11" class="svg-pill" />
+      <text x="607" y="49" text-anchor="middle" class="svg-pill-text" font-size="11">3. 四層手勢調度</text>
+      <text x="652" y="79" text-anchor="middle" class="svg-title" font-size="14.5">hand_detector.py</text>
+      <text x="652" y="100" text-anchor="middle" class="svg-sub">非同步影像擷取與幾何判定</text>
+      <rect x="550" y="116" width="204" height="28" rx="8" class="svg-pill" />
+      <text x="652" y="134" text-anchor="middle" class="svg-pill-text" font-size="11">鏡像座標 → 左右手 (L / R)</text>
+      <rect x="550" y="152" width="204" height="28" rx="8" class="svg-pill" />
+      <text x="652" y="170" text-anchor="middle" class="svg-pill-text" font-size="11">指尖／掌骨距離比開合分類</text>
+
+      <!-- Arrow 3 -> 4 (Primary NPU) -->
+      <line x1="770" y1="106" x2="798" y2="106" stroke="#14b8a6" stroke-width="2.8" marker-end="url(#hgg-arrow-mint)" />
+      <text x="784" y="95" text-anchor="middle" class="svg-fix-text" font-size="10.5">Tier 4</text>
+
+      <!-- Top Row Stage 4: Hailo-10H NPU (x=804..1026, w=222) -->
+      <rect x="804" y="20" width="222" height="174" rx="16" class="svg-box-highlight" />
+      <rect x="804" y="20" width="222" height="174" rx="16" fill="url(#hgg-grad-npu)" />
+      <rect x="818" y="34" width="116" height="22" rx="11" class="svg-fix-pill" />
+      <text x="876" y="49" text-anchor="middle" class="svg-fix-text" font-size="11">4A. NPU 首選推論</text>
+      <text x="915" y="79" text-anchor="middle" class="svg-title" font-size="14.5">Hailo-10H 加速器</text>
+      <text x="915" y="100" text-anchor="middle" class="svg-sub">hailo_backend.py (~30 FPS)</text>
+      <rect x="818" y="116" width="194" height="28" rx="8" class="svg-pill" />
+      <text x="915" y="134" text-anchor="middle" class="svg-pill-text" font-size="11">192×192 Palm (2016 Anchor)</text>
+      <rect x="818" y="152" width="194" height="28" rx="8" class="svg-pill" />
+      <text x="915" y="170" text-anchor="middle" class="svg-pill-text" font-size="11">224×224 點位 + M⁻¹ 反投影</text>
+
+      <!-- Dashed Fallback Arrow from Detector -> Fallback Panel -->
+      <path d="M 596 196 L 596 222 L 258 222 L 258 250" fill="none" stroke="#818cf8" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#hgg-arrow-violet)" />
+      <rect x="330" y="210" width="206" height="22" rx="11" class="svg-note-bg" />
+      <text x="433" y="225" text-anchor="middle" class="svg-edge" font-size="11">無 NPU 或桌面環境時無縫自動降級</text>
+
+      <!-- Bottom Left: Fallback Tiers Panel (x=14..500, w=486) -->
+      <rect x="14" y="256" width="486" height="152" rx="16" class="svg-box" stroke-dasharray="6 4" />
+      <rect x="28" y="272" width="146" height="22" rx="11" class="svg-pill" />
+      <text x="101" y="287" text-anchor="middle" class="svg-pill-text" font-size="11">4B. 自動降級備援引擎</text>
+      <text x="190" y="288" text-anchor="start" class="svg-sub">依環境依序切換 CPU / 演算法</text>
+
+      <rect x="28" y="308" width="144" height="82" rx="12" class="svg-note-bg" />
+      <text x="100" y="332" text-anchor="middle" class="svg-tag">Tier 1</text>
+      <text x="100" y="354" text-anchor="middle" class="svg-title" font-size="12.5">MediaPipe Tasks</text>
+      <text x="100" y="374" text-anchor="middle" class="svg-sub">GestureRecognizer</text>
+
+      <rect x="185" y="308" width="144" height="82" rx="12" class="svg-note-bg" />
+      <text x="257" y="332" text-anchor="middle" class="svg-tag">Tier 2</text>
+      <text x="257" y="354" text-anchor="middle" class="svg-title" font-size="12.5">Hands Lite</text>
+      <text x="257" y="374" text-anchor="middle" class="svg-sub">21 關鍵點幾何比</text>
+
+      <rect x="342" y="308" width="144" height="82" rx="12" class="svg-note-bg" />
+      <text x="414" y="332" text-anchor="middle" class="svg-tag">Tier 3 (零模型)</text>
+      <text x="414" y="354" text-anchor="middle" class="svg-title" font-size="12.5">OpenCV 凸包缺陷</text>
+      <text x="414" y="374" text-anchor="middle" class="svg-sub">HSV 遮罩 + 夾角計數</text>
+
+      <!-- Arrows into GPU + Display Card -->
+      <path d="M 915 196 L 915 248" fill="none" stroke="#14b8a6" stroke-width="2.8" marker-end="url(#hgg-arrow-mint)" />
+      <text x="954" y="228" text-anchor="middle" class="svg-fix-text" font-size="11">OPEN / FIST</text>
+      <line x1="502" y1="332" x2="530" y2="332" stroke="#818cf8" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#hgg-arrow-violet)" />
+
+      <!-- Bottom Right: VideoCore VII GPU + MEMS Display (x=536..1026, w=490) -->
+      <rect x="536" y="256" width="490" height="152" rx="16" class="svg-box-highlight" />
+      <rect x="536" y="256" width="490" height="152" rx="16" fill="url(#hgg-grad-gpu)" />
+      <rect x="550" y="272" width="144" height="22" rx="11" class="svg-fix-pill" />
+      <text x="622" y="287" text-anchor="middle" class="svg-fix-text" font-size="11">5. GPU 渲染與光機輸出</text>
+      <text x="708" y="288" text-anchor="start" class="svg-title" font-size="14">game.py · Raspberry Pi 5 VideoCore VII</text>
+
+      <rect x="550" y="308" width="148" height="82" rx="12" class="svg-note-bg" />
+      <text x="624" y="332" text-anchor="middle" class="svg-tag">SDL2 opengles2</text>
+      <text x="624" y="354" text-anchor="middle" class="svg-title" font-size="12.5">VRAM 紋理快取</text>
+      <text x="624" y="374" text-anchor="middle" class="svg-sub">60 FPS 硬體混合</text>
+
+      <rect x="707" y="308" width="148" height="82" rx="12" class="svg-note-bg" />
+      <text x="781" y="332" text-anchor="middle" class="svg-tag">雙軌狀態機</text>
+      <text x="781" y="354" text-anchor="middle" class="svg-title" font-size="12.5">Edge-Trigger 判定</text>
+      <text x="781" y="374" text-anchor="middle" class="svg-sub">校準 → 倒數 → 結算</text>
+
+      <rect x="864" y="308" width="148" height="82" rx="12" class="svg-note-bg" />
+      <text x="938" y="332" text-anchor="middle" class="svg-tag">DSI-1 雷射投影</text>
+      <text x="938" y="354" text-anchor="middle" class="svg-title" font-size="12.5">800×600 @ 60Hz</text>
+      <text x="938" y="374" text-anchor="middle" class="svg-sub">右下角 PiP 骨架預覽</text>
     </svg>
 
     <!-- 4. AI Maturity Levels -->

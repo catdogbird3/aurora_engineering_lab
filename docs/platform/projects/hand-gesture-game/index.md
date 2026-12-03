@@ -11,23 +11,7 @@
 
 ## 一、端到端系統架構圖
 
-```mermaid
-flowchart TB
-    CAM["網路串流攝影機節點<br/>WebSocket JSON + Base64 JPEG (640×640)"]
-    RCV["串流接收層 recamera_receiver.py<br/>TCP_NODELAY + Drop-Oldest 最新幀隊列 + 1.8s 看門狗"]
-    DET["四層手勢引擎 hand_detector.py<br/>非同步擷取 / 左右手鏡像分配 / 幾何狀態分類"]
-    HAILO["Tier 4 首選：Hailo-10H NPU (hailo_backend.py)<br/>Palm SSD (192×192) → Affine 旋轉裁切 → Landmarks (224×224)"]
-    FALLBACK["自動降級備援（無 NPU 或桌面測試時）<br/>Tier 1 GestureRecognizer → Tier 2 Hands Lite → Tier 3 OpenCV 凸包"]
-    GAME["GPU 遊戲引擎 game.py<br/>Raspberry Pi 5 VideoCore VII (SDL2 opengles2) + 紋理快取"]
-    DISP["MEMS 雷射投影顯示輸出<br/>DSI-1: 800×600 @ 60Hz + 雙軌音符與右下角 PiP 骨架預覽"]
-
-    CAM --> RCV --> DET
-    DET --> HAILO
-    DET -. 硬體不可用時無縫降級 .-> FALLBACK
-    HAILO --> GAME
-    FALLBACK --> GAME
-    GAME --> DISP
-```
+<ArchitectureDiagram kind="hand-gesture-game" />
 
 ---
 
