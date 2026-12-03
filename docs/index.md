@@ -10,17 +10,17 @@ hero:
     alt: Aurora Engineering Lab Cockatiel Mascot
   actions:
     - theme: brand
-      text: 進入 AI 韌體實戰講義
-      link: /courses/firmware-ai-workflow/
+      text: 進入 AI 實戰講義
+      link: /platform/edge-ai/01-ai-starter-pack/
     - theme: alt
       text: 探索知識庫與工作流
       link: /platform/
 
 features:
   - icon: 🤖
-    title: AI 工程實戰講義
-    details: 圍繞 Wi-Fi Driver 自動 Debug、AGENTS.md、遠端 SSH + tmux 編譯與 SHA-256 交付工作流。
-    link: /courses/firmware-ai-workflow/
+    title: AI 實戰講義
+    details: 整合 AI 新手大禮包、Wi-Fi Driver 自動 Debug 工作流、HandGestureGame 與 A3C 強化學習專案。
+    link: /platform/edge-ai/01-ai-starter-pack/
   - icon: 🐾
     title: 韌體與 BLE 藍牙工程
     details: MIPI DRM、FreeRTOS、Zephyr、Secure DFU Bootloader 與 BLE Day 1–4 專區實戰筆記。

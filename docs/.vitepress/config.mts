@@ -1,18 +1,33 @@
 import { defineConfig, type DefaultTheme } from 'vitepress'
 import { buildDomainSidebar, domainLabelWithBadge } from './sidebar-builder.mts'
 
-function buildUnifiedCourseProjectsSidebar(active: 'course' | 'hgg' | 'a3c' | 'overview'): DefaultTheme.SidebarItem[] {
+function buildUnifiedCourseProjectsSidebar(active: 'starter' | 'course' | 'hgg' | 'a3c' | 'overview'): DefaultTheme.SidebarItem[] {
   return [
     {
       text: '← 返回平台總覽',
       link: '/platform/',
     },
     {
-      text: 'AI 韌體與實戰專案',
+      text: 'AI 實戰講義',
       items: [
-        { text: '📌 實戰專案總覽與 GitHub 去重對照', link: '/platform/projects/' },
+        { text: '📌 講義專案總覽與 GitHub 去重對照', link: '/platform/projects/' },
         {
-          text: domainLabelWithBadge('🤖 Project 1：AI 韌體實戰與自動化', 'courses/firmware-ai-workflow', 'rose', '章', true),
+          text: domainLabelWithBadge('🎁 Project 1：AI 新手大禮包', 'platform/edge-ai/01-ai-starter-pack', 'amber', '篇'),
+          link: '/platform/edge-ai/01-ai-starter-pack/',
+          collapsed: active !== 'starter',
+          items: [
+            { text: '導覽與建議學習路線', link: '/platform/edge-ai/01-ai-starter-pack/' },
+            { text: 'Part 1｜通用 AI 實戰乾貨', link: '/platform/edge-ai/01-ai-starter-pack/01-ai-practical-handbook' },
+            { text: 'Part 2｜AI Coding IDE 開發實戰', link: '/platform/edge-ai/01-ai-starter-pack/02-ai-coding-ide-modes' },
+            { text: 'Part 3｜Edge AI：英飛凌 PSOC 路線', link: '/platform/edge-ai/01-ai-starter-pack/03-infineon-edge-ai-course' },
+            { text: 'Part 4｜Edge AI：新唐 Nuvoton 路線', link: '/platform/edge-ai/01-ai-starter-pack/04-nuvoton-endpoint-ai' },
+            { text: 'Part 5｜Edge AI：OpenMV AE3 雙 NPU', link: '/platform/edge-ai/01-ai-starter-pack/05-openmv-ae3-alif-npu' },
+            { text: '附錄 A｜40 個通用 AI 實戰提示詞', link: '/platform/edge-ai/01-ai-starter-pack/06-ai-40-prompts' },
+            { text: '附錄 B｜AI Coding IDE 10 組提示詞', link: '/platform/edge-ai/01-ai-starter-pack/07-ai-coding-ide-10-prompts' },
+          ],
+        },
+        {
+          text: domainLabelWithBadge('🤖 Project 2：AI 韌體實戰與自動化', 'courses/firmware-ai-workflow', 'rose', '章', true),
           link: '/courses/firmware-ai-workflow/',
           collapsed: active !== 'course',
           items: [
@@ -25,7 +40,7 @@ function buildUnifiedCourseProjectsSidebar(active: 'course' | 'hgg' | 'a3c' | 'o
           ],
         },
         {
-          text: domainLabelWithBadge('🖐️ Project 2：Edge AI 體感節奏遊戲', 'platform/projects/hand-gesture-game', 'sky', '頁', true),
+          text: domainLabelWithBadge('🖐️ Project 3：Edge AI 體感節奏遊戲', 'platform/projects/hand-gesture-game', 'sky', '頁', true),
           link: '/platform/projects/hand-gesture-game/',
           collapsed: active !== 'hgg',
           items: [
@@ -37,7 +52,7 @@ function buildUnifiedCourseProjectsSidebar(active: 'course' | 'hgg' | 'a3c' | 'o
           ],
         },
         {
-          text: domainLabelWithBadge('🚗 Project 3：A3C 高速公路強化學習', 'platform/projects/a3c-highway-rl', 'violet', '頁', true),
+          text: domainLabelWithBadge('🚗 Project 4：A3C 高速公路強化學習', 'platform/projects/a3c-highway-rl', 'violet', '頁', true),
           link: '/platform/projects/a3c-highway-rl/',
           collapsed: active !== 'a3c',
           items: [
@@ -89,14 +104,14 @@ export default defineConfig({
       { text: '首頁', link: '/' },
       { text: 'AI 技術日報', link: '/platform/ai-daily' },
       { text: 'Edge AI 週報', link: '/platform/edge-ai-weekly' },
-      { text: 'AI 韌體講義', link: '/courses/firmware-ai-workflow/' },
+      { text: 'AI 實戰講義', link: '/platform/edge-ai/01-ai-starter-pack/' },
       {
         text: '知識專區',
         items: [
           {
             text: '五大領域知識庫',
             items: [
-              { text: '🤖 進階 AI 韌體實戰講義', link: '/courses/firmware-ai-workflow/' },
+              { text: '🤖 AI 實戰講義', link: '/platform/edge-ai/01-ai-starter-pack/' },
               { text: '🔧 韌體與 BLE 藍牙工程', link: '/platform/firmware-notes/' },
               { text: '🎧 Edge AI 與 SELD 聲學定位', link: '/platform/edge-ai/' },
               { text: '🛠️ 開發環境與自動化案例', link: '/platform/dev-tools/' },
@@ -122,6 +137,7 @@ export default defineConfig({
       },
     ],
     sidebar: {
+      '/platform/edge-ai/01-ai-starter-pack/': buildUnifiedCourseProjectsSidebar('starter'),
       '/courses/firmware-ai-workflow/': buildUnifiedCourseProjectsSidebar('course'),
       '/platform/projects/hand-gesture-game/': buildUnifiedCourseProjectsSidebar('hgg'),
       '/platform/projects/a3c-highway-rl/': buildUnifiedCourseProjectsSidebar('a3c'),
@@ -177,8 +193,8 @@ export default defineConfig({
           text: '五大領域知識庫',
           items: [
             {
-              text: domainLabelWithBadge('🤖 進階 AI 韌體實戰講義', 'courses/firmware-ai-workflow', 'rose', '章', true),
-              link: '/courses/firmware-ai-workflow/',
+              text: '<span class="aurora-sb-row"><span class="aurora-sb-name">🤖 AI 實戰講義</span><span class="aurora-sb-badge tone-rose">4 專案</span></span>',
+              link: '/platform/edge-ai/01-ai-starter-pack/',
             },
             {
               text: domainLabelWithBadge('🔧 韌體與 BLE 藍牙工程', 'platform/firmware-notes', 'mint', '篇'),

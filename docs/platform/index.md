@@ -83,7 +83,7 @@ aurora_engineering_lab/
 │   │       ├── index.ts               # 全域元件註冊
 │   │       ├── custom.css             # 淺色 / 深色主題色票與版面樣式
 │   │       └── components/            # Vue 3 互動元件與 SVG 圖表
-│   ├── courses/firmware-ai-workflow/  # Project 1：進階 AI 韌體工程實戰講義 (01–16)
+│   ├── courses/firmware-ai-workflow/  # AI 實戰講義 Project 2：韌體自動化工作流 (01–16)
 │   └── platform/                      # 本頁工作流、日報／週報、Projects 專案與領域筆記
 │       └── projects/hand-gesture-game/# Project 2：Edge AI 體感節奏遊戲 (架構原理 + 去敏程式碼)
 └── labs/wifi-driver-demo/             # 獨立 C 語言除錯演練專案
@@ -106,7 +106,7 @@ npm run docs:build
 
 ## 五大領域知識庫（獨立分區）
 
-1. **[🤖 進階 AI 韌體工程實戰講義](/courses/firmware-ai-workflow/)** <ArticleCountBadge domain="courses" unit="章" tone="rose" /> — AI Agent × 韌體開發 × 遠端編譯 × 自動 Debug 實戰課程
+1. **[🤖 AI 實戰講義](/platform/edge-ai/01-ai-starter-pack/)** <span class="aurora-badge">4 專案實戰</span> — 含 [Project 1 AI 新手大禮包](/platform/edge-ai/01-ai-starter-pack/)、[Project 2 AI 韌體除錯與自動化](/courses/firmware-ai-workflow/)、[Project 3 體感節奏遊戲](/platform/projects/hand-gesture-game/) 與 [Project 4 A3C 強化學習](/platform/projects/a3c-highway-rl/)
 2. **[🔧 韌體與 BLE 藍牙工程](/platform/firmware-notes/)** <ArticleCountBadge domain="firmwareNotes" tone="mint" /> — MCU、RTOS、Zephyr、Bootloader 與 [BLE 藍牙／ANT+ 專區](/platform/firmware-notes/05-ble-and-ant/) <ArticleCountBadge domain="bleAndAnt" tone="mint" />
 3. **[🎧 Edge AI 與 SELD 聲學定位](/platform/edge-ai/)** <ArticleCountBadge domain="edgeAi" tone="sky" /> — [AI 新手大禮包](/platform/edge-ai/01-ai-starter-pack/) <ArticleCountBadge domain="aiStarterPack" tone="amber" />、[SELD 音訊與聲學定位](/platform/edge-ai/02-audio-seld/) <ArticleCountBadge domain="audioSeld" tone="sky" />
 4. **[🛠️ 開發環境與自動化案例](/platform/dev-tools/)** <ArticleCountBadge domain="devTools" tone="amber" /> — Docker、AWS IoT、C++/Python 與自動化實戰案例
