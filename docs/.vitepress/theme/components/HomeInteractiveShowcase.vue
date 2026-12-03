@@ -88,7 +88,7 @@ const zones: ZoneCard[] = [
     category: 'ai',
     tag: 'DAILY',
     emoji: '🗓️',
-    count: '39 期',
+    count: '每日更新',
     title: 'AI 技術知識日報（獨立專區）',
     desc: '每日追蹤大模型、語音串流與機器人端 AI 動態，透過日曆一鍵點選日期閱讀。',
     href: '/platform/ai-daily',
