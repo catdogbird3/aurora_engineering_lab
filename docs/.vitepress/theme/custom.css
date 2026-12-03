@@ -254,6 +254,31 @@
   animation: auroraFloat 5s ease-in-out infinite;
 }
 
+@media (max-width: 959px) {
+  .VPHomeHero .image {
+    order: -1;
+    margin: 0 0 24px;
+  }
+
+  .VPHomeHero .image-container {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: auto;
+    transform: none;
+  }
+
+  .VPHomeHero .image-src {
+    position: static;
+    width: min(42vw, 205px) !important;
+    height: auto !important;
+    aspect-ratio: 26 / 29;
+    transform: none;
+    animation: none;
+  }
+}
+
+
 @keyframes auroraFloat {
 
   0%,
