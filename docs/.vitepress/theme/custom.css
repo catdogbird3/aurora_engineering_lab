@@ -46,6 +46,22 @@
   --aurora-accent-violet: #7dd3fc;
 }
 
+/* Keep content & navigation cleanly layered above the moving aurora */
+.Layout {
+  position: relative;
+}
+
+.VPContent,
+.VPFooter {
+  position: relative;
+  z-index: 1;
+}
+
+.VPSidebar {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
 /* Frosted Pastel Glass Top Navbar */
 .VPNavBar {
   backdrop-filter: blur(14px);

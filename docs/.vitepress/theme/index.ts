@@ -9,13 +9,14 @@ import MermaidDiagram from './components/MermaidDiagram.vue'
 import HomeInteractiveShowcase from './components/HomeInteractiveShowcase.vue'
 import DigestCalendar from './components/DigestCalendar.vue'
 import AuroraStarIntro from './components/AuroraStarIntro.vue'
+import AuroraBackdrop from './components/AuroraBackdrop.vue'
 import './custom.css'
 
 export default {
   extends: DefaultTheme,
   Layout() {
     return h(DefaultTheme.Layout, null, {
-      'layout-top': () => h(AuroraStarIntro),
+      'layout-top': () => [h(AuroraBackdrop), h(AuroraStarIntro)],
     })
   },
   enhanceApp({ app }) {
@@ -27,5 +28,6 @@ export default {
     app.component('HomeInteractiveShowcase', HomeInteractiveShowcase)
     app.component('DigestCalendar', DigestCalendar)
     app.component('AuroraStarIntro', AuroraStarIntro)
+    app.component('AuroraBackdrop', AuroraBackdrop)
   },
 } satisfies Theme
