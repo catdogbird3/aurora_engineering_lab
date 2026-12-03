@@ -1,5 +1,53 @@
-import { defineConfig } from 'vitepress'
+import { defineConfig, type DefaultTheme } from 'vitepress'
 import { buildDomainSidebar, domainLabelWithBadge } from './sidebar-builder.mts'
+
+function buildUnifiedCourseProjectsSidebar(active: 'course' | 'hgg' | 'a3c' | 'overview'): DefaultTheme.SidebarItem[] {
+  return [
+    {
+      text: '← 返回平台總覽',
+      link: '/platform/',
+    },
+    {
+      text: 'AI 韌體與實戰專案',
+      items: [
+        { text: '📌 實戰專案總覽與 GitHub 去重對照', link: '/platform/projects/' },
+        {
+          text: domainLabelWithBadge('🤖 Project 1：AI 韌體實戰與自動化', 'courses/firmware-ai-workflow', 'rose', '章', true),
+          link: '/courses/firmware-ai-workflow/',
+          collapsed: active !== 'course',
+          items: [
+            { text: '總覽：目標、架構與課表 (01–03)', link: '/courses/firmware-ai-workflow/' },
+            { text: 'DEMO 1–2：ChatGPT、Codex 與 AGENTS.md', link: '/courses/firmware-ai-workflow/01-chatgpt-codex' },
+            { text: 'DEMO 3–4：Wi-Fi Driver Debug 與測試', link: '/courses/firmware-ai-workflow/02-wifi-debug-test' },
+            { text: 'DEMO 5–7：遠端 SSH、編譯與交付', link: '/courses/firmware-ai-workflow/03-remote-build' },
+            { text: 'DEMO 8 & 進階：Git、成熟度與履歷', link: '/courses/firmware-ai-workflow/04-git-maturity-career' },
+            { text: '課前準備、訊息與教學策略', link: '/courses/firmware-ai-workflow/05-prep-and-strategy' },
+          ],
+        },
+        {
+          text: domainLabelWithBadge('🖐️ Project 2：Edge AI 體感節奏遊戲', 'platform/projects/hand-gesture-game', 'sky', '頁', true),
+          link: '/platform/projects/hand-gesture-game/',
+          collapsed: active !== 'hgg',
+          items: [
+            { text: '總覽：系統架構與技術原理', link: '/platform/projects/hand-gesture-game/' },
+            { text: '模組 1：主程式入口與安全部署腳本', link: '/platform/projects/hand-gesture-game/01-entry-and-deploy' },
+            { text: '模組 2：抗卡頓 WebSocket 串流接收器', link: '/platform/projects/hand-gesture-game/02-recamera-streaming' },
+            { text: '模組 3：Hailo-10H NPU 與四層手勢引擎', link: '/platform/projects/hand-gesture-game/03-hailo-npu-and-detector' },
+            { text: '模組 4：VideoCore VII GPU 遊戲引擎', link: '/platform/projects/hand-gesture-game/04-gpu-game-engine' },
+          ],
+        },
+        {
+          text: domainLabelWithBadge('🚗 Project 3：A3C 高速公路強化學習', 'platform/projects/a3c-highway-rl', 'violet', '頁', true),
+          link: '/platform/projects/a3c-highway-rl/',
+          collapsed: active !== 'a3c',
+          items: [
+            { text: '架構、模擬動畫與程式碼', link: '/platform/projects/a3c-highway-rl/' },
+          ],
+        },
+      ],
+    },
+  ]
+}
 
 const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1] || ''
 const base =
@@ -74,92 +122,10 @@ export default defineConfig({
       },
     ],
     sidebar: {
-      '/courses/firmware-ai-workflow/': [
-        {
-          text: '← 返回平台總覽',
-          link: '/platform/',
-        },
-        {
-          text: '進階 AI 韌體工程實戰講義',
-          items: [
-            { text: '總覽：目標、架構與課表 (01–03)', link: '/courses/firmware-ai-workflow/' },
-            { text: 'DEMO 1–2：ChatGPT、Codex 與 AGENTS.md', link: '/courses/firmware-ai-workflow/01-chatgpt-codex' },
-            { text: 'DEMO 3–4：Wi-Fi Driver Debug 與測試', link: '/courses/firmware-ai-workflow/02-wifi-debug-test' },
-            { text: 'DEMO 5–7：遠端 SSH、編譯與交付', link: '/courses/firmware-ai-workflow/03-remote-build' },
-            { text: 'DEMO 8 & 進階：Git、成熟度與履歷', link: '/courses/firmware-ai-workflow/04-git-maturity-career' },
-            { text: '課前準備、訊息與教學策略', link: '/courses/firmware-ai-workflow/05-prep-and-strategy' },
-          ],
-        },
-        {
-          text: '實戰專案',
-          items: [
-            { text: '📌 實戰專案總覽與 GitHub 去重對照', link: '/platform/projects/' },
-            {
-              text: domainLabelWithBadge('🖐️ Edge AI 體感節奏遊戲 (HandGestureGame)', 'platform/projects/hand-gesture-game', 'sky', '頁', true),
-              link: '/platform/projects/hand-gesture-game/',
-            },
-            {
-              text: domainLabelWithBadge('🚗 A3C 多智能體高速公路模擬', 'platform/projects/a3c-highway-rl', 'violet', '頁', true),
-              link: '/platform/projects/a3c-highway-rl/',
-            },
-          ],
-        },
-      ],
-
-      '/platform/projects/hand-gesture-game/': [
-        {
-          text: '← 返回 AI 韌體實戰講義',
-          link: '/courses/firmware-ai-workflow/',
-        },
-        {
-          text: 'Edge AI 體感節奏遊戲（HandGestureGame）',
-          items: [
-            { text: '總覽：系統架構與技術原理', link: '/platform/projects/hand-gesture-game/' },
-            { text: '模組 1：主程式入口與安全部署腳本', link: '/platform/projects/hand-gesture-game/01-entry-and-deploy' },
-            { text: '模組 2：抗卡頓 WebSocket 串流接收器', link: '/platform/projects/hand-gesture-game/02-recamera-streaming' },
-            { text: '模組 3：Hailo-10H NPU 與四層手勢引擎', link: '/platform/projects/hand-gesture-game/03-hailo-npu-and-detector' },
-            { text: '模組 4：VideoCore VII GPU 遊戲引擎', link: '/platform/projects/hand-gesture-game/04-gpu-game-engine' },
-          ],
-        },
-      ],
-
-      '/platform/projects/': [
-        {
-          text: '← 返回 AI 韌體實戰講義',
-          link: '/courses/firmware-ai-workflow/',
-        },
-        {
-          text: '實戰專案',
-          items: [
-            { text: '📌 實戰專案總覽與 GitHub 去重對照', link: '/platform/projects/' },
-            {
-              text: domainLabelWithBadge('🤖 Project 1：AI 韌體除錯與自動化實戰', 'courses/firmware-ai-workflow', 'rose', '章', true),
-              link: '/courses/firmware-ai-workflow/',
-            },
-            {
-              text: domainLabelWithBadge('🖐️ Project 2：Edge AI 體感節奏遊戲', 'platform/projects/hand-gesture-game', 'sky', '頁', true),
-              link: '/platform/projects/hand-gesture-game/',
-            },
-            {
-              text: domainLabelWithBadge('🚗 Project 3：A3C 高速公路強化學習', 'platform/projects/a3c-highway-rl', 'violet', '頁', true),
-              link: '/platform/projects/a3c-highway-rl/',
-            },
-          ],
-        },
-      ],
-
-      '/platform/projects/a3c-highway-rl/': [
-        {
-          text: '← 返回 AI 韌體實戰講義',
-          link: '/courses/firmware-ai-workflow/',
-        },
-        {
-          text: 'Project 3：A3C 多智能體強化學習',
-          items: [
-            { text: '總覽：架構、模擬動畫與程式碼', link: '/platform/projects/a3c-highway-rl/' },
-          ],
-        },
-      ],
+      '/courses/firmware-ai-workflow/': buildUnifiedCourseProjectsSidebar('course'),
+      '/platform/projects/hand-gesture-game/': buildUnifiedCourseProjectsSidebar('hgg'),
+      '/platform/projects/a3c-highway-rl/': buildUnifiedCourseProjectsSidebar('a3c'),
+      '/platform/projects/': buildUnifiedCourseProjectsSidebar('overview'),
 
       '/platform/firmware-notes/': buildDomainSidebar('platform/firmware-notes', '韌體與 BLE 藍牙工程', '/platform/', 'mint'),
       '/platform/edge-ai/': buildDomainSidebar('platform/edge-ai', 'Edge AI 與 SELD 聲學定位', '/platform/', 'sky'),
