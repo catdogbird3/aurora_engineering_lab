@@ -87,35 +87,17 @@
     min-height: auto !important;
     max-height: calc(100vh - 135px);
     overflow-y: auto;
-    padding: 18px 16px 140px !important;
+    padding: 18px 16px !important;
     border-radius: 22px;
     border: 1.5px solid var(--aurora-card-border);
-    background-color: var(--aurora-card-bg);
-    background-image:
-      linear-gradient(
-        180deg,
-        rgba(246, 252, 251, 0.94) 0%,
-        rgba(246, 252, 251, 0.84) 56%,
-        rgba(246, 252, 251, 0.34) 100%
-      ),
-      url('./aurora-scenery.jpg');
-    background-size: cover;
-    background-position: right bottom;
-    background-repeat: no-repeat;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 14px 32px -12px rgba(20, 184, 166, 0.24);
+    background: rgba(255, 255, 255, 0.56);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 14px 32px -12px rgba(20, 184, 166, 0.2);
   }
 
   .dark .VPDoc .aside-content {
-    background-image:
-      linear-gradient(
-        180deg,
-        rgba(10, 22, 30, 0.9) 0%,
-        rgba(10, 22, 30, 0.74) 56%,
-        rgba(10, 22, 30, 0.26) 100%
-      ),
-      url('./aurora-scenery.jpg');
+    background: rgba(12, 26, 34, 0.48);
   }
 
   .VPDoc .aside-content .outline-title {
@@ -211,9 +193,12 @@
 }
 
 @keyframes auroraFloat {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-8px);
   }
