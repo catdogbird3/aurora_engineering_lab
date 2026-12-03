@@ -132,7 +132,6 @@ export default defineConfig({
         text: '平台與作品',
         items: [
           { text: '平台技術工作流', link: '/platform/' },
-          { text: '私人知識庫建置實戰', link: '/platform/dev-tools/private-knowledge-base' },
           { text: '個人技術作品集', link: '/platform/portfolio' },
         ],
       },
