@@ -39,44 +39,25 @@ export default defineConfig({
     siteTitle: 'Aurora Engineering Lab',
     nav: [
       { text: '首頁', link: '/' },
+      { text: 'AI 技術日報', link: '/platform/ai-daily' },
+      { text: 'Edge AI 週報', link: '/platform/edge-ai-weekly' },
       { text: 'AI 韌體講義', link: '/courses/firmware-ai-workflow/' },
       {
-        text: '韌體與藍牙',
+        text: '知識專區',
         items: [
-          { text: '韌體筆記總覽', link: '/platform/firmware-notes/' },
-          { text: 'MCU、顯示與驅動', link: '/platform/firmware-notes/01-mcu-and-drivers/' },
-          { text: 'C 語言與 RTOS', link: '/platform/firmware-notes/02-c-rtos-concurrency/' },
-          { text: 'Zephyr SDK', link: '/platform/firmware-notes/03-zephyr-sdk/' },
-          { text: 'Bootloader 與燒錄', link: '/platform/firmware-notes/04-bootloader-flash/' },
+          { text: '韌體與 BLE 藍牙工程', link: '/platform/firmware-notes/' },
           { text: 'BLE 藍牙與 ANT+ 專區', link: '/platform/firmware-notes/05-ble-and-ant/' },
-        ],
-      },
-      {
-        text: 'AI 與研究',
-        items: [
-          { text: 'Edge AI 與研究總覽', link: '/platform/edge-ai/' },
-          { text: 'Edge AI 歷史研究週報', link: '/platform/edge-ai-weekly' },
           { text: 'AI 新手大禮包', link: '/platform/edge-ai/01-ai-starter-pack/' },
           { text: 'SELD 聲學定位專區', link: '/platform/edge-ai/02-audio-seld/' },
           { text: 'FPGA / Kyber 密碼學專區', link: '/platform/edge-ai/03-crypto-fpga-kyber/' },
-        ],
-      },
-      {
-        text: '開發與演算法',
-        items: [
-          { text: '開發環境與案例總覽', link: '/platform/dev-tools/' },
-          { text: 'Docker 與雲端 IoT', link: '/platform/dev-tools/01-docker-iot/' },
-          { text: 'Python 與 Windows 工具', link: '/platform/dev-tools/02-python-win-env/' },
-          { text: 'C++、GUI 與文件排版', link: '/platform/dev-tools/03-cpp-gui-docs/' },
-          { text: '自動化實戰案例', link: '/platform/dev-tools/04-automation-cases/' },
+          { text: '開發環境與自動化案例', link: '/platform/dev-tools/' },
           { text: '演算法練功坊 (Day 1–12)', link: '/platform/algorithms/' },
         ],
       },
       {
-        text: '平台與日報',
+        text: '平台與作品',
         items: [
           { text: '平台技術工作流', link: '/platform/' },
-          { text: 'AI 技術知識日報', link: '/platform/ai-daily' },
           { text: '個人技術作品集', link: '/platform/portfolio' },
         ],
       },
@@ -105,13 +86,45 @@ export default defineConfig({
       '/platform/dev-tools/': buildDomainSidebar('platform/dev-tools', '開發環境與實戰案例'),
       '/platform/algorithms/': buildDomainSidebar('platform/algorithms', '演算法練功坊'),
 
+      '/platform/ai-daily': [
+        {
+          text: '← 返回平台總覽',
+          link: '/platform/',
+        },
+        {
+          text: 'AI 技術知識日報（獨立專區）',
+          items: [
+            { text: '🗓️ 日報日曆與全文檢視', link: '/platform/ai-daily' },
+          ],
+        },
+      ],
+
+      '/platform/edge-ai-weekly': [
+        {
+          text: '← 返回平台總覽',
+          link: '/platform/',
+        },
+        {
+          text: 'Edge AI 研究週報（獨立專區）',
+          items: [
+            { text: '📰 週報日曆與全文檢視', link: '/platform/edge-ai-weekly' },
+          ],
+        },
+      ],
+
       '/platform/': [
         {
           text: 'Aurora Engineering Lab 平台根目錄',
           items: [
             { text: '平台技術工作流', link: '/platform/' },
-            { text: 'AI 技術知識日報', link: '/platform/ai-daily' },
             { text: '個人技術作品集', link: '/platform/portfolio' },
+          ],
+        },
+        {
+          text: '獨立週報／日報專區',
+          items: [
+            { text: '🗓️ AI 技術知識日報', link: '/platform/ai-daily' },
+            { text: '📰 Edge AI 研究週報', link: '/platform/edge-ai-weekly' },
           ],
         },
         {

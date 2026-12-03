@@ -38,9 +38,17 @@ features:
     details: LeetCode Day 1–12 解題思路整理，依陣列雙指標、字串鏈結串列與動態規劃分類。
     link: /platform/algorithms/
   - icon: 📰
-    title: AI 技術知識日報
-    details: 每日自動同步更新 AI 工程前線新知與實戰工作流，支援 GitHub API 寫入與自動部署。
+    title: AI 技術知識日報（獨立專區）
+    details: 每日追蹤 AI 工程前線新知與實戰工作流，內建可愛日曆可點選任意日期閱讀。
     link: /platform/ai-daily
+  - icon: 📡
+    title: Edge AI 研究週報（獨立專區）
+    details: 獨立追蹤 Edge AI、語音辨識與 MCU／NPU 部署論文評析，附週報日曆快速切換期數。
+    link: /platform/edge-ai-weekly
+  - icon: 💼
+    title: 個人技術作品集
+    details: 彙整自動化 PC Tool、Gmail 支出追蹤、FPGA 密碼學實現與 AI 工程工作流成果。
+    link: /platform/portfolio
 ---
 
 ## 互動式知識專區探索

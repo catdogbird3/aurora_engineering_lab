@@ -6,6 +6,7 @@ import ArchitectureDiagram from './components/ArchitectureDiagram.vue'
 import TestDemoCompare from './components/TestDemoCompare.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 import HomeInteractiveShowcase from './components/HomeInteractiveShowcase.vue'
+import DigestCalendar from './components/DigestCalendar.vue'
 import './custom.css'
 
 export default {
@@ -17,6 +18,7 @@ export default {
     app.component('TestDemoCompare', TestDemoCompare)
     app.component('MermaidDiagram', MermaidDiagram)
     app.component('HomeInteractiveShowcase', HomeInteractiveShowcase)
+    app.component('DigestCalendar', DigestCalendar)
   },
 } satisfies Theme
 

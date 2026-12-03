@@ -1,6 +1,8 @@
-# Edge AI 研究週報與 AI 實戰庫
+# Edge AI 研究週報
 
 > 以下歷史週報按原刊日期保存，非今日重新查證結果。僅收錄可取得的原文，缺期不補造。
+
+<DigestCalendar title="Edge AI 研究週報日曆" kind="weekly" />
 
 ## 2026-11-20｜Edge AI 多模態研究週報
 
@@ -545,13 +547,3 @@ QK-GCC 必須在兩個房間與 0 dB babble 都降低 MAE／p90，且 babble-onl
 **判讀**： 若 INT8 的 WER 幾乎不變但 speaker／情緒端點明顯下降，就重現了第 5 篇的核心風險：token-level 指標不足以驗收多模態或語音產品。若模型檔變小但 peak RSS 不降，通常要檢查 runtime 是否把權重或 activation 回升到 FP16／FP32。
 
 **資料範圍**： 2026-09-19 至 2026-09-25。數值均取自作者論文／摘要；標示「工程推論」者不是作者實測。查核日期：2026-09-25。
-
----
-
-## 知識庫分類入口
-
-完整階層分類目錄已整合至 [Edge AI 與研究筆記根目錄](/platform/edge-ai/)：
-
-- [AI 新手大禮包（完整系列）](/platform/edge-ai/01-ai-starter-pack/)
-- [SELD 音訊與聲學事件定位](/platform/edge-ai/02-audio-seld/)
-- [密碼學硬體與論文研究（FPGA / Kyber）](/platform/edge-ai/03-crypto-fpga-kyber/)

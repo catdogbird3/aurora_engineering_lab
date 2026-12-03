@@ -1,6 +1,6 @@
 # Edge AI 與研究筆記
 
-AI 工具實戰、Edge AI 開發板、SELD 聲學定位與 FPGA 後量子密碼學研究，另可前往 [Edge AI 歷史研究週報](/platform/edge-ai-weekly) 查閱各期論文判讀。
+AI 工具實戰、Edge AI 開發板、SELD 聲學定位與 FPGA 後量子密碼學研究。
 
 ## 📁 子分類目錄
 
