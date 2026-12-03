@@ -290,7 +290,7 @@ sequenceDiagram
 
 在 Linux 系統中，如何向系統宣告使用的是 2-lane 還是 4-lane？
 
-### 1. Panel C 語言驅動設定（如 [panel-jdi-lt070me05000.c](file:///d:/Firmware/HD309/code/2-lane-MIPI/Rpi5/panel-jdi-lt070me05000.c#L224)）
+### 1. Panel C 語言驅動設定（`panel-jdi-lt070me05000.c`）
 在探測函數 `probe` 中宣告通道數量：
 ```c
 static int jdi_panel_probe(struct mipi_dsi_device *dsi)

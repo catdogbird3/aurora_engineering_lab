@@ -70,6 +70,8 @@ export default defineConfig({
         items: [
           { text: '平台技術工作流', link: '/platform/' },
           { text: '個人技術作品集', link: '/platform/portfolio' },
+          { text: '🚀 精選實戰專案總覽', link: '/platform/projects/' },
+          { text: '🖐️ Edge AI 體感節奏遊戲 (HandGestureGame)', link: '/platform/projects/hand-gesture-game/' },
         ],
       },
     ],
@@ -88,6 +90,38 @@ export default defineConfig({
             { text: 'DEMO 5–7：遠端 SSH、編譯與交付', link: '/courses/firmware-ai-workflow/03-remote-build' },
             { text: 'DEMO 8 & 進階：Git、成熟度與履歷', link: '/courses/firmware-ai-workflow/04-git-maturity-career' },
             { text: '課前準備、訊息與教學策略', link: '/courses/firmware-ai-workflow/05-prep-and-strategy' },
+          ],
+        },
+      ],
+
+      '/platform/projects/hand-gesture-game/': [
+        {
+          text: '← 返回實戰專案總覽',
+          link: '/platform/projects/',
+        },
+        {
+          text: 'Edge AI 體感節奏遊戲（HandGestureGame）',
+          items: [
+            { text: '總覽：系統架構與技術原理', link: '/platform/projects/hand-gesture-game/' },
+            { text: '模組 1：主程式入口與安全部署腳本', link: '/platform/projects/hand-gesture-game/01-entry-and-deploy' },
+            { text: '模組 2：抗卡頓 WebSocket 串流接收器', link: '/platform/projects/hand-gesture-game/02-recamera-streaming' },
+            { text: '模組 3：Hailo-10H NPU 與四層手勢引擎', link: '/platform/projects/hand-gesture-game/03-hailo-npu-and-detector' },
+            { text: '模組 4：VideoCore VII GPU 遊戲引擎', link: '/platform/projects/hand-gesture-game/04-gpu-game-engine' },
+          ],
+        },
+      ],
+
+      '/platform/projects/': [
+        {
+          text: '← 返回平台總覽',
+          link: '/platform/',
+        },
+        {
+          text: '精選實戰專案（Projects）',
+          items: [
+            { text: '📌 專案專區總覽', link: '/platform/projects/' },
+            { text: '🤖 Project 1：AI 韌體除錯與自動化實戰', link: '/courses/firmware-ai-workflow/' },
+            { text: '🖐️ Project 2：Edge AI 體感節奏遊戲', link: '/platform/projects/hand-gesture-game/' },
           ],
         },
       ],
@@ -128,7 +162,15 @@ export default defineConfig({
           text: 'Aurora Engineering Lab 平台根目錄',
           items: [
             { text: '平台技術工作流', link: '/platform/' },
+            { text: '精選實戰專案總覽', link: '/platform/projects/' },
             { text: '個人技術作品集', link: '/platform/portfolio' },
+          ],
+        },
+        {
+          text: '實戰專案（獨立側邊欄分章）',
+          items: [
+            { text: '🤖 AI 韌體除錯與自動化系統', link: '/courses/firmware-ai-workflow/' },
+            { text: '🖐️ Edge AI 體感節奏遊戲 (HandGestureGame)', link: '/platform/projects/hand-gesture-game/' },
           ],
         },
         {

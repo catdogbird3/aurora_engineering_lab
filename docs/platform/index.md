@@ -33,14 +33,21 @@
 
 ### 2. 互動式前端渲染與本機搜尋
 
-透過 `docs/.vitepress/theme/` 註冊全域 Vue 3 元件，讓靜態網頁具備完整教學互動能力，同時不依賴後端伺服器或資料庫：
+透過 `docs/.vitepress/theme/` 註冊 **11 個全域 Vue 3 互動元件／插件**，讓靜態網頁具備完整教學互動、資料視覺化與美術氛圍能力，同時完全零後端資料庫維運：
 
-| 全域元件 | 技術實作與用途 |
+| 全域元件 / 插件 | 技術實作與用途 |
 | --- | --- |
-| `ArchitectureDiagram.vue` | 響應式純 SVG 圖表，使用 CSS 變數自動適配深色／淺色主題 |
-| `PromptCard.vue` | 一鍵複製 Prompt 與訊息範本卡片，含狀態回饋 |
+| `ArchitectureDiagram.vue` | 響應式純 SVG 系統架構圖表，使用 CSS 變數自動適配深色／淺色主題 |
+| `PromptCard.vue` | 一鍵複製 Prompt 與工程訊息範本卡片，含即時狀態回饋 |
 | `InteractiveChecklist.vue` | `0/N` 進度條與核取清單，透過瀏覽器 `localStorage` 持久化記錄進度 |
-| `TestDemoCompare.vue` | 互動切換 `BEFORE FIX` / `AFTER FIX` 測試終端機輸出 |
+| `TestDemoCompare.vue` | 互動切換 `BEFORE FIX` / `AFTER FIX` 測試終端機輸出對比 |
+| `MermaidDiagram.vue` | 動態載入 Mermaid.js 渲染架構流程與泳道圖，隨主題自動切換配色 |
+| `DigestCalendar.vue` | 互動式月曆與期數跳轉器，支援 AI 日報／Edge AI 週報單期精選與全部展開模式 |
+| `HomeInteractiveShowcase.vue` | 首頁 Bento 專區分類篩選標籤、隨機靈感筆記抽卡與即時課程進度同步卡 |
+| `PortfolioShowcase.vue` | 互動式作品集呈現，支援工作經歷時間軸、動態 GIF 專案展示與全螢幕 Lightbox |
+| `AuroraBackdrop.vue` | Canvas 全站極光幕波動、飄雪粒子與雪山湖泊／銀喉長尾山雀視覺背景層 |
+| `AuroraStarIntro.vue` | 聚星聚合進場粒子動畫（支援跨頁自動記憶與隨時手動重播） |
+| `VisitorCounter.vue` | 左下角銀喉長尾山雀可愛浮動拜訪人數計數插件（串接 `Vercount` 計數與本機備援） |
 
 另外透過 `docs/.vitepress/config.mts` 啟用 VitePress 內建 `local` 搜尋索引，使用者不需外接 Algolia 即可全站搜尋中文與程式碼關鍵字。
 
@@ -75,8 +82,9 @@ aurora_engineering_lab/
 │   │       ├── index.ts               # 全域元件註冊
 │   │       ├── custom.css             # 淺色 / 深色主題色票與版面樣式
 │   │       └── components/            # Vue 3 互動元件與 SVG 圖表
-│   ├── courses/firmware-ai-workflow/  # 進階 AI 韌體工程實戰講義 (01–16)
-│   └── platform/                      # 本頁工作流、日報／週報與四大領域筆記
+│   ├── courses/firmware-ai-workflow/  # Project 1：進階 AI 韌體工程實戰講義 (01–16)
+│   └── platform/                      # 本頁工作流、日報／週報、Projects 專案與領域筆記
+│       └── projects/hand-gesture-game/# Project 2：Edge AI 體感節奏遊戲 (架構原理 + 去敏程式碼)
 └── labs/wifi-driver-demo/             # 獨立 C 語言除錯演練專案
 ```
 
@@ -103,8 +111,9 @@ npm run docs:build
 4. **[🛠️ 開發環境與自動化案例（19 篇）](/platform/dev-tools/)** — Docker、AWS IoT、C++/Python 與自動化實戰案例
 5. **[🧩 演算法練功坊（12 篇）](/platform/algorithms/)** — LeetCode Day 1–12 題解筆記
 
-## 獨立週報／日報與作品集
+## 獨立週報／日報與實戰作品
 
+- **[🚀 精選實戰專案總覽（Projects）](/platform/projects/)** — Project 1（AI 韌體自動化工作流）與 Project 2（Edge AI 體感節奏遊戲，含架構原理＋去敏程式碼）
 - **[🗓️ AI 技術知識日報](/platform/ai-daily)** — 附互動日報日曆，可依日期閱讀每日 AI 工程新知
 - **[📰 Edge AI 研究週報](/platform/edge-ai-weekly)** — 附互動週報日曆，追蹤 Edge AI 與 MCU／NPU 部署論文
-- **[💼 個人技術作品集](/platform/portfolio)** — 自動化工程實績與履歷亮點整理
+- **[💼 個人技術作品集](/platform/portfolio)** — 經歷時間軸、GIF 專案牆、獲獎成果與自動化工程實績

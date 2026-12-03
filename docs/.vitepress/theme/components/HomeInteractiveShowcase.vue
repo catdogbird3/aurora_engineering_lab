@@ -84,6 +84,17 @@ const zones: ZoneCard[] = [
     cta: '開啟日報日曆 →',
   },
   {
+    id: 'hand-game',
+    category: 'ai',
+    tag: 'PROJECT · NPU',
+    emoji: '🖐️',
+    count: '架構 + 程式碼',
+    title: 'Edge AI 雙手體感節奏遊戲',
+    desc: 'Hailo-10H NPU 雙模型串聯、抗卡頓串流、VideoCore VII GPU 與去敏原始碼分章。',
+    href: '/platform/projects/hand-gesture-game/',
+    cta: '查看專案架構 →',
+  },
+  {
     id: 'auto',
     category: 'tools',
     tag: 'AUTOMATION',
@@ -102,6 +113,7 @@ const sampleRecommendations = [
   { title: '機器是怎麼聽聲辨位的 - SALSA NIPD 版本', tag: 'SELD', href: '/platform/edge-ai/02-audio-seld/sound-localization-salsa-nipd' },
   { title: '第 31 章｜OpenMV AE3：Alif 雙 NPU 視覺開發板實戰', tag: 'Edge AI', href: '/platform/edge-ai/01-ai-starter-pack/05-openmv-ae3-alif-npu' },
   { title: '案例分享－打造 PC Tool 測試系統介面 (HTML)', tag: 'Automation', href: '/platform/dev-tools/04-automation-cases/case-html-pc-test-tool' },
+  { title: 'Edge AI 雙手體感節奏遊戲：Hailo-10H NPU + GPU 系統架構與原始碼', tag: 'Project', href: '/platform/projects/hand-gesture-game/' },
   { title: 'DEMO 3–4：Wi-Fi Driver Debug 與 Test Case 驗證', tag: 'AI Workflow', href: '/courses/firmware-ai-workflow/02-wifi-debug-test' },
 ]
 

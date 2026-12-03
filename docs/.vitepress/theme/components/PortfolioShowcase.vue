@@ -185,6 +185,18 @@ const projects = [
       '整合光達掃描與 IMU 姿態感測實現自動避障導航',
     ],
   },
+  {
+    title: 'Edge AI 雙手體感節奏遊戲（HandGestureGame）',
+    subtitle: 'Hailo-10H NPU + VideoCore VII GPU + WebSocket 低延遲串流',
+    gif: '/projects/hand-gesture-game/shot_playing.png',
+    href: '/platform/projects/hand-gesture-game/',
+    tags: ['Hailo-10H NPU', 'Raspberry Pi 5', 'OpenGL ES 2.0', 'WebSocket'],
+    bullets: [
+      'TCP_NODELAY + Drop-Oldest 雙執行緒串流解碼與 1.8s 主動重連看門狗',
+      'Hailo-10H 雙模型串聯 (192x192 Palm → 224x224 21 Landmarks Affine 反投影)',
+      'VideoCore VII GPU 紋理快取渲染，並附完整去敏架構文件與原始碼分章',
+    ],
+  },
 ]
 
 const awards = [
@@ -385,6 +397,9 @@ engineer_t aurora = {
         <ul class="pf-project-bullets">
           <li v-for="b in p.bullets" :key="b">{{ b }}</li>
         </ul>
+        <a v-if="p.href" :href="withBase(p.href)" class="pf-chip-btn" style="margin-top: 12px;">
+          📖 查看架構原理與去敏程式碼 →
+        </a>
       </div>
     </div>
   </div>

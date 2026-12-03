@@ -24,13 +24,14 @@
 
 <PortfolioShowcase section="awards" />
 
-## 平台工程與自動化系統整合 {#platform-systems}
+## 精選實戰專案架構專區（Projects） {#platform-systems}
 
-除了硬體韌體與產線測試經驗外，本站本身亦是完整落地的技術工程作品集：
+本站採用 **獨立分章側邊欄（架構與技術原理＋實作拆解）** 整理兩大完整實戰系統：
 
-- **Aurora Engineering Lab 教學與知識平台**：採用 VitePress + Vue 3 + GitHub Actions 建置，支援互動進度條、SVG 架構圖、Mermaid 流程圖、MathJax 數學公式與一鍵複製 Prompt。
-- **AI-Assisted Firmware Engineering 工作流**：整合 Codex Agent、遠端 SSH + `tmux` 編譯、自動化測試與 SHA-256 燒錄檔交付流程。
-- **Wi-Fi Driver 模擬除錯沙盒（`labs/wifi-driver-demo`）**：包含刻意植入狀態機 Bug 的 C 專案、`AGENTS.md`、`build.sh` 與回歸測試範例，適合現場教學與工程展示。
+- **[Project 1｜AI 韌體工程自動化與 Wi-Fi Driver 除錯工作流](/courses/firmware-ai-workflow/)**：整合 Codex Agent、`AGENTS.md`、遠端 SSH + `tmux` 編譯與 SHA-256 燒錄檔交付，並內建 `labs/wifi-driver-demo` C 語言狀態機除錯沙盒。
+- **[Project 2｜Edge AI 雙手體感節奏遊戲（HandGestureGame）](/platform/projects/hand-gesture-game/)**：第 1 頁深度解析 WebSocket 抗卡頓串流、Hailo-10H NPU 雙模型 Affine 反投影、四層自動降級與 VideoCore VII GPU 紋理快取原理，第 2–5 頁收錄全數去敏程式碼。
+- **Aurora Engineering Lab 教學與知識平台**：採用 VitePress + Vue 3 + GitHub Actions 建置，內建 11 個全域互動元件／插件（SVG／Mermaid 圖表、互動日曆、作品集 Lightbox、極光星空與拜訪計數器）。
+- 👉 **[瀏覽完整實戰專案總覽（Projects Hub） →](/platform/projects/)**
 
 ### 自動化工具與實作案例
 
