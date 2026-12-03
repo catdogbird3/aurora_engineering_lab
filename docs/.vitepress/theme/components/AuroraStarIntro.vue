@@ -285,8 +285,11 @@ onBeforeUnmount(() => {
 .aurora-intro-center {
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  padding: 0 24px;
+  padding: 20px 28px;
   opacity: 0;
   transform: scale(0.86);
   transition: opacity 0.48s ease, transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -307,15 +310,19 @@ onBeforeUnmount(() => {
   color: #5eead4;
   border: 1px solid rgba(94, 234, 212, 0.45);
   background: rgba(20, 184, 166, 0.16);
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .aurora-intro-brand {
+  display: inline-block;
   font-size: clamp(2rem, 5vw, 3.4rem);
   font-weight: 800;
+  line-height: 1.35;
+  padding: 0.12em 0.16em;
   letter-spacing: -0.02em;
   background: linear-gradient(125deg, #7dd3fc 10%, #5eead4 52%, #6ee7b7 95%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 24px rgba(45, 212, 191, 0.45));
 }
