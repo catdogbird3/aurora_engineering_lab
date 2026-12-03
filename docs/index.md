@@ -38,11 +38,11 @@ features:
     details: LeetCode Day 1–12 解題思路整理，依陣列雙指標、字串鏈結串列與動態規劃分類。
     link: /platform/algorithms/
   - icon: 📰
-    title: AI 技術知識日報（獨立專區）
+    title: AI 技術知識日報
     details: 每日追蹤 AI 工程前線新知與實戰工作流，內建可愛日曆可點選任意日期閱讀。
     link: /platform/ai-daily
   - icon: 📡
-    title: Edge AI 研究週報（獨立專區）
+    title: Edge AI 研究週報
     details: 獨立追蹤 Edge AI、語音辨識與 MCU／NPU 部署論文評析，附週報日曆快速切換期數。
     link: /platform/edge-ai-weekly
   - icon: 💼

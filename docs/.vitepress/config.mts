@@ -92,7 +92,7 @@ export default defineConfig({
           link: '/platform/',
         },
         {
-          text: 'AI 技術知識日報（獨立專區）',
+          text: 'AI 技術知識日報',
           items: [
             { text: '🗓️ 日報日曆與全文檢視', link: '/platform/ai-daily' },
           ],
@@ -105,7 +105,7 @@ export default defineConfig({
           link: '/platform/',
         },
         {
-          text: 'Edge AI 研究週報（獨立專區）',
+          text: 'Edge AI 研究週報',
           items: [
             { text: '📰 週報日曆與全文檢視', link: '/platform/edge-ai-weekly' },
           ],

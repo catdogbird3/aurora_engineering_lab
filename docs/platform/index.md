@@ -102,6 +102,6 @@ npm run docs:build
 3. **[Edge AI 與研究筆記（17 篇）](/platform/edge-ai/)** — OpenMV AE3、AI Coding IDE、聲學定位與 FPGA Kyber
 4. **[開發環境與實戰案例（19 篇）](/platform/dev-tools/)** — Docker、AWS IoT、C++/Python 與自動化案例
 5. **[演算法練功坊（12 篇）](/platform/algorithms/)** — LeetCode Day 1–12 題解筆記
-6. **[AI 技術知識日報（獨立專區）](/platform/ai-daily)** — 附互動日報日曆，可依日期閱讀每日 AI 工程新知
-7. **[Edge AI 研究週報（獨立專區）](/platform/edge-ai-weekly)** — 附互動週報日曆，獨立追蹤 Edge AI 與 MCU／NPU 部署論文
+6. **[AI 技術知識日報](/platform/ai-daily)** — 附互動日報日曆，可依日期閱讀每日 AI 工程新知
+7. **[Edge AI 研究週報](/platform/edge-ai-weekly)** — 附互動週報日曆，追蹤 Edge AI 與 MCU／NPU 部署論文
 8. **[個人技術作品集](/platform/portfolio)** — 自動化工程實績與履歷亮點整理
