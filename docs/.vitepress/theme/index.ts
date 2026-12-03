@@ -10,6 +10,7 @@ import HomeInteractiveShowcase from './components/HomeInteractiveShowcase.vue'
 import DigestCalendar from './components/DigestCalendar.vue'
 import AuroraStarIntro from './components/AuroraStarIntro.vue'
 import AuroraBackdrop from './components/AuroraBackdrop.vue'
+import VisitorCounter from './components/VisitorCounter.vue'
 import './custom.css'
 
 export default {
@@ -17,6 +18,7 @@ export default {
   Layout() {
     return h(DefaultTheme.Layout, null, {
       'layout-top': () => [h(AuroraBackdrop), h(AuroraStarIntro)],
+      'layout-bottom': () => h(VisitorCounter),
     })
   },
   enhanceApp({ app }) {
@@ -29,5 +31,6 @@ export default {
     app.component('DigestCalendar', DigestCalendar)
     app.component('AuroraStarIntro', AuroraStarIntro)
     app.component('AuroraBackdrop', AuroraBackdrop)
+    app.component('VisitorCounter', VisitorCounter)
   },
 } satisfies Theme
