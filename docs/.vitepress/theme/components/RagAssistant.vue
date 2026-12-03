@@ -243,7 +243,7 @@ ${contextText}`
       role: 'assistant',
       text: reply.trim(),
       citations: hits,
-      badge: 'Gemini RAG',
+      badge: 'Groq RAG',
     })
   } catch (err) {
     const msg = err instanceof Error ? err.message : ''
@@ -253,7 +253,7 @@ ${contextText}`
       id: `a-${Date.now()}`,
       role: 'assistant',
       text: isBusy
-        ? `目前 Gemini 模型處於尖峰忙碌中（${msg}），已自動切換為 **本地知識檢索結果**，點擊下方來源卡片即可直接查看：`
+        ? `目前 Groq 模型處於尖峰忙碌中（${msg}），已自動切換為 **本地知識檢索結果**，點擊下方來源卡片即可直接查看：`
         : `目前 AI 生成代理暫時未回應（例如本機預覽網域受 CORS 保護或網路逾時），已自動切換為 **本地知識檢索結果**，點擊下方來源卡片即可直接查看：`,
       citations: hits,
       badge: '本地檢索備援',
@@ -295,7 +295,7 @@ ${contextText}`
             class="rag-mode-btn"
             :class="{ active: useAi }"
             @click="useAi = !useAi"
-            title="切換：Gemini AI 總結 vs 純本地極速檢索"
+            title="切換：Groq AI 總結 vs 純本地極速檢索"
           >
             {{ useAi ? '🤖 AI 總結' : '⚡ 純檢索' }}
           </button>
@@ -366,7 +366,7 @@ ${contextText}`
             </div>
 
             <div v-if="isLoading" class="rag-msg assistant">
-              <div class="rag-msg-badge">Gemini RAG</div>
+              <div class="rag-msg-badge">Groq RAG</div>
               <div class="rag-loading">正在檢索知識塊並統整重點… ✨</div>
             </div>
           </div>
