@@ -125,6 +125,17 @@ function scrollToBottom() {
   })
 }
 
+function formatMessageHtml(text: string): string {
+  const escaped = text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+  return escaped
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\n/g, '<br>')
+}
+
 function openChunk(url: string) {
   router.go(withBase(url))
   if (typeof window !== 'undefined' && window.innerWidth < 640) {
@@ -186,22 +197,37 @@ ${q}
 【站內檢索筆記片段】
 ${contextText}`
 
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 20000)
-
-    const resp = await fetch(WORKER_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.35, maxOutputTokens: 900 },
-      }),
-      signal: controller.signal,
+    const payload = JSON.stringify({
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.35, maxOutputTokens: 900 },
     })
-    clearTimeout(timer)
 
-    if (!resp.ok) {
-      throw new Error(`HTTP ${resp.status}`)
+    let resp: Response | null = null
+    let lastStatus = 0
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const controller = new AbortController()
+      const timer = setTimeout(() => controller.abort(), 20000)
+      try {
+        resp = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload,
+          signal: controller.signal,
+        })
+      } finally {
+        clearTimeout(timer)
+      }
+      lastStatus = resp.status
+      if (resp.ok || (resp.status !== 503 && resp.status !== 429)) {
+        break
+      }
+      if (attempt === 0) {
+        await new Promise((r) => setTimeout(r, 900))
+      }
+    }
+
+    if (!resp || !resp.ok) {
+      throw new Error(`HTTP ${lastStatus || 0}`)
     }
 
     const data = await resp.json()
@@ -219,12 +245,16 @@ ${contextText}`
       citations: hits,
       badge: 'Gemini RAG',
     })
-  } catch {
-    // Graceful fallback when running on localhost (CORS) or upstream timeout
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : ''
+    const isBusy = msg.includes('503') || msg.includes('429')
+    // Graceful fallback when Gemini upstream is busy (503/429) or running on localhost (CORS)
     messages.value.push({
       id: `a-${Date.now()}`,
       role: 'assistant',
-      text: `目前 AI 生成代理暫時未回應（例如本機預覽網域受 CORS 保護或網路逾時），已自動切換為**本地知識檢索結果**，點擊下方來源卡片即可直接查看：`,
+      text: isBusy
+        ? `目前 Gemini 模型處於尖峰忙碌中（${msg}），已自動切換為 **本地知識檢索結果**，點擊下方來源卡片即可直接查看：`
+        : `目前 AI 生成代理暫時未回應（例如本機預覽網域受 CORS 保護或網路逾時），已自動切換為 **本地知識檢索結果**，點擊下方來源卡片即可直接查看：`,
       citations: hits,
       badge: '本地檢索備援',
     })
@@ -316,7 +346,7 @@ ${contextText}`
           <div v-else class="rag-msgs">
             <div v-for="m in messages" :key="m.id" class="rag-msg" :class="m.role">
               <div v-if="m.badge" class="rag-msg-badge">{{ m.badge }}</div>
-              <div class="rag-msg-text">{{ m.text }}</div>
+              <div class="rag-msg-text" v-html="formatMessageHtml(m.text)" />
               <div v-if="m.citations?.length" class="rag-cite-list">
                 <button
                   v-for="c in m.citations"
@@ -570,7 +600,16 @@ ${contextText}`
 }
 
 .rag-msg-text {
-  white-space: pre-wrap;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.rag-msg-text :deep(code) {
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  background: rgba(148, 163, 184, 0.16);
+  font-family: var(--vp-font-family-mono);
 }
 
 .rag-cite-list {
