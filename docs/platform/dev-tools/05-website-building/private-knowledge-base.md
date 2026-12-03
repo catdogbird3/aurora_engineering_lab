@@ -217,3 +217,192 @@ curl -sS -D headers.txt -o response.txt 'https://private.example.com/notes/examp
 - [GitHub Repository 文件](https://docs.github.com/en/repositories)
 
 本文為實際建置經驗的去識別化整理；範例程式與安全驗收清單尚未在獨立示範環境重新完整部署驗證。
+
+## 11｜逐步操作圖解：從零開始
+
+以下是依建置經驗重繪的操作示意，不是即時官方截圖。按鈕名稱可能因帳號、語言及控制台版本而異；遇到不同介面請以官方文件與實際欄位功能為準。全程先使用虛構筆記。
+
+### Step 1｜GitHub｜建立私人版本庫
+
+**進入位置：** github.com → 右上角 + → New repository
+
+![GitHub｜建立私人版本庫操作示意](/tutorial-private-notes/step-1.svg)
+
+| 欄位 | 操作與填寫內容 |
+|---|---|
+| Repository name | private-notes-demo |
+| Visibility | Private |
+| Add README | 不勾選（已有本機專案） |
+
+**執行：** Create repository。
+
+**完成驗收：** 看到 Private 標籤；不要開啟 GitHub Pages。
+
+### Step 2｜GitHub｜上傳專案
+
+**進入位置：** Repository → Code → HTTPS
+
+![GitHub｜上傳專案操作示意](/tutorial-private-notes/step-2.svg)
+
+| 欄位 | 操作與填寫內容 |
+|---|---|
+| Remote URL | 複製新版本庫 HTTPS URL |
+| Branch | main |
+
+**執行：** git push。
+
+**完成驗收：** Code 頁面看到 package.json、docs 與 wrangler.jsonc。
+
+在本機專案目錄執行（先完成第 02、03 節與 wrangler.jsonc）：
+
+```bash
+git init
+git add .
+git commit -m "Initial demo"
+git branch -M main
+git remote add origin https://github.com/EXAMPLE/private-notes-demo.git
+git push -u origin main
+```
+
+若 remote 已存在，先用 `git remote -v` 確認，不要重複新增。Windows 可使用 Git Bash。
+
+### Step 3｜Cloudflare｜建立 Worker
+
+**進入位置：** Dashboard → Workers & Pages → Create application
+
+![Cloudflare｜建立 Worker操作示意](/tutorial-private-notes/step-3.svg)
+
+| 欄位 | 操作與填寫內容 |
+|---|---|
+| 產品 | Workers（不是 Pages） |
+| 來源 | Connect to Git / Import a repository |
+| Git provider | GitHub |
+
+**執行：** Connect GitHub。
+
+**完成驗收：** 進入 GitHub App 授權或版本庫選擇畫面。
+
+### Step 4｜GitHub App｜限定授權
+
+**進入位置：** GitHub App installation → Repository access
+
+![GitHub App｜限定授權操作示意](/tutorial-private-notes/step-4.svg)
+
+| 欄位 | 操作與填寫內容 |
+|---|---|
+| Repository access | Only select repositories |
+| Repository | private-notes-demo |
+
+**執行：** Install / Save。
+
+**完成驗收：** 返回 Cloudflare 並選取示範 repo。
+
+### Step 5｜Cloudflare｜建置設定
+
+**進入位置：** Worker → Settings → Builds（初次建立亦可能顯示設定表單）
+
+![Cloudflare｜建置設定操作示意](/tutorial-private-notes/step-5.svg)
+
+| 欄位 | 操作與填寫內容 |
+|---|---|
+| Worker name | private-notes-demo |
+| Production branch | main |
+| Root directory | / |
+| Build command | npm run docs:build |
+| Deploy command | npx wrangler deploy |
+
+**執行：** Save / Deploy。
+
+**完成驗收：** Build log 出現 VitePress build 成功及 Worker 部署完成。
+
+### Step 6｜Cloudflare｜建置憑證
+
+**進入位置：** Worker → Settings → Builds → API token（若出現缺少憑證）
+
+![Cloudflare｜建置憑證操作示意](/tutorial-private-notes/step-6.svg)
+
+| 欄位 | 操作與填寫內容 |
+|---|---|
+| Token | 使用建置服務提供的建立憑證流程 |
+| Scope | 限必要帳號及部署權限 |
+
+**執行：** Create token / Save。
+
+**完成驗收：** 建置服務可使用憑證；不要把 token 複製到 repo。
+
+### Step 7｜Cloudflare｜開啟 Access
+
+**進入位置：** Worker → Access（部分介面位於 Settings 的 Access 區域）
+
+![Cloudflare｜開啟 Access操作示意](/tutorial-private-notes/step-7.svg)
+
+| 欄位 | 操作與填寫內容 |
+|---|---|
+| Protect this Worker behind Access | 啟用 |
+| Scope | All traffic |
+| Authentication policy | Cloudflare account members（僅限適用的單人帳號） |
+| Action | Allow |
+
+**執行：** Save / Enable。
+
+**完成驗收：** 確認顯示正式與預覽 URL 均需登入；若未涵蓋則另設保護或停用。
+
+### Step 8｜Cloudflare｜檢查成員
+
+**進入位置：** Account → Manage Account → Members（名稱可能不同）
+
+![Cloudflare｜檢查成員操作示意](/tutorial-private-notes/step-8.svg)
+
+| 欄位 | 操作與填寫內容 |
+|---|---|
+| Members | 確認所有現有成員 |
+| Invitations | 檢查待接受邀請 |
+| MFA | 啟用多因素驗證 |
+
+**執行：** Review。
+
+**完成驗收：** 若不是單人帳號，改用限定指定身分的 Access 政策。
+
+### Step 9｜瀏覽器｜驗收未登入
+
+**進入位置：** Chrome → ⋮ → 新增無痕分頁
+
+![瀏覽器｜驗收未登入操作示意](/tutorial-private-notes/step-9.svg)
+
+| 欄位 | 操作與填寫內容 |
+|---|---|
+| URL | https://private.example.com/ |
+| Deep link | /notes/example |
+| Assets | 從 Network 複製實際資產 URL |
+
+**執行：** Enter。
+
+**完成驗收：** 應出現登入或拒絕，不應看到筆記或資產內容。
+
+### Step 10｜瀏覽器｜驗收授權登入
+
+**進入位置：** Access 登入頁 → 選擇已設定的身分提供者
+
+![瀏覽器｜驗收授權登入操作示意](/tutorial-private-notes/step-10.svg)
+
+| 欄位 | 操作與填寫內容 |
+|---|---|
+| Identity | 授權的測試帳號 |
+| MFA | 依登入流程完成 |
+
+**執行：** Sign in。
+
+**完成驗收：** 能閱讀首頁及文章；另用未授權帳號驗證拒絕。
+
+## 12｜常見卡關與下一步
+
+| 現象 | 到哪裡檢查 | 修正 |
+|---|---|---|
+| 找不到私人 repo | GitHub Settings → Applications → Installed GitHub Apps | Configure，將示範 repo 加入授權 |
+| Build failed | Worker → Deployments / Builds → 該次紀錄 | 展開 log，先修第一個錯誤；本機執行 npm run docs:build |
+| 找不到 dist | Worker → Settings → Builds；wrangler.jsonc | 確認 root、build 指令與 assets.directory 一致 |
+| Token unavailable | Worker → Settings → Builds | 依控制台建立或更新建置憑證，再重試 |
+| 無痕仍可看到文章 | Worker → Access、Domains & Routes、preview 設定 | 停止放入私人資料，修正所有入口的政策並重測 |
+| 更新未生效 | Deployments → 最新 commit | 確認部署成功，再重新整理或清除快取 |
+
+通過第 08 節所有驗收後，才將虛構內容替換為自己的筆記。每次新增網域、預覽入口或改動 Access 政策都應重新驗收。
