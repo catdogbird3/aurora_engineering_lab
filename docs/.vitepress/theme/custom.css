@@ -123,32 +123,39 @@
   text-shadow: 0 2px 14px rgba(8, 20, 27, 0.65);
 }
 
-/* Reduce excessive right whitespace on wide screens */
-@media (min-width: 1280px) {
-  .VPDoc .container {
-    max-width: 1380px !important;
+/* Left-align article area with ~1cm (36px) gap from left sidebar */
+@media (min-width: 960px) {
+  .VPDoc.has-sidebar {
+    padding-left: 36px !important;
+    padding-right: 28px !important;
   }
 
-  .VPDoc .content {
+  .VPDoc.has-sidebar .container {
+    margin: 0 !important;
     max-width: none !important;
+    justify-content: flex-start !important;
   }
 
-  .VPDoc.has-aside .content-container {
-    max-width: 960px !important;
+  .VPDoc.has-sidebar .content {
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 28px !important;
+    flex: 1 1 auto !important;
+  }
+
+  .VPDoc.has-sidebar .content-container {
+    margin: 0 !important;
+    max-width: 1060px !important;
+  }
+
+  .VPDoc.has-sidebar .aside {
+    margin-left: auto !important;
   }
 }
 
 @media (min-width: 1440px) {
-  .VPDoc:not(.has-sidebar) .container {
-    max-width: 1440px !important;
-  }
-
-  .VPDoc:not(.has-sidebar) .content {
-    max-width: 1120px !important;
-  }
-
-  .VPDoc.has-aside .content-container {
-    max-width: 1080px !important;
+  .VPDoc.has-sidebar .content-container {
+    max-width: 1140px !important;
   }
 }
 
