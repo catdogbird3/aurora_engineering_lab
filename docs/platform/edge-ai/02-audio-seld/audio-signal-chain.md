@@ -52,9 +52,10 @@
 ### 1. PCM (Pulse Code Modulation)
 這是所有數位音訊的核心。透過「採樣」與「量化」將連續波形轉為離散數值。
 * **重要指標：**
-    * **信噪比 (SNR):** 理論最大值由位深 $n$ 決定：
-        $$SNR \approx 6.02 \times n + 1.76 \text{ dB}$$
-    * **位元率 (Bitrate):** $$Bitrate = \text{Sampling Rate} \times \text{Bit Depth} \times \text{Channels}$$
+    * **信噪比 (SNR)：** 理論最大值由位深 $n$ 決定：
+      $$\text{SNR} \approx 6.02 \times n + 1.76 \text{ dB}$$
+    * **位元率 (Bitrate)：**
+      $$\text{Bitrate} = \text{Sampling Rate} \times \text{Bit Depth} \times \text{Channels}$$
 * **變體：** **A-law / $\mu$-law**。這是一種非線性量化，常用於早期的數位電話系統，用 8-bit 的空間達到接近 12-bit 的動態範圍。
 ### 2. LPCM (Linear PCM): 
 
@@ -91,7 +92,7 @@
 
 ---
 
-## 四、 韌體開發者的核心概念
+## 五、 韌體開發者的核心概念
 在實作音訊系統時，你必須掌握以下三個機制：
 
 1.  **DMA (Direct Memory Access):**
