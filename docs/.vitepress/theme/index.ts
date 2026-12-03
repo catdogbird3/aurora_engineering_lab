@@ -1,5 +1,6 @@
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
+import { h } from 'vue'
 import PromptCard from './components/PromptCard.vue'
 import InteractiveChecklist from './components/InteractiveChecklist.vue'
 import ArchitectureDiagram from './components/ArchitectureDiagram.vue'
@@ -7,10 +8,16 @@ import TestDemoCompare from './components/TestDemoCompare.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 import HomeInteractiveShowcase from './components/HomeInteractiveShowcase.vue'
 import DigestCalendar from './components/DigestCalendar.vue'
+import AuroraStarIntro from './components/AuroraStarIntro.vue'
 import './custom.css'
 
 export default {
   extends: DefaultTheme,
+  Layout() {
+    return h(DefaultTheme.Layout, null, {
+      'layout-top': () => h(AuroraStarIntro),
+    })
+  },
   enhanceApp({ app }) {
     app.component('PromptCard', PromptCard)
     app.component('InteractiveChecklist', InteractiveChecklist)
@@ -19,6 +26,6 @@ export default {
     app.component('MermaidDiagram', MermaidDiagram)
     app.component('HomeInteractiveShowcase', HomeInteractiveShowcase)
     app.component('DigestCalendar', DigestCalendar)
+    app.component('AuroraStarIntro', AuroraStarIntro)
   },
 } satisfies Theme
-

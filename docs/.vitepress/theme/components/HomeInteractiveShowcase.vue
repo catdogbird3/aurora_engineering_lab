@@ -148,6 +148,12 @@ function rollRandomNote() {
   }
   randomIndex.value = next
 }
+
+function replayStarIntro() {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('aurora-replay-intro'))
+  }
+}
 </script>
 
 <template>
@@ -215,9 +221,14 @@ function rollRandomNote() {
           {{ pickedNote.title }} →
         </a>
       </div>
-      <button type="button" class="kawaii-roll-btn" @click="rollRandomNote">
-        ✨ 換一篇靈感
-      </button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="kawaii-roll-btn" @click="rollRandomNote">
+          ✨ 換一篇靈感
+        </button>
+        <button type="button" class="kawaii-replay-btn" @click="replayStarIntro">
+          🌌 重播星空開場
+        </button>
+      </div>
     </div>
 
     <!-- Clickable Interactive KPI Cards -->
@@ -323,6 +334,23 @@ function rollRandomNote() {
 
 .kawaii-roll-btn:hover {
   transform: translateY(-2px) scale(1.04);
+}
+
+.kawaii-replay-btn {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--aurora-card-border);
+  background: var(--aurora-surface-elevated);
+  color: var(--vp-c-brand-1);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
+}
+
+.kawaii-replay-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: var(--vp-c-brand-1);
 }
 
 .kawaii-kpi-link {
