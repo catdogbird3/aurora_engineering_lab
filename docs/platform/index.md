@@ -44,7 +44,7 @@
 | `MermaidDiagram.vue` | 動態載入 Mermaid.js 渲染架構流程與泳道圖，隨主題自動切換配色 |
 | `DigestCalendar.vue` | 互動式月曆與期數跳轉器，支援 AI 日報／Edge AI 週報單期精選與全部展開模式 |
 | `HomeInteractiveShowcase.vue` | 首頁 Bento 專區分類篩選標籤、隨機靈感筆記抽卡與即時課程進度同步卡 |
-| `PortfolioShowcase.vue` | 互動式作品集呈現，支援工作經歷時間軸、動態 GIF 專案展示與全螢幕 Lightbox |
+| `PortfolioShowcase.vue` | 互動式作品集呈現，支援動態 GIF 專案展示、學歷獎項與全螢幕 Lightbox |
 | `AuroraBackdrop.vue` | Canvas 全站極光幕波動、飄雪粒子與雪山湖泊／銀喉長尾山雀視覺背景層 |
 | `AuroraStarIntro.vue` | 聚星聚合進場粒子動畫（支援跨頁自動記憶與隨時手動重播） |
 | `VisitorCounter.vue` | 左下角銀喉長尾山雀可愛浮動拜訪人數計數插件（串接 `Vercount` 計數與本機備援） |
@@ -116,4 +116,4 @@ npm run docs:build
 - **[🚀 精選實戰專案總覽（Projects）](/platform/projects/)** — Project 1（AI 韌體自動化工作流）與 Project 2（Edge AI 體感節奏遊戲，含架構原理＋去敏程式碼）
 - **[🗓️ AI 技術知識日報](/platform/ai-daily)** — 附互動日報日曆，可依日期閱讀每日 AI 工程新知
 - **[📰 Edge AI 研究週報](/platform/edge-ai-weekly)** — 附互動週報日曆，追蹤 Edge AI 與 MCU／NPU 部署論文
-- **[💼 個人技術作品集](/platform/portfolio)** — 經歷時間軸、GIF 專案牆、獲獎成果與自動化工程實績
+- **[💼 個人技術作品集](/platform/portfolio)** — 技術棧卡片、GIF 專案牆、獲獎成果與自動化工程實績

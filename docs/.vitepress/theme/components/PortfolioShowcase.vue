@@ -4,7 +4,7 @@ import { withBase } from 'vitepress'
 
 const props = withDefaults(
   defineProps<{
-    section: 'hero' | 'skills' | 'experience' | 'projects' | 'education' | 'awards'
+    section: 'hero' | 'skills' | 'projects' | 'education' | 'awards'
   }>(),
   { section: 'hero' }
 )
@@ -89,53 +89,6 @@ const skillGroups = [
       { name: 'Raspberry Pi + Docker', desc: '自動化部署、容器化邊緣推論與多感測測試環境' },
       { name: '熱像儀人形辨識 + LiDAR', desc: 'YOLOv8 影像推論與光達距離調校之多感測整合' },
       { name: '小車控制整合', desc: 'STM32 + 霍爾馬達 + IMU 陀螺儀控制與自動避障應用' },
-    ],
-  },
-]
-
-const experiences = [
-  {
-    company: '久鼎金屬 TranzX / JD Components',
-    role: '韌體工程師',
-    period: '2024/09 – 至今',
-    project: '產品 / 專案：E-Dropper（BLE + 馬達控制 + 量產測試流程）',
-    active: true,
-    groups: [
-      {
-        title: '韌體與系統整合',
-        color: 'mint',
-        bullets: [
-          '開發與維護 Nordic nRF BLE 韌體（Central / Peripheral），處理連線流程、配對綁定、回連策略與穩定性議題。',
-          '建置 DFU / Bootloader 更新流程：封包產生、hex 合併與燒錄驗證。',
-          '與馬達控制板整合：透過 UART / CAN 進行命令解析、狀態回報與感測資料讀取。',
-        ],
-      },
-      {
-        title: '產線與測試工具化',
-        color: 'amber',
-        bullets: [
-          '規劃產線治具測試流程：測項設計、站別流程、旗標與追溯欄位定義。',
-          '使用 Python / Tkinter 開發測試與記錄工具，協助產線測試流程標準化。',
-        ],
-      },
-    ],
-  },
-  {
-    company: '光聯科技',
-    role: '電子工程師',
-    period: '2018 – 2024/07',
-    project: '顯示驅動與 8051 MCU 量產測試開發',
-    active: false,
-    groups: [
-      {
-        title: '核心職責與成果',
-        color: 'sky',
-        bullets: [
-          '8051 MCU 電控與測試相關開發與治具整合。',
-          'LCM 模組「點亮與測試」流程：測試驗證、異常排除與流程穩定化。',
-          '協助測試模組與治具導入及標準化，提升可重複測試性與品質一致性。',
-        ],
-      },
     ],
   },
 ]
@@ -258,7 +211,7 @@ const awards = [
           <div class="pf-avatar-ring">
             <img
               :src="withBase('/portfolio/IMG20251231110705.jpg')"
-              alt="文偉君 Wei Chun Wen"
+              alt="Aurora"
               class="pf-avatar"
               loading="lazy"
             />
@@ -266,10 +219,10 @@ const awards = [
           <div>
             <div class="pf-status-pill">
               <span class="pf-pulse-dot" />
-              <span>Available for opportunities · 📍 台灣</span>
+              <span>Available for opportunities · 📍 Taiwan</span>
             </div>
-            <div class="pf-name">文偉君 <span class="pf-name-en">Wei Chun Wen</span></div>
-            <div class="pf-handle">Aurora · Firmware &amp; Edge AI Engineer</div>
+            <div class="pf-name"><span class="pf-name-en">Aurora</span></div>
+            <div class="pf-handle">Firmware &amp; Edge AI Engineer</div>
           </div>
         </div>
 
@@ -283,7 +236,6 @@ const awards = [
 
         <div class="pf-quick-links">
           <a href="#core-skills" class="pf-chip-btn">🔧 核心技能</a>
-          <a href="#experience" class="pf-chip-btn">💼 工作經歷</a>
           <a href="#projects" class="pf-chip-btn">🚀 精選專案 (GIF)</a>
           <a href="#education" class="pf-chip-btn">🎓 學歷實績</a>
           <a href="#awards" class="pf-chip-btn">🏆 獲獎紀錄</a>
@@ -309,7 +261,7 @@ const awards = [
 } engineer_t;
 
 engineer_t aurora = {
-    .name = <span class="c-str">"Wei Chun Wen"</span>,
+    .name = <span class="c-str">"Aurora"</span>,
     .expertise = {
         <span class="c-str">"BLE nRF52/54"</span>,
         <span class="c-str">"DFU/Bootloader"</span>,
@@ -345,31 +297,6 @@ engineer_t aurora = {
         <div v-for="it in g.items" :key="it.name" class="pf-skill-item">
           <div class="pf-skill-name">{{ it.name }}</div>
           <div class="pf-skill-desc">{{ it.desc }}</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- EXPERIENCE SECTION -->
-  <div v-else-if="section === 'experience'" class="pf-timeline">
-    <div v-for="exp in experiences" :key="exp.company" class="pf-tl-item">
-      <div class="pf-tl-dot" :class="{ active: exp.active }" />
-      <div class="pf-glass pf-tl-card">
-        <div class="pf-tl-head">
-          <div>
-            <div class="pf-tl-company">{{ exp.company }}</div>
-            <div class="pf-tl-role">{{ exp.role }}</div>
-          </div>
-          <span class="pf-period-badge">{{ exp.period }}</span>
-        </div>
-        <div class="pf-tl-project">{{ exp.project }}</div>
-        <div class="pf-tl-groups">
-          <div v-for="grp in exp.groups" :key="grp.title" class="pf-tl-group">
-            <div class="pf-tl-group-title" :data-color="grp.color">{{ grp.title }}</div>
-            <ul>
-              <li v-for="b in grp.bullets" :key="b">{{ b }}</li>
-            </ul>
-          </div>
         </div>
       </div>
     </div>
@@ -750,117 +677,6 @@ engineer_t aurora = {
   margin-top: 3px;
   font-size: 12.5px;
   line-height: 1.5;
-  color: var(--vp-c-text-2);
-}
-
-/* TIMELINE */
-.pf-timeline {
-  position: relative;
-  padding-left: 24px;
-  margin: 14px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.pf-timeline::before {
-  content: '';
-  position: absolute;
-  left: 7px;
-  top: 8px;
-  bottom: 8px;
-  width: 2.5px;
-  background: linear-gradient(180deg, #14b8a6, #0ea5e9);
-  border-radius: 999px;
-}
-
-.pf-tl-item {
-  position: relative;
-}
-
-.pf-tl-dot {
-  position: absolute;
-  left: -24px;
-  top: 18px;
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: #0ea5e9;
-  border: 3px solid var(--vp-c-bg);
-  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.35);
-}
-
-.pf-tl-dot.active {
-  background: #14b8a6;
-  box-shadow: 0 0 12px rgba(20, 184, 166, 0.75);
-}
-
-.pf-tl-card {
-  padding: 18px 20px;
-}
-
-.pf-tl-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.pf-tl-company {
-  font-size: 17.5px;
-  font-weight: 800;
-  color: var(--vp-c-text-1);
-}
-
-.pf-tl-role {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--vp-c-brand-1);
-}
-
-.pf-period-badge {
-  padding: 4px 11px;
-  border-radius: 999px;
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
-  font-weight: 700;
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  border: 1px solid var(--aurora-card-border);
-}
-
-.pf-tl-project {
-  margin: 8px 0 12px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--vp-c-text-2);
-}
-
-.pf-tl-groups {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 12px;
-}
-
-.pf-tl-group {
-  padding: 10px 13px;
-  border-radius: 12px;
-  background: var(--vp-c-bg-soft);
-}
-
-.pf-tl-group-title {
-  font-size: 13.5px;
-  font-weight: 800;
-  color: var(--vp-c-brand-1);
-  margin-bottom: 6px;
-}
-
-.pf-tl-group ul {
-  margin: 0;
-  padding-left: 16px;
-  font-size: 13px;
-  line-height: 1.6;
   color: var(--vp-c-text-2);
 }
 

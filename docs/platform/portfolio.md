@@ -6,10 +6,6 @@
 
 <PortfolioShowcase section="skills" />
 
-## 工作經歷（Experience） {#experience}
-
-<PortfolioShowcase section="experience" />
-
 ## 精選硬體與嵌入式專案（Featured Projects） {#projects}
 
 > 💡 點擊任一專案 GIF 或下方得獎照片，皆可開啟高解析度大圖檢視（按 `Esc` 或點擊背景關閉）。
