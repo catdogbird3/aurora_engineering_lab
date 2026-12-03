@@ -49,18 +49,19 @@
 | `AuroraBackdrop.vue` | Canvas 全站極光幕波動、飄雪粒子與雪山湖泊／銀喉長尾山雀視覺背景層 |
 | `AuroraStarIntro.vue` | 聚星聚合進場粒子動畫（支援跨頁自動記憶與隨時手動重播） |
 | `VisitorCounter.vue` | 左下角銀喉長尾山雀可愛浮動拜訪人數計數插件（串接 `Vercount` 計數與本機備援） |
-| `RagAssistant.vue` | 右下角知識雲浮動 RAG 小助手，建置期自動切塊並串接 Cloudflare Worker + Gemini 跨筆記檢索作答 |
+| `RagAssistant.vue` | 右下角知識雲浮動 RAG 小助手，建置期自動切塊（`rag.data.ts`）並串接 **Cloudflare Worker + Groq Llama 3.3**（約 0.6s 秒回）跨筆記檢索作答，亦支援一鍵切換純本地極速檢索 |
 
-另外透過 `docs/.vitepress/config.mts` 啟用 VitePress 內建 `local` 搜尋索引，使用者不需外接 Algolia 即可全站搜尋中文與程式碼關鍵字。
+另外透過 `docs/.vitepress/config.mts` 啟用 VitePress 內建 `local` 搜尋索引，並搭配建置期產生的 `rag.data.ts` 全站知識塊，使用者不需外接付費搜尋服務即可進行關鍵字與 AI 語意統整檢索。
 
-### 3. Git Push 自動部署流水線（CI/CD）
+### 3. Git Push 自動部署與邊緣 AI 代理（CI/CD + Serverless）
 
-專案根目錄的 `.github/workflows/deploy.yml` 定義了完整的自動化建置流程：
+專案根目錄的 `.github/workflows/deploy.yml` 與 Cloudflare Worker 共同構成零成本線上架構：
 
 1. 開發者或 AI Agent 將修改推入 `main` 分支（或手動觸發 `workflow_dispatch`）。
 2. GitHub Actions 在 `ubuntu-latest` 環境中安裝 Node.js 22 並執行 `npm ci`。
-3. `config.mts` 會依 `GITHUB_REPOSITORY` 環境變數自動推導 GitHub Pages 的 `base` 路徑（例如 `/aurora_engineering_lab/`），而本機預覽則維持 `/`。
-4. 執行 `npm run docs:build` 輸出靜態檔案至 `docs/.vitepress/dist`，再透過 `actions/upload-pages-artifact` 與 `actions/deploy-pages` 自動發布至 HTTPS 網站。
+3. `config.mts` 會依 `GITHUB_REPOSITORY` 環境變數自動推導 GitHub Pages 的 `base` 路徑，而本機預覽則維持 `/`。
+4. 執行 `npm run docs:build`（同步執行 `sidebar-builder.mts`、`counts.data.ts` 與 `rag.data.ts`）輸出靜態檔案至 `docs/.vitepress/dist`，並透過 `actions/deploy-pages` 發布至 HTTPS 網站。
+5. **Cloudflare Workers 安全轉發層（`aurora-rag-proxy`）**：將 `GROQ_API_KEY` 加密存放在 Cloudflare Secrets 中，並以 `Access-Control-Allow-Origin` 嚴格鎖定僅允許 `https://catdogbird3.github.io` 呼叫，自動依序嘗試 `llama-3.3-70b-versatile` 與可用開源模型。
 
 ### 4. AI 協作與自動化內容擴充
 
@@ -76,17 +77,22 @@
 ```text
 aurora_engineering_lab/
 ├── .github/workflows/deploy.yml       # GitHub Pages 自動建置與部署工作流
+├── scripts/studio-server.mjs          # Aurora Content Studio 本機內容管理後台
 ├── docs/
-│   ├── index.md                       # 平台首頁 (Hero + 功能入口)
+│   ├── index.md                       # 平台首頁 (Hero + Bento 知識入口)
+│   ├── public/logo.png                # 銀喉長尾山雀 × 極光站點 Logo 與 Favicon
 │   ├── .vitepress/
-│   │   ├── config.mts                 # 導覽列、側邊欄、搜尋與動態 base 設定
+│   │   ├── config.mts                 # 導覽列、側邊欄與全站搜尋設定
+│   │   ├── sidebar-builder.mts        # 資料夾自動掃描與側邊欄產生器
 │   │   └── theme/
-│   │       ├── index.ts               # 全域元件註冊
+│   │       ├── index.ts               # 13 個全域元件與極光插件註冊
 │   │       ├── custom.css             # 淺色 / 深色主題色票與版面樣式
-│   │       └── components/            # Vue 3 互動元件與 SVG 圖表
+│   │       ├── counts.data.ts         # 建置期自動統計各領域文章篇數
+│   │       ├── rag.data.ts            # 建置期全站 Markdown 知識切塊索引
+│   │       └── components/            # Vue 3 互動元件、RAG 視窗與 SVG 圖表
 │   ├── courses/firmware-ai-workflow/  # AI 實戰講義 Project 2：韌體自動化工作流 (01–16)
 │   └── platform/                      # 本頁工作流、日報／週報、Projects 專案與領域筆記
-│       └── projects/hand-gesture-game/# Project 2：Edge AI 體感節奏遊戲 (架構原理 + 去敏程式碼)
+│       └── projects/                  # Project 3（體感節奏遊戲）與 Project 4（A3C 強化學習）
 └── labs/wifi-driver-demo/             # 獨立 C 語言除錯演練專案
 ```
 
@@ -115,7 +121,7 @@ npm run docs:build
 
 ## 獨立週報／日報與實戰作品
 
-- **[🚀 精選實戰專案總覽（Projects）](/platform/projects/)** — Project 1（AI 韌體自動化工作流）與 Project 2（Edge AI 體感節奏遊戲，含架構原理＋去敏程式碼）
+- **[🤖 AI 實戰講義（4 大專案統一入口）](/platform/edge-ai/01-ai-starter-pack/)** — 整合 **AI 新手大禮包**、**AI 韌體除錯與自動化**、**HandGestureGame 體感遊戲** 與 **A3C 高速公路強化學習**
 - **[🗓️ AI 技術知識日報](/platform/ai-daily)** — 附互動日報日曆，可依日期閱讀每日 AI 工程新知
 - **[📰 Edge AI 研究週報](/platform/edge-ai-weekly)** — 附互動週報日曆，追蹤 Edge AI 與 MCU／NPU 部署論文
 - **[💼 個人技術作品集](/platform/portfolio)** — 技術棧卡片、GIF 專案牆、獲獎成果與自動化工程實績

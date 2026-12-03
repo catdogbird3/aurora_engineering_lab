@@ -195,25 +195,25 @@ defineProps<{
 
       <!-- Step 1: Authoring -->
       <rect x="16" y="28" width="200" height="196" rx="14" class="svg-box" />
-      <text x="116" y="56" text-anchor="middle" class="svg-tag">1. 內容與程式來源</text>
-      <text x="116" y="82" text-anchor="middle" class="svg-title">Markdown + Labs</text>
+      <text x="116" y="56" text-anchor="middle" class="svg-tag">1. 內容與管理來源</text>
+      <text x="116" y="82" text-anchor="middle" class="svg-title">Markdown + Studio</text>
       <rect x="34" y="102" width="164" height="32" rx="8" class="svg-pill" />
       <text x="116" y="122" text-anchor="middle" class="svg-pill-text">docs/ 講義與專欄</text>
       <rect x="34" y="142" width="164" height="32" rx="8" class="svg-pill" />
-      <text x="116" y="162" text-anchor="middle" class="svg-pill-text">labs/ 實戰 C 原始碼</text>
-      <text x="116" y="200" text-anchor="middle" class="svg-sub">&lt;&lt;&lt; 單一來源同步引用</text>
+      <text x="116" y="162" text-anchor="middle" class="svg-pill-text">labs/ + Content Studio</text>
+      <text x="116" y="200" text-anchor="middle" class="svg-sub">單一來源 &amp; 自動掃描目錄</text>
 
       <line x1="218" y1="126" x2="250" y2="126" stroke="#0ea5e9" stroke-width="2.5" marker-end="url(#pw-sky)" />
 
       <!-- Step 2: VitePress Build -->
       <rect x="254" y="28" width="204" height="196" rx="14" class="svg-box" />
-      <text x="356" y="56" text-anchor="middle" class="svg-tag">2. 互動前端與建置</text>
+      <text x="356" y="56" text-anchor="middle" class="svg-tag">2. 建置與知識切塊</text>
       <text x="356" y="82" text-anchor="middle" class="svg-title">VitePress + Vue 3</text>
       <rect x="272" y="102" width="168" height="32" rx="8" class="svg-pill" />
-      <text x="356" y="122" text-anchor="middle" class="svg-pill-text">SVG 圖表 / 互動元件</text>
+      <text x="356" y="122" text-anchor="middle" class="svg-pill-text">13 個全域 Vue 互動元件</text>
       <rect x="272" y="142" width="168" height="32" rx="8" class="svg-pill" />
-      <text x="356" y="162" text-anchor="middle" class="svg-pill-text">全站本機關鍵字搜尋</text>
-      <text x="356" y="200" text-anchor="middle" class="svg-sub">localStorage 記憶學習進度</text>
+      <text x="356" y="162" text-anchor="middle" class="svg-pill-text">RAG 切塊 &amp; 本機搜尋</text>
+      <text x="356" y="200" text-anchor="middle" class="svg-sub">自動統計篇數 &amp; 建置索引</text>
 
       <line x1="460" y1="126" x2="492" y2="126" stroke="#0ea5e9" stroke-width="2.5" marker-end="url(#pw-sky)" />
 
@@ -229,20 +229,20 @@ defineProps<{
 
       <line x1="702" y1="126" x2="734" y2="126" stroke="#10b981" stroke-width="2.5" marker-end="url(#pw-emerald)" />
 
-      <!-- Step 4: Hosting & Automation -->
+      <!-- Step 4: Hosting & RAG Proxy -->
       <rect x="738" y="28" width="166" height="196" rx="14" class="svg-box" />
-      <text x="821" y="56" text-anchor="middle" class="svg-tag">4. 線上網站與擴充</text>
-      <text x="821" y="82" text-anchor="middle" class="svg-title">GitHub Pages</text>
+      <text x="821" y="56" text-anchor="middle" class="svg-tag">4. 線上發布與 AI RAG</text>
+      <text x="821" y="82" text-anchor="middle" class="svg-title">Pages + Worker</text>
       <rect x="754" y="102" width="134" height="32" rx="8" class="svg-fix-pill" />
-      <text x="821" y="122" text-anchor="middle" class="svg-fix-text">HTTPS 全球發布</text>
+      <text x="821" y="122" text-anchor="middle" class="svg-fix-text">HTTPS 靜態全球發布</text>
       <rect x="754" y="142" width="134" height="32" rx="8" class="svg-pill" />
-      <text x="821" y="162" text-anchor="middle" class="svg-pill-text">AI 日報自動同步</text>
-      <text x="821" y="200" text-anchor="middle" class="svg-sub">零伺服器維運成本</text>
+      <text x="821" y="162" text-anchor="middle" class="svg-pill-text">Groq Llama RAG 代理</text>
+      <text x="821" y="200" text-anchor="middle" class="svg-sub">CORS 鎖定 &amp; 零成本維運</text>
 
       <!-- Bottom Strip -->
       <rect x="16" y="242" width="888" height="50" rx="10" class="svg-note-bg" />
-      <text x="460" y="264" text-anchor="middle" class="svg-note-title">Git-Driven Documentation &amp; AI Automation Pipeline</text>
-      <text x="460" y="282" text-anchor="middle" class="svg-sub">人工撰寫、Codex 協作或 Gmail Apps Script 呼叫 GitHub API 寫入 Markdown → 自動編譯成靜態網站並上線</text>
+      <text x="460" y="264" text-anchor="middle" class="svg-note-title">Git-Driven Docs + Build-Time RAG Chunking + Cloudflare Worker (Groq Llama 3.3)</text>
+      <text x="460" y="282" text-anchor="middle" class="svg-sub">Markdown 寫入 → VitePress 建置知識塊與互動介面 → GitHub Pages 發布 → Cloudflare Worker 安全轉發 Groq AI 檢索作答</text>
     </svg>
 
     <!-- 6. HandGestureGame Edge AI Architecture -->
