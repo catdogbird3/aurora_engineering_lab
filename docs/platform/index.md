@@ -104,7 +104,7 @@ npm run docs:dev
 npm run docs:build
 ```
 
-## 五大領域知識庫（獨立分區）
+## 五大領域知識庫
 
 1. **[🤖 AI 實戰講義](/platform/edge-ai/01-ai-starter-pack/)** <span class="aurora-badge">4 專案實戰</span> — 含 [Project 1 AI 新手大禮包](/platform/edge-ai/01-ai-starter-pack/)、[Project 2 AI 韌體除錯與自動化](/courses/firmware-ai-workflow/)、[Project 3 體感節奏遊戲](/platform/projects/hand-gesture-game/) 與 [Project 4 A3C 強化學習](/platform/projects/a3c-highway-rl/)
 2. **[🔧 韌體與 BLE 藍牙工程](/platform/firmware-notes/)** <ArticleCountBadge domain="firmwareNotes" tone="mint" /> — MCU、RTOS、Zephyr、Bootloader 與 [BLE 藍牙／ANT+ 專區](/platform/firmware-notes/05-ble-and-ant/) <ArticleCountBadge domain="bleAndAnt" tone="mint" />
