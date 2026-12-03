@@ -65,3 +65,9 @@ const scheduleItems = [
 4. **[DEMO 8 & 進階：Git 熱修、成熟度與履歷應用](/courses/firmware-ai-workflow/04-git-maturity-career)** — Hotfix、`git bisect`、Lv.1～5 成熟度與履歷實績
 5. **[課前準備、課前訊息與現場教學策略](/courses/firmware-ai-workflow/05-prep-and-strategy)** — 0/9 環境檢查、一鍵複製課前訊息與雙方分工
 
+## 實戰專案專區（課程延伸代表作）
+
+- **[📌 實戰專案總覽與 GitHub 去重對照](/platform/projects/)** — 瀏覽 AI 韌體、Edge AI NPU 與強化學習代表專案
+- **[🖐️ Edge AI 雙手體感節奏遊戲（HandGestureGame）](/platform/projects/hand-gesture-game/)** <ArticleCountBadge domain="handGestureGame" unit="頁" tone="sky" /> — 系統架構原理 + Hailo-10H NPU / GPU 去敏程式碼
+- **[🚗 A3C 多智能體高速公路強化學習模擬](/platform/projects/a3c-highway-rl/)** <ArticleCountBadge domain="a3cHighway" unit="頁" tone="violet" /> — Actor-Critic 圓環模擬動畫與多執行緒訓練程式
+

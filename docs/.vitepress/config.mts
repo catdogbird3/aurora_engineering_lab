@@ -70,9 +70,6 @@ export default defineConfig({
         items: [
           { text: '平台技術工作流', link: '/platform/' },
           { text: '個人技術作品集', link: '/platform/portfolio' },
-          { text: '🚀 精選實戰專案總覽', link: '/platform/projects/' },
-          { text: '🖐️ Edge AI 體感節奏遊戲 (HandGestureGame)', link: '/platform/projects/hand-gesture-game/' },
-          { text: '🚗 A3C 多智能體高速公路強化學習', link: '/platform/projects/a3c-highway-rl/' },
         ],
       },
     ],
@@ -93,12 +90,26 @@ export default defineConfig({
             { text: '課前準備、訊息與教學策略', link: '/courses/firmware-ai-workflow/05-prep-and-strategy' },
           ],
         },
+        {
+          text: '實戰專案',
+          items: [
+            { text: '📌 實戰專案總覽與 GitHub 去重對照', link: '/platform/projects/' },
+            {
+              text: domainLabelWithBadge('🖐️ Edge AI 體感節奏遊戲 (HandGestureGame)', 'platform/projects/hand-gesture-game', 'sky', '頁', true),
+              link: '/platform/projects/hand-gesture-game/',
+            },
+            {
+              text: domainLabelWithBadge('🚗 A3C 多智能體高速公路模擬', 'platform/projects/a3c-highway-rl', 'violet', '頁', true),
+              link: '/platform/projects/a3c-highway-rl/',
+            },
+          ],
+        },
       ],
 
       '/platform/projects/hand-gesture-game/': [
         {
-          text: '← 返回實戰專案總覽',
-          link: '/platform/projects/',
+          text: '← 返回 AI 韌體實戰講義',
+          link: '/courses/firmware-ai-workflow/',
         },
         {
           text: 'Edge AI 體感節奏遊戲（HandGestureGame）',
@@ -114,13 +125,13 @@ export default defineConfig({
 
       '/platform/projects/': [
         {
-          text: '← 返回平台總覽',
-          link: '/platform/',
+          text: '← 返回 AI 韌體實戰講義',
+          link: '/courses/firmware-ai-workflow/',
         },
         {
-          text: '精選實戰專案（Projects）',
+          text: '實戰專案',
           items: [
-            { text: '📌 專案專區總覽', link: '/platform/projects/' },
+            { text: '📌 實戰專案總覽與 GitHub 去重對照', link: '/platform/projects/' },
             {
               text: domainLabelWithBadge('🤖 Project 1：AI 韌體除錯與自動化實戰', 'courses/firmware-ai-workflow', 'rose', '章', true),
               link: '/courses/firmware-ai-workflow/',
@@ -139,8 +150,8 @@ export default defineConfig({
 
       '/platform/projects/a3c-highway-rl/': [
         {
-          text: '← 返回實戰專案總覽',
-          link: '/platform/projects/',
+          text: '← 返回 AI 韌體實戰講義',
+          link: '/courses/firmware-ai-workflow/',
         },
         {
           text: 'Project 3：A3C 多智能體強化學習',
@@ -186,25 +197,7 @@ export default defineConfig({
           text: 'Aurora Engineering Lab 平台根目錄',
           items: [
             { text: '平台技術工作流', link: '/platform/' },
-            { text: '精選實戰專案總覽', link: '/platform/projects/' },
             { text: '個人技術作品集', link: '/platform/portfolio' },
-          ],
-        },
-        {
-          text: '實戰專案',
-          items: [
-            {
-              text: domainLabelWithBadge('🤖 AI 韌體除錯與自動化系統', 'courses/firmware-ai-workflow', 'rose', '章', true),
-              link: '/courses/firmware-ai-workflow/',
-            },
-            {
-              text: domainLabelWithBadge('🖐️ Edge AI 體感節奏遊戲 (HandGestureGame)', 'platform/projects/hand-gesture-game', 'sky', '頁', true),
-              link: '/platform/projects/hand-gesture-game/',
-            },
-            {
-              text: domainLabelWithBadge('🚗 A3C 多智能體高速公路模擬', 'platform/projects/a3c-highway-rl', 'violet', '頁', true),
-              link: '/platform/projects/a3c-highway-rl/',
-            },
           ],
         },
         {
