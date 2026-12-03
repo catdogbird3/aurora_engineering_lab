@@ -11,6 +11,7 @@ import DigestCalendar from './components/DigestCalendar.vue'
 import AuroraStarIntro from './components/AuroraStarIntro.vue'
 import AuroraBackdrop from './components/AuroraBackdrop.vue'
 import VisitorCounter from './components/VisitorCounter.vue'
+import PortfolioShowcase from './components/PortfolioShowcase.vue'
 import './custom.css'
 
 export default {
@@ -32,5 +33,6 @@ export default {
     app.component('AuroraStarIntro', AuroraStarIntro)
     app.component('AuroraBackdrop', AuroraBackdrop)
     app.component('VisitorCounter', VisitorCounter)
+    app.component('PortfolioShowcase', PortfolioShowcase)
   },
 } satisfies Theme

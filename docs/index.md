@@ -47,7 +47,7 @@ features:
     link: /platform/edge-ai-weekly
   - icon: 💼
     title: 個人技術作品集
-    details: 彙整自動化 PC Tool、Gmail 支出追蹤、Wi-Fi Driver 除錯沙盒與 AI 工程工作流成果。
+    details: 整合 E-Dropper、BLE DFU + UART Bridge、YOLOv8 × LiDAR、得獎論文與自動化工具實績。
     link: /platform/portfolio
 ---
 
