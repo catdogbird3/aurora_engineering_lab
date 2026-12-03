@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitepress'
-import { buildDomainSidebar } from './sidebar-builder.mts'
+import { buildDomainSidebar, domainLabelWithBadge } from './sidebar-builder.mts'
 
 const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1] || ''
 const base =
@@ -72,6 +72,7 @@ export default defineConfig({
           { text: '個人技術作品集', link: '/platform/portfolio' },
           { text: '🚀 精選實戰專案總覽', link: '/platform/projects/' },
           { text: '🖐️ Edge AI 體感節奏遊戲 (HandGestureGame)', link: '/platform/projects/hand-gesture-game/' },
+          { text: '🚗 A3C 多智能體高速公路強化學習', link: '/platform/projects/a3c-highway-rl/' },
         ],
       },
     ],
@@ -120,16 +121,39 @@ export default defineConfig({
           text: '精選實戰專案（Projects）',
           items: [
             { text: '📌 專案專區總覽', link: '/platform/projects/' },
-            { text: '🤖 Project 1：AI 韌體除錯與自動化實戰', link: '/courses/firmware-ai-workflow/' },
-            { text: '🖐️ Project 2：Edge AI 體感節奏遊戲', link: '/platform/projects/hand-gesture-game/' },
+            {
+              text: domainLabelWithBadge('🤖 Project 1：AI 韌體除錯與自動化實戰', 'courses/firmware-ai-workflow', 'rose', '章', true),
+              link: '/courses/firmware-ai-workflow/',
+            },
+            {
+              text: domainLabelWithBadge('🖐️ Project 2：Edge AI 體感節奏遊戲', 'platform/projects/hand-gesture-game', 'sky', '頁', true),
+              link: '/platform/projects/hand-gesture-game/',
+            },
+            {
+              text: domainLabelWithBadge('🚗 Project 3：A3C 高速公路強化學習', 'platform/projects/a3c-highway-rl', 'violet', '頁', true),
+              link: '/platform/projects/a3c-highway-rl/',
+            },
           ],
         },
       ],
 
-      '/platform/firmware-notes/': buildDomainSidebar('platform/firmware-notes', '韌體與 BLE 藍牙工程'),
-      '/platform/edge-ai/': buildDomainSidebar('platform/edge-ai', 'Edge AI 與 SELD 聲學定位'),
-      '/platform/dev-tools/': buildDomainSidebar('platform/dev-tools', '開發環境與自動化案例'),
-      '/platform/algorithms/': buildDomainSidebar('platform/algorithms', '演算法練功坊'),
+      '/platform/projects/a3c-highway-rl/': [
+        {
+          text: '← 返回實戰專案總覽',
+          link: '/platform/projects/',
+        },
+        {
+          text: 'Project 3：A3C 多智能體強化學習',
+          items: [
+            { text: '總覽：架構、模擬動畫與程式碼', link: '/platform/projects/a3c-highway-rl/' },
+          ],
+        },
+      ],
+
+      '/platform/firmware-notes/': buildDomainSidebar('platform/firmware-notes', '韌體與 BLE 藍牙工程', '/platform/', 'mint'),
+      '/platform/edge-ai/': buildDomainSidebar('platform/edge-ai', 'Edge AI 與 SELD 聲學定位', '/platform/', 'sky'),
+      '/platform/dev-tools/': buildDomainSidebar('platform/dev-tools', '開發環境與自動化案例', '/platform/', 'amber'),
+      '/platform/algorithms/': buildDomainSidebar('platform/algorithms', '演算法練功坊', '/platform/', 'violet'),
 
       '/platform/ai-daily': [
         {
@@ -167,10 +191,20 @@ export default defineConfig({
           ],
         },
         {
-          text: '實戰專案（獨立側邊欄分章）',
+          text: '實戰專案',
           items: [
-            { text: '🤖 AI 韌體除錯與自動化系統', link: '/courses/firmware-ai-workflow/' },
-            { text: '🖐️ Edge AI 體感節奏遊戲 (HandGestureGame)', link: '/platform/projects/hand-gesture-game/' },
+            {
+              text: domainLabelWithBadge('🤖 AI 韌體除錯與自動化系統', 'courses/firmware-ai-workflow', 'rose', '章', true),
+              link: '/courses/firmware-ai-workflow/',
+            },
+            {
+              text: domainLabelWithBadge('🖐️ Edge AI 體感節奏遊戲 (HandGestureGame)', 'platform/projects/hand-gesture-game', 'sky', '頁', true),
+              link: '/platform/projects/hand-gesture-game/',
+            },
+            {
+              text: domainLabelWithBadge('🚗 A3C 多智能體高速公路模擬', 'platform/projects/a3c-highway-rl', 'violet', '頁', true),
+              link: '/platform/projects/a3c-highway-rl/',
+            },
           ],
         },
         {
@@ -181,21 +215,45 @@ export default defineConfig({
           ],
         },
         {
-          text: '五大領域知識庫（獨立分區）',
+          text: '五大領域知識庫',
           items: [
-            { text: '🤖 進階 AI 韌體實戰講義', link: '/courses/firmware-ai-workflow/' },
-            { text: '🔧 韌體與 BLE 藍牙工程 (21 篇)', link: '/platform/firmware-notes/' },
-            { text: '🎧 Edge AI 與 SELD 聲學定位 (11 篇)', link: '/platform/edge-ai/' },
-            { text: '🛠️ 開發環境與自動化案例 (19 篇)', link: '/platform/dev-tools/' },
-            { text: '🧩 演算法練功坊 (12 篇)', link: '/platform/algorithms/' },
+            {
+              text: domainLabelWithBadge('🤖 進階 AI 韌體實戰講義', 'courses/firmware-ai-workflow', 'rose', '章', true),
+              link: '/courses/firmware-ai-workflow/',
+            },
+            {
+              text: domainLabelWithBadge('🔧 韌體與 BLE 藍牙工程', 'platform/firmware-notes', 'mint', '篇'),
+              link: '/platform/firmware-notes/',
+            },
+            {
+              text: domainLabelWithBadge('🎧 Edge AI 與 SELD 聲學定位', 'platform/edge-ai', 'sky', '篇'),
+              link: '/platform/edge-ai/',
+            },
+            {
+              text: domainLabelWithBadge('🛠️ 開發環境與自動化案例', 'platform/dev-tools', 'amber', '篇'),
+              link: '/platform/dev-tools/',
+            },
+            {
+              text: domainLabelWithBadge('🧩 演算法練功坊', 'platform/algorithms', 'violet', '篇'),
+              link: '/platform/algorithms/',
+            },
           ],
         },
         {
           text: '精選子專區直達',
           items: [
-            { text: '🔵 BLE 藍牙與 ANT+ 專區', link: '/platform/firmware-notes/05-ble-and-ant/' },
-            { text: '🎁 AI 新手大禮包（系列）', link: '/platform/edge-ai/01-ai-starter-pack/' },
-            { text: '📡 SELD 音訊與聲學定位專區', link: '/platform/edge-ai/02-audio-seld/' },
+            {
+              text: domainLabelWithBadge('🔵 BLE 藍牙與 ANT+ 專區', 'platform/firmware-notes/05-ble-and-ant', 'mint', '篇'),
+              link: '/platform/firmware-notes/05-ble-and-ant/',
+            },
+            {
+              text: domainLabelWithBadge('🎁 AI 新手大禮包', 'platform/edge-ai/01-ai-starter-pack', 'amber', '篇'),
+              link: '/platform/edge-ai/01-ai-starter-pack/',
+            },
+            {
+              text: domainLabelWithBadge('📡 SELD 音訊與聲學定位', 'platform/edge-ai/02-audio-seld', 'sky', '篇'),
+              link: '/platform/edge-ai/02-audio-seld/',
+            },
           ],
         },
       ],

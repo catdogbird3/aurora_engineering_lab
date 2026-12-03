@@ -150,6 +150,18 @@ const projects = [
       'VideoCore VII GPU 紋理快取渲染，並附完整去敏架構文件與原始碼分章',
     ],
   },
+  {
+    title: 'A3C 多智能體高速公路強化學習模擬',
+    subtitle: 'TensorFlow Actor-Critic + Gymnasium / Highway-Env Roundabout',
+    gif: '/projects/a3c-highway-rl/highway_sim.gif',
+    href: '/platform/projects/a3c-highway-rl/',
+    tags: ['Reinforcement Learning', 'A3C', 'TensorFlow', 'Multi-Agent'],
+    bullets: [
+      '4 執行緒非同步 Worker 於 roundabout-v0 圓環車流中平行探索採樣',
+      '雙頭 ActorCritic 網路輸出動作機率分佈 (Logits) 與狀態價值評估',
+      '附 250 Episodes 獎勵收斂曲線與權重測試評估程式',
+    ],
+  },
 ]
 
 const awards = [

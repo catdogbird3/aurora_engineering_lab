@@ -4,12 +4,18 @@
 本文由 HackMD 公開筆記彙整收錄（原文 ID：`rqbg-4QOQcmmxAMcJnXrpw`）。
 :::
 
-嗨，開始本章之前，我將先帶領你接觸一下藍芽封包的互動式介面：
+嗨，開始本章之前，歡迎直接透過下方的 **BLE Packet Explorer 互動視覺化工具** 探索藍牙廣告封包欄位結構：
 
-&lt;iframe src="https://catdogbird3.github.io/ble-packet-explorer/" frameborder="1" height="700"&gt;
-  藍牙低功耗封包結構
+<div style="margin: 16px 0; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--aurora-card-border); background: var(--aurora-card-bg);">
+  <iframe
+    src="https://catdogbird3.github.io/ble-packet-explorer/"
+    title="Bluetooth LE Packet Explorer"
+    style="width: 100%; height: 680px; border: 0; display: block;"
+    loading="lazy"
+  ></iframe>
+</div>
 
-&lt;/iframe&gt;
+> 若內嵌畫面無法顯示，請直接開啟互動工具：[BLE Packet Explorer 互動網頁](https://catdogbird3.github.io/ble-packet-explorer/) · [GitHub 原始碼](https://github.com/catdogbird3/ble-packet-explorer)
 ## 1. BLE 封包大外觀：先鎖定 PDU
 
 完整的 BLE 封包大致長這樣：前面是 **Preamble、Access Address**，接著是 **PDU**，最後是 **CRC**。

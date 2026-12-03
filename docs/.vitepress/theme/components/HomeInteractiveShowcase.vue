@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
+import { data as counts } from '../counts.data'
 
 type ZoneCategory = 'all' | 'firmware' | 'ai' | 'tools'
 
@@ -16,13 +17,13 @@ interface ZoneCard {
   cta: string
 }
 
-const zones: ZoneCard[] = [
+const zones = computed<ZoneCard[]>(() => [
   {
     id: 'ble',
     category: 'firmware',
     tag: 'BLE / ANT+',
     emoji: '🦋',
-    count: '6 篇',
+    count: `${counts.bleAndAnt} 篇`,
     title: 'BLE 藍牙無線通訊專區',
     desc: 'BLE Day 1–4 廣播型態、藍牙位址、封包結構、低功耗連線與 nRF52832 ANT+ 開發。',
     href: '/platform/firmware-notes/05-ble-and-ant/',
@@ -33,7 +34,7 @@ const zones: ZoneCard[] = [
     category: 'ai',
     tag: 'AUDIO / SELD',
     emoji: '🎧',
-    count: '4 篇',
+    count: `${counts.audioSeld} 篇`,
     title: 'SELD 音訊與聲學定位專區',
     desc: '音訊訊號鏈、機器聽聲辨位、SALSA NIPD 與 DCASE 2019–2025 挑戰賽深度剖析。',
     href: '/platform/edge-ai/02-audio-seld/',
@@ -44,7 +45,7 @@ const zones: ZoneCard[] = [
     category: 'ai',
     tag: 'AI PACK',
     emoji: '🎁',
-    count: '7 篇',
+    count: `${counts.aiStarterPack} 篇`,
     title: 'AI 新手大禮包（完整系列）',
     desc: '通用 AI 乾貨、AI Coding IDE 三種模式、英飛凌／新唐／Alif Edge AI 與 50 組提示詞。',
     href: '/platform/edge-ai/01-ai-starter-pack/',
@@ -55,7 +56,7 @@ const zones: ZoneCard[] = [
     category: 'firmware',
     tag: 'FIRMWARE',
     emoji: '🐾',
-    count: '15 篇',
+    count: `${counts.mcuAndC} 篇`,
     title: 'MCU、RTOS 與驅動開發',
     desc: 'MIPI DRM、CSD/CSX 觸控、FreeRTOS Queue、Zephyr、Mutex 與 Secure DFU Bootloader。',
     href: '/platform/firmware-notes/',
@@ -88,7 +89,7 @@ const zones: ZoneCard[] = [
     category: 'ai',
     tag: 'PROJECT · NPU',
     emoji: '🖐️',
-    count: '架構 + 程式碼',
+    count: `${counts.handGestureGame} 頁`,
     title: 'Edge AI 雙手體感節奏遊戲',
     desc: 'Hailo-10H NPU 雙模型串聯、抗卡頓串流、VideoCore VII GPU 與去敏原始碼分章。',
     href: '/platform/projects/hand-gesture-game/',
@@ -99,13 +100,13 @@ const zones: ZoneCard[] = [
     category: 'tools',
     tag: 'AUTOMATION',
     emoji: '🪄',
-    count: '19 篇',
+    count: `${counts.devTools} 篇`,
     title: '開發工具與自動化實戰案例',
     desc: 'Docker、Miniforge、HTML PC 測試介面、Gmail 記帳自動化與 Python 圖片壓縮工具。',
     href: '/platform/dev-tools/',
     cta: '看看小工具案例 →',
   },
-]
+])
 
 const sampleRecommendations = [
   { title: 'ISR → 丟 Queue → Task 處理（FreeRTOS 新手教程）', tag: 'RTOS', href: '/platform/firmware-notes/02-c-rtos-concurrency/freertos-isr-queue-task' },
@@ -135,8 +136,8 @@ onMounted(() => {
 
 const filteredZones = computed(() =>
   activeCategory.value === 'all'
-    ? zones
-    : zones.filter((z) => z.category === activeCategory.value)
+    ? zones.value
+    : zones.value.filter((z) => z.category === activeCategory.value)
 )
 
 const pickedNote = computed(() => sampleRecommendations[randomIndex.value])
@@ -235,7 +236,7 @@ function replayStarIntro() {
     <div class="aurora-kpi-grid">
       <a class="aurora-kpi-card kawaii-kpi-link" :href="withBase('/platform/')">
         <div class="aurora-kpi-label">🌸 平台技術工作流 &amp; 筆記</div>
-        <div class="aurora-kpi-value">70+ 篇</div>
+        <div class="aurora-kpi-value">{{ counts.totalAll }} 篇</div>
         <div class="aurora-kpi-sub">點擊查看完整架構、GitHub CI/CD 與管理台 →</div>
       </a>
 

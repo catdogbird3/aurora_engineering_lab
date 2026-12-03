@@ -9,11 +9,18 @@
 
 常見解法：**Semaphore（訊號量）**與**Mutex（互斥鎖）**。
 
-為幫助讀者更加理解相關知識，以下網址為**Semaphore**與**Mutex**的互動式介面
-&lt;iframe src="https://catdogbird3.github.io/Thread-Synchronization-Interactive-Lab/" frameborder="1" width="700" height="1000"&gt;
-Thread Synchronization 互動教學
+為幫助讀者更加理解相關知識，下方為 **Semaphore 與 Mutex 互動教學實驗室**：
 
-&lt;/iframe&gt;
+<div style="margin: 16px 0; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--aurora-card-border); background: var(--aurora-card-bg);">
+  <iframe
+    src="https://catdogbird3.github.io/Thread-Synchronization-Interactive-Lab/"
+    title="Thread Synchronization Interactive Lab"
+    style="width: 100%; height: 780px; border: 0; display: block;"
+    loading="lazy"
+  ></iframe>
+</div>
+
+> 若內嵌畫面無法顯示，請直接開啟互動實驗室：[Thread Synchronization Interactive Lab](https://catdogbird3.github.io/Thread-Synchronization-Interactive-Lab/) · [GitHub 原始碼](https://github.com/catdogbird3/Thread-Synchronization-Interactive-Lab)
 
 ---
 

@@ -23,15 +23,15 @@ features:
     link: /courses/firmware-ai-workflow/
   - icon: 🐾
     title: 韌體與 BLE 藍牙工程
-    details: 21 篇實戰筆記：MIPI DRM、FreeRTOS、Zephyr、Secure DFU Bootloader 與 BLE Day 1–4 專區。
+    details: MIPI DRM、FreeRTOS、Zephyr、Secure DFU Bootloader 與 BLE Day 1–4 專區實戰筆記。
     link: /platform/firmware-notes/
   - icon: 🎧
     title: Edge AI 與 SELD 聲學定位
-    details: 11 篇精選：AI 新手大禮包、OpenMV AE3 雙 NPU、英飛凌／新唐開發板與 SALSA 聽聲辨位。
+    details: AI 新手大禮包、OpenMV AE3 雙 NPU、英飛凌／新唐開發板與 SALSA 聽聲辨位。
     link: /platform/edge-ai/
   - icon: 🪄
     title: 開發環境與自動化案例
-    details: 19 篇實作：Docker、Miniforge、C++、Tkinter、Gmail 記帳自動化與 HTML PC 測試工具。
+    details: Docker、Miniforge、C++、Tkinter、Gmail 記帳自動化與 HTML PC 測試工具。
     link: /platform/dev-tools/
   - icon: 🧩
     title: 演算法練功坊

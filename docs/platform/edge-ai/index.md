@@ -4,5 +4,5 @@ AI Coding IDE 實戰、Edge AI 開發板（英飛凌／新唐／OpenMV AE3）與
 
 ## 📁 子分類目錄
 
-- [AI 新手大禮包（7 篇）](/platform/edge-ai/01-ai-starter-pack/)
-- [SELD 音訊與聲學事件定位（4 篇）](/platform/edge-ai/02-audio-seld/)
+- [AI 新手大禮包](/platform/edge-ai/01-ai-starter-pack/) <ArticleCountBadge domain="aiStarterPack" tone="amber" />
+- [SELD 音訊與聲學事件定位](/platform/edge-ai/02-audio-seld/) <ArticleCountBadge domain="audioSeld" tone="sky" />

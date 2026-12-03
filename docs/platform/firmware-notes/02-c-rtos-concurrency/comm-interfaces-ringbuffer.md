@@ -1,11 +1,19 @@
-&lt;iframe src="https://catdogbird3.github.io/Ring-Buffer-Teaching/" frameborder="1" height="1000"&gt;
-  嵌入式通訊協議完整入門指南
-&lt;/iframe&gt;
 # 嵌入式通訊協議完整入門指南
 
 ::: info 來源說明
-本文由 HackMD 公開筆記彙整收錄（原文 ID：`5j7JFP3tRXWwe8Zy2pP_oQ`）。
+本文由 HackMD 公開筆記彙整收錄，並整合 [Ring-Buffer-Teaching](https://github.com/catdogbird3/Ring-Buffer-Teaching) 互動教學實驗室（原文 ID：`5j7JFP3tRXWwe8Zy2pP_oQ`）。
 :::
+
+<div style="margin: 16px 0; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--aurora-card-border); background: var(--aurora-card-bg);">
+  <iframe
+    src="https://catdogbird3.github.io/Ring-Buffer-Teaching/"
+    title="Ring Buffer Teaching Interactive Lab"
+    style="width: 100%; height: 760px; border: 0; display: block;"
+    loading="lazy"
+  ></iframe>
+</div>
+
+> 若內嵌畫面無法顯示，請直接開啟互動教學：[Ring Buffer Teaching](https://catdogbird3.github.io/Ring-Buffer-Teaching/) · [GitHub 原始碼](https://github.com/catdogbird3/Ring-Buffer-Teaching)
 
 （含封包格式、常見問題與實務解法）
 

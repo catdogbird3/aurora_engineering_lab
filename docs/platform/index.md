@@ -33,7 +33,7 @@
 
 ### 2. 互動式前端渲染與本機搜尋
 
-透過 `docs/.vitepress/theme/` 註冊 **11 個全域 Vue 3 互動元件／插件**，讓靜態網頁具備完整教學互動、資料視覺化與美術氛圍能力，同時完全零後端資料庫維運：
+透過 `docs/.vitepress/theme/` 註冊 **12 個全域 Vue 3 互動元件／插件**，讓靜態網頁具備完整教學互動、資料視覺化與美術氛圍能力，同時完全零後端資料庫維運：
 
 | 全域元件 / 插件 | 技術實作與用途 |
 | --- | --- |
@@ -45,6 +45,7 @@
 | `DigestCalendar.vue` | 互動式月曆與期數跳轉器，支援 AI 日報／Edge AI 週報單期精選與全部展開模式 |
 | `HomeInteractiveShowcase.vue` | 首頁 Bento 專區分類篩選標籤、隨機靈感筆記抽卡與即時課程進度同步卡 |
 | `PortfolioShowcase.vue` | 互動式作品集呈現，支援動態 GIF 專案展示、學歷獎項與全螢幕 Lightbox |
+| `ArticleCountBadge.vue` | 全自動篇數統計色塊插件，建置時即時掃描檔案夾並依領域配色渲染數量膠囊 |
 | `AuroraBackdrop.vue` | Canvas 全站極光幕波動、飄雪粒子與雪山湖泊／銀喉長尾山雀視覺背景層 |
 | `AuroraStarIntro.vue` | 聚星聚合進場粒子動畫（支援跨頁自動記憶與隨時手動重播） |
 | `VisitorCounter.vue` | 左下角銀喉長尾山雀可愛浮動拜訪人數計數插件（串接 `Vercount` 計數與本機備援） |
@@ -105,11 +106,11 @@ npm run docs:build
 
 ## 五大領域知識庫（獨立分區）
 
-1. **[🤖 進階 AI 韌體工程實戰講義](/courses/firmware-ai-workflow/)** — AI Agent × 韌體開發 × 遠端編譯 × 自動 Debug 實戰課程
-2. **[🔧 韌體與 BLE 藍牙工程（21 篇）](/platform/firmware-notes/)** — MCU、RTOS、Zephyr、Bootloader 與 [BLE 藍牙／ANT+ 專區](/platform/firmware-notes/05-ble-and-ant/)
-3. **[🎧 Edge AI 與 SELD 聲學定位（11 篇）](/platform/edge-ai/)** — [AI 新手大禮包（7 篇）](/platform/edge-ai/01-ai-starter-pack/)、[SELD 音訊與聲學定位（4 篇）](/platform/edge-ai/02-audio-seld/)
-4. **[🛠️ 開發環境與自動化案例（19 篇）](/platform/dev-tools/)** — Docker、AWS IoT、C++/Python 與自動化實戰案例
-5. **[🧩 演算法練功坊（12 篇）](/platform/algorithms/)** — LeetCode Day 1–12 題解筆記
+1. **[🤖 進階 AI 韌體工程實戰講義](/courses/firmware-ai-workflow/)** <ArticleCountBadge domain="courses" unit="章" tone="rose" /> — AI Agent × 韌體開發 × 遠端編譯 × 自動 Debug 實戰課程
+2. **[🔧 韌體與 BLE 藍牙工程](/platform/firmware-notes/)** <ArticleCountBadge domain="firmwareNotes" tone="mint" /> — MCU、RTOS、Zephyr、Bootloader 與 [BLE 藍牙／ANT+ 專區](/platform/firmware-notes/05-ble-and-ant/) <ArticleCountBadge domain="bleAndAnt" tone="mint" />
+3. **[🎧 Edge AI 與 SELD 聲學定位](/platform/edge-ai/)** <ArticleCountBadge domain="edgeAi" tone="sky" /> — [AI 新手大禮包](/platform/edge-ai/01-ai-starter-pack/) <ArticleCountBadge domain="aiStarterPack" tone="amber" />、[SELD 音訊與聲學定位](/platform/edge-ai/02-audio-seld/) <ArticleCountBadge domain="audioSeld" tone="sky" />
+4. **[🛠️ 開發環境與自動化案例](/platform/dev-tools/)** <ArticleCountBadge domain="devTools" tone="amber" /> — Docker、AWS IoT、C++/Python 與自動化實戰案例
+5. **[🧩 演算法練功坊](/platform/algorithms/)** <ArticleCountBadge domain="algorithms" tone="violet" /> — LeetCode Day 1–12 題解筆記
 
 ## 獨立週報／日報與實戰作品
 

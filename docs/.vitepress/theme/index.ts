@@ -12,6 +12,7 @@ import AuroraStarIntro from './components/AuroraStarIntro.vue'
 import AuroraBackdrop from './components/AuroraBackdrop.vue'
 import VisitorCounter from './components/VisitorCounter.vue'
 import PortfolioShowcase from './components/PortfolioShowcase.vue'
+import ArticleCountBadge from './components/ArticleCountBadge.vue'
 import './custom.css'
 
 export default {
@@ -34,5 +35,6 @@ export default {
     app.component('AuroraBackdrop', AuroraBackdrop)
     app.component('VisitorCounter', VisitorCounter)
     app.component('PortfolioShowcase', PortfolioShowcase)
+    app.component('ArticleCountBadge', ArticleCountBadge)
   },
 } satisfies Theme

@@ -152,10 +152,21 @@ watch(
 }
 
 @media (min-width: 960px) {
-  :global(.Layout:has(.VPContent.has-sidebar)) .aurora-visitor-wrap {
+  .aurora-visitor-wrap {
+    padding-left: 24px;
+  }
+}
+</style>
+
+<style>
+@media (min-width: 960px) {
+  .Layout:has(.VPContent.has-sidebar) .aurora-visitor-wrap {
     padding-left: calc(var(--vp-sidebar-width) + 20px);
   }
 }
+</style>
+
+<style scoped>
 
 .aurora-visitor-pill {
   display: inline-flex;

@@ -1,4 +1,18 @@
 # nRF54L15 實戰教學：基於 nRF Connect SDK 的 MQTT 基礎實作
+
+::: tip 互動學習配套工具（MQTT_COURSE）
+開始撰寫 Zephyr MQTT 程式碼前，可先透過下方的 **MQTT 核心觀念互動式學習頁面** 快速熟悉 Broker、Topic、QoS 與 Pub/Sub 機制：
+<div style="margin: 14px 0 8px; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--aurora-card-border); background: var(--aurora-card-bg);">
+  <iframe
+    src="https://catdogbird3.github.io/MQTT_COURSE/"
+    title="MQTT 核心觀念互動式學習頁面"
+    style="width: 100%; height: 680px; border: 0; display: block;"
+    loading="lazy"
+  ></iframe>
+</div>
+若內嵌畫面無法顯示，請直接開啟：[MQTT 互動式學習頁面](https://catdogbird3.github.io/MQTT_COURSE/) · [GitHub Repo](https://github.com/catdogbird3/MQTT_COURSE)
+:::
+
 本教學將引導開發者在 Nordic nRF54L15 開發板上，使用 nRF Connect SDK (NCS) 與 Zephyr RTOS 實作 MQTT 客戶端。內容涵蓋專案配置、核心 API 使用，以及如何完成基礎的訊息發布 (Publish) 與訂閱 (Subscribe)。
 1. 系統架構與硬體限制說明
 nRF54L15 是一顆支援低功耗藍牙 (BLE) 與 802.15.4 的 SoC，本身不具備 Wi-Fi 模組。要讓開發板連接到公網的 MQTT Broker，通常採用以下兩種架構：

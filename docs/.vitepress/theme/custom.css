@@ -508,3 +508,85 @@
 .VPSidebar .VPSidebarItem.level-3>.item>.link>.text {
   font-size: 0.84rem;
 }
+
+/* Automatic Colored Article Count Badges inside Sidebar */
+.VPSidebarItem .aurora-sb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.VPSidebarItem .aurora-sb-name {
+  min-width: 0;
+  line-height: 1.38;
+}
+
+.VPSidebarItem .aurora-sb-badge {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid transparent;
+}
+
+.VPSidebarItem .aurora-sb-badge.tone-mint {
+  background: rgba(20, 184, 166, 0.16);
+  color: #0d9488;
+  border-color: rgba(20, 184, 166, 0.34);
+}
+.dark .VPSidebarItem .aurora-sb-badge.tone-mint {
+  background: rgba(94, 234, 212, 0.16);
+  color: #5eead4;
+  border-color: rgba(94, 234, 212, 0.34);
+}
+
+.VPSidebarItem .aurora-sb-badge.tone-sky {
+  background: rgba(14, 165, 233, 0.16);
+  color: #0284c7;
+  border-color: rgba(14, 165, 233, 0.34);
+}
+.dark .VPSidebarItem .aurora-sb-badge.tone-sky {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.34);
+}
+
+.VPSidebarItem .aurora-sb-badge.tone-amber {
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+  border-color: rgba(245, 158, 11, 0.34);
+}
+.dark .VPSidebarItem .aurora-sb-badge.tone-amber {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.34);
+}
+
+.VPSidebarItem .aurora-sb-badge.tone-violet {
+  background: rgba(139, 92, 246, 0.16);
+  color: #6d28d9;
+  border-color: rgba(139, 92, 246, 0.34);
+}
+.dark .VPSidebarItem .aurora-sb-badge.tone-violet {
+  background: rgba(167, 139, 250, 0.16);
+  color: #c4b5fd;
+  border-color: rgba(167, 139, 250, 0.34);
+}
+
+.VPSidebarItem .aurora-sb-badge.tone-rose {
+  background: rgba(244, 63, 94, 0.16);
+  color: #be123c;
+  border-color: rgba(244, 63, 94, 0.34);
+}
+.dark .VPSidebarItem .aurora-sb-badge.tone-rose {
+  background: rgba(251, 113, 133, 0.16);
+  color: #fda4af;
+  border-color: rgba(251, 113, 133, 0.34);
+}

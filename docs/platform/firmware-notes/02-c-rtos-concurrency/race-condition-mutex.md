@@ -4,12 +4,18 @@
 本文由 HackMD 公開筆記彙整收錄（原文 ID：`IbpnzKdnQwyqoPlPDXNrwg`）。
 :::
 
-先來試試看以下網址的視覺化互動，來解釋一下為什麼會發生競態條件？
+先來試試看下方的 **Race Condition 互動視覺化實驗室**，直觀觀察兩條執行緒對共享變數執行非原子 `counter++` 時為何會出錯：
 
-&lt;iframe src="https://catdogbird3.github.io/Race_Condition/" frameborder="1" height="1000"&gt;
-  藍牙低功耗封包結構
+<div style="margin: 16px 0; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--aurora-card-border); background: var(--aurora-card-bg);">
+  <iframe
+    src="https://catdogbird3.github.io/Race_Condition/"
+    title="Race Condition Interactive Visualizer"
+    style="width: 100%; height: 780px; border: 0; display: block;"
+    loading="lazy"
+  ></iframe>
+</div>
 
-&lt;/iframe&gt;
+> 若內嵌畫面無法顯示，請直接開啟互動實驗室：[Race Condition Visualizer](https://catdogbird3.github.io/Race_Condition/) · [GitHub 原始碼](https://github.com/catdogbird3/Race_Condition)
 
 再來拆開這個練習，一步一步看它到底在玩什麼把戲 🤓
 
