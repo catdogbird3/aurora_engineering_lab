@@ -1,9 +1,8 @@
-# Edge AI 與研究筆記
+# Edge AI 與 SELD 聲學定位
 
-AI 工具實戰、Edge AI 開發板、SELD 聲學定位與 FPGA 後量子密碼學研究。
+AI Coding IDE 實戰、Edge AI 開發板（英飛凌／新唐／OpenMV AE3）與 SELD 音訊／聲學事件定位研究。
 
 ## 📁 子分類目錄
 
-- [AI 新手大禮包](/platform/edge-ai/01-ai-starter-pack/)
-- [SELD 音訊與聲學事件定位](/platform/edge-ai/02-audio-seld/)
-- [密碼學硬體與論文研究（FPGA / Kyber）](/platform/edge-ai/03-crypto-fpga-kyber/)
+- [AI 新手大禮包（7 篇）](/platform/edge-ai/01-ai-starter-pack/)
+- [SELD 音訊與聲學事件定位（4 篇）](/platform/edge-ai/02-audio-seld/)

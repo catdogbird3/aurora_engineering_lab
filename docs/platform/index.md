@@ -76,7 +76,7 @@ aurora_engineering_lab/
 │   │       ├── custom.css             # 淺色 / 深色主題色票與版面樣式
 │   │       └── components/            # Vue 3 互動元件與 SVG 圖表
 │   ├── courses/firmware-ai-workflow/  # 進階 AI 韌體工程實戰講義 (01–16)
-│   └── platform/                      # 本頁工作流與四大知識專欄
+│   └── platform/                      # 本頁工作流、日報／週報與四大領域筆記
 └── labs/wifi-driver-demo/             # 獨立 C 語言除錯演練專案
 ```
 
@@ -95,13 +95,16 @@ npm run docs:dev
 npm run docs:build
 ```
 
-## 平台專欄與課程入口
+## 五大領域知識庫（獨立分區）
 
-1. **[進階 AI 韌體工程實戰講義](/courses/firmware-ai-workflow/)** — AI Agent × 韌體開發 × 遠端編譯 × 自動 Debug 實戰課程
-2. **[韌體開發技術筆記（21 篇）](/platform/firmware-notes/)** — MCU、RTOS、驅動時序、BLE 藍牙與 Bootloader
-3. **[Edge AI 與研究筆記（17 篇）](/platform/edge-ai/)** — OpenMV AE3、AI Coding IDE、聲學定位與 FPGA Kyber
-4. **[開發環境與實戰案例（19 篇）](/platform/dev-tools/)** — Docker、AWS IoT、C++/Python 與自動化案例
-5. **[演算法練功坊（12 篇）](/platform/algorithms/)** — LeetCode Day 1–12 題解筆記
-6. **[AI 技術知識日報](/platform/ai-daily)** — 附互動日報日曆，可依日期閱讀每日 AI 工程新知
-7. **[Edge AI 研究週報](/platform/edge-ai-weekly)** — 附互動週報日曆，追蹤 Edge AI 與 MCU／NPU 部署論文
-8. **[個人技術作品集](/platform/portfolio)** — 自動化工程實績與履歷亮點整理
+1. **[🤖 進階 AI 韌體工程實戰講義](/courses/firmware-ai-workflow/)** — AI Agent × 韌體開發 × 遠端編譯 × 自動 Debug 實戰課程
+2. **[🔧 韌體與 BLE 藍牙工程（21 篇）](/platform/firmware-notes/)** — MCU、RTOS、Zephyr、Bootloader 與 [BLE 藍牙／ANT+ 專區](/platform/firmware-notes/05-ble-and-ant/)
+3. **[🎧 Edge AI 與 SELD 聲學定位（11 篇）](/platform/edge-ai/)** — [AI 新手大禮包（7 篇）](/platform/edge-ai/01-ai-starter-pack/)、[SELD 音訊與聲學定位（4 篇）](/platform/edge-ai/02-audio-seld/)
+4. **[🛠️ 開發環境與自動化案例（19 篇）](/platform/dev-tools/)** — Docker、AWS IoT、C++/Python 與自動化實戰案例
+5. **[🧩 演算法練功坊（12 篇）](/platform/algorithms/)** — LeetCode Day 1–12 題解筆記
+
+## 獨立週報／日報與作品集
+
+- **[🗓️ AI 技術知識日報](/platform/ai-daily)** — 附互動日報日曆，可依日期閱讀每日 AI 工程新知
+- **[📰 Edge AI 研究週報](/platform/edge-ai-weekly)** — 附互動週報日曆，追蹤 Edge AI 與 MCU／NPU 部署論文
+- **[💼 個人技術作品集](/platform/portfolio)** — 自動化工程實績與履歷亮點整理

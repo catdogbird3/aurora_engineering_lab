@@ -45,13 +45,24 @@ export default defineConfig({
       {
         text: '知識專區',
         items: [
-          { text: '韌體與 BLE 藍牙工程', link: '/platform/firmware-notes/' },
-          { text: 'BLE 藍牙與 ANT+ 專區', link: '/platform/firmware-notes/05-ble-and-ant/' },
-          { text: 'AI 新手大禮包', link: '/platform/edge-ai/01-ai-starter-pack/' },
-          { text: 'SELD 聲學定位專區', link: '/platform/edge-ai/02-audio-seld/' },
-          { text: 'FPGA / Kyber 密碼學專區', link: '/platform/edge-ai/03-crypto-fpga-kyber/' },
-          { text: '開發環境與自動化案例', link: '/platform/dev-tools/' },
-          { text: '演算法練功坊 (Day 1–12)', link: '/platform/algorithms/' },
+          {
+            text: '五大領域知識庫',
+            items: [
+              { text: '🤖 進階 AI 韌體實戰講義', link: '/courses/firmware-ai-workflow/' },
+              { text: '🔧 韌體與 BLE 藍牙工程', link: '/platform/firmware-notes/' },
+              { text: '🎧 Edge AI 與 SELD 聲學定位', link: '/platform/edge-ai/' },
+              { text: '🛠️ 開發環境與自動化案例', link: '/platform/dev-tools/' },
+              { text: '🧩 演算法練功坊 (Day 1–12)', link: '/platform/algorithms/' },
+            ],
+          },
+          {
+            text: '熱門子專區直達',
+            items: [
+              { text: '🔵 BLE 藍牙與 ANT+ 專區', link: '/platform/firmware-notes/05-ble-and-ant/' },
+              { text: '🎁 AI 新手大禮包（系列）', link: '/platform/edge-ai/01-ai-starter-pack/' },
+              { text: '📡 SELD 音訊與聲學定位專區', link: '/platform/edge-ai/02-audio-seld/' },
+            ],
+          },
         ],
       },
       {
@@ -81,9 +92,9 @@ export default defineConfig({
         },
       ],
 
-      '/platform/firmware-notes/': buildDomainSidebar('platform/firmware-notes', '韌體與無線工程筆記'),
-      '/platform/edge-ai/': buildDomainSidebar('platform/edge-ai', 'Edge AI、SELD 與研究筆記'),
-      '/platform/dev-tools/': buildDomainSidebar('platform/dev-tools', '開發環境與實戰案例'),
+      '/platform/firmware-notes/': buildDomainSidebar('platform/firmware-notes', '韌體與 BLE 藍牙工程'),
+      '/platform/edge-ai/': buildDomainSidebar('platform/edge-ai', 'Edge AI 與 SELD 聲學定位'),
+      '/platform/dev-tools/': buildDomainSidebar('platform/dev-tools', '開發環境與自動化案例'),
       '/platform/algorithms/': buildDomainSidebar('platform/algorithms', '演算法練功坊'),
 
       '/platform/ai-daily': [
@@ -131,13 +142,18 @@ export default defineConfig({
           text: '五大領域知識庫（獨立分區）',
           items: [
             { text: '🤖 進階 AI 韌體實戰講義', link: '/courses/firmware-ai-workflow/' },
-            { text: '🔧 韌體工程（含 BLE 藍牙專區）', link: '/platform/firmware-notes/' },
+            { text: '🔧 韌體與 BLE 藍牙工程 (21 篇)', link: '/platform/firmware-notes/' },
+            { text: '🎧 Edge AI 與 SELD 聲學定位 (11 篇)', link: '/platform/edge-ai/' },
+            { text: '🛠️ 開發環境與自動化案例 (19 篇)', link: '/platform/dev-tools/' },
+            { text: '🧩 演算法練功坊 (12 篇)', link: '/platform/algorithms/' },
+          ],
+        },
+        {
+          text: '精選子專區直達',
+          items: [
             { text: '🔵 BLE 藍牙與 ANT+ 專區', link: '/platform/firmware-notes/05-ble-and-ant/' },
             { text: '🎁 AI 新手大禮包（系列）', link: '/platform/edge-ai/01-ai-starter-pack/' },
-            { text: '🎧 SELD 音訊與聲學定位專區', link: '/platform/edge-ai/02-audio-seld/' },
-            { text: '🔐 FPGA / Kyber 密碼學專區', link: '/platform/edge-ai/03-crypto-fpga-kyber/' },
-            { text: '🛠️ 開發環境與自動化案例', link: '/platform/dev-tools/' },
-            { text: '🧩 演算法練功坊 (Day 1–12)', link: '/platform/algorithms/' },
+            { text: '📡 SELD 音訊與聲學定位專區', link: '/platform/edge-ai/02-audio-seld/' },
           ],
         },
       ],

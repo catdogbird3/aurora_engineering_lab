@@ -51,17 +51,6 @@ const zones: ZoneCard[] = [
     cta: '拆開大禮包 →',
   },
   {
-    id: 'kyber',
-    category: 'ai',
-    tag: 'FPGA / PQC',
-    emoji: '🔐',
-    count: '5 篇',
-    title: 'Crystal-Kyber 密碼學專區',
-    desc: 'FPGA 實現、FFT vs NTT 效能剖析、HMAC 安全性與 Mermaid 泳道加解密流程圖。',
-    href: '/platform/edge-ai/03-crypto-fpga-kyber/',
-    cta: '查看密碼學專區 →',
-  },
-  {
     id: 'fw',
     category: 'firmware',
     tag: 'FIRMWARE',
@@ -111,7 +100,6 @@ const sampleRecommendations = [
   { title: 'ISR → 丟 Queue → Task 處理（FreeRTOS 新手教程）', tag: 'RTOS', href: '/platform/firmware-notes/02-c-rtos-concurrency/freertos-isr-queue-task' },
   { title: 'DAY1｜藍牙（BLE）新手完全入門指南', tag: 'BLE', href: '/platform/firmware-notes/05-ble-and-ant/01-ble-intro-day1-4/ble-day1-intro' },
   { title: '機器是怎麼聽聲辨位的 - SALSA NIPD 版本', tag: 'SELD', href: '/platform/edge-ai/02-audio-seld/sound-localization-salsa-nipd' },
-  { title: 'Kyber-1024 會議金鑰建立與加解密驗證架構', tag: 'FPGA / Mermaid', href: '/platform/edge-ai/03-crypto-fpga-kyber/kyber-swimlane-architecture' },
   { title: '第 31 章｜OpenMV AE3：Alif 雙 NPU 視覺開發板實戰', tag: 'Edge AI', href: '/platform/edge-ai/01-ai-starter-pack/05-openmv-ae3-alif-npu' },
   { title: '案例分享－打造 PC Tool 測試系統介面 (HTML)', tag: 'Automation', href: '/platform/dev-tools/04-automation-cases/case-html-pc-test-tool' },
   { title: 'DEMO 3–4：Wi-Fi Driver Debug 與 Test Case 驗證', tag: 'AI Workflow', href: '/courses/firmware-ai-workflow/02-wifi-debug-test' },
@@ -182,7 +170,7 @@ function replayStarIntro() {
         :class="{ active: activeCategory === 'ai' }"
         @click="activeCategory = 'ai'"
       >
-        🎧 Edge AI / SELD / Kyber
+        🎧 Edge AI / SELD 聲學定位
       </button>
       <button
         type="button"

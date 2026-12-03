@@ -1,4 +1,4 @@
-## nRF54L15 實戰教學：基於 nRF Connect SDK 的 MQTT 基礎實作
+# nRF54L15 實戰教學：基於 nRF Connect SDK 的 MQTT 基礎實作
 本教學將引導開發者在 Nordic nRF54L15 開發板上，使用 nRF Connect SDK (NCS) 與 Zephyr RTOS 實作 MQTT 客戶端。內容涵蓋專案配置、核心 API 使用，以及如何完成基礎的訊息發布 (Publish) 與訂閱 (Subscribe)。
 1. 系統架構與硬體限制說明
 nRF54L15 是一顆支援低功耗藍牙 (BLE) 與 802.15.4 的 SoC，本身不具備 Wi-Fi 模組。要讓開發板連接到公網的 MQTT Broker，通常採用以下兩種架構：

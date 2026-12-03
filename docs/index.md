@@ -4,7 +4,7 @@ layout: home
 hero:
   name: "Aurora Engineering Lab"
   text: "AI 工程實戰 × 韌體系統實驗室"
-  tagline: "探索 AI Coding Agent、嵌入式韌體、BLE 藍牙、SELD 聲學定位與硬體密碼學的互動式技術知識庫。"
+  tagline: "探索 AI Coding Agent、嵌入式韌體、BLE 藍牙與 SELD 聲學定位的互動式技術知識庫。"
   image:
     src: /mascot.jpg
     alt: Aurora Engineering Lab Cockatiel Mascot
@@ -26,8 +26,8 @@ features:
     details: 21 篇實戰筆記：MIPI DRM、FreeRTOS、Zephyr、Secure DFU Bootloader 與 BLE Day 1–4 專區。
     link: /platform/firmware-notes/
   - icon: 🎧
-    title: Edge AI、SELD 與 FPGA 研究
-    details: 18 篇精選：AI 新手大禮包、OpenMV AE3 雙 NPU、SALSA 聽聲辨位與 Crystal-Kyber FPGA。
+    title: Edge AI 與 SELD 聲學定位
+    details: 11 篇精選：AI 新手大禮包、OpenMV AE3 雙 NPU、英飛凌／新唐開發板與 SALSA 聽聲辨位。
     link: /platform/edge-ai/
   - icon: 🪄
     title: 開發環境與自動化案例
@@ -47,7 +47,7 @@ features:
     link: /platform/edge-ai-weekly
   - icon: 💼
     title: 個人技術作品集
-    details: 彙整自動化 PC Tool、Gmail 支出追蹤、FPGA 密碼學實現與 AI 工程工作流成果。
+    details: 彙整自動化 PC Tool、Gmail 支出追蹤、Wi-Fi Driver 除錯沙盒與 AI 工程工作流成果。
     link: /platform/portfolio
 ---
 
