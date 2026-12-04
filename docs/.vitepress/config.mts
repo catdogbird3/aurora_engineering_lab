@@ -1,5 +1,5 @@
 import { defineConfig, type DefaultTheme } from 'vitepress'
-import { buildDomainSidebar, domainLabelWithBadge } from './sidebar-builder.mts'
+import { buildDomainSidebar, buildProjectItems, domainLabelWithBadge } from './sidebar-builder.mts'
 
 function buildUnifiedCourseProjectsSidebar(active: 'starter' | 'course' | 'hgg' | 'a3c' | 'overview'): DefaultTheme.SidebarItem[] {
   return [
@@ -15,49 +15,25 @@ function buildUnifiedCourseProjectsSidebar(active: 'starter' | 'course' | 'hgg' 
           text: domainLabelWithBadge('🎁 Project 1：AI 新手大禮包', 'platform/edge-ai/01-ai-starter-pack', 'amber', '篇'),
           link: '/platform/edge-ai/01-ai-starter-pack/',
           collapsed: active !== 'starter',
-          items: [
-            { text: '導覽與建議學習路線', link: '/platform/edge-ai/01-ai-starter-pack/' },
-            { text: 'Part 1｜通用 AI 實戰乾貨', link: '/platform/edge-ai/01-ai-starter-pack/01-ai-practical-handbook' },
-            { text: 'Part 2｜AI Coding IDE 開發實戰', link: '/platform/edge-ai/01-ai-starter-pack/02-ai-coding-ide-modes' },
-            { text: 'Part 3｜Edge AI：英飛凌 PSOC 路線', link: '/platform/edge-ai/01-ai-starter-pack/03-infineon-edge-ai-course' },
-            { text: 'Part 4｜Edge AI：新唐 Nuvoton 路線', link: '/platform/edge-ai/01-ai-starter-pack/04-nuvoton-endpoint-ai' },
-            { text: 'Part 5｜Edge AI：OpenMV AE3 雙 NPU', link: '/platform/edge-ai/01-ai-starter-pack/05-openmv-ae3-alif-npu' },
-            { text: '附錄 A｜40 個通用 AI 實戰提示詞', link: '/platform/edge-ai/01-ai-starter-pack/06-ai-40-prompts' },
-            { text: '附錄 B｜AI Coding IDE 10 組提示詞', link: '/platform/edge-ai/01-ai-starter-pack/07-ai-coding-ide-10-prompts' },
-          ],
+          items: buildProjectItems('platform/edge-ai/01-ai-starter-pack', '導覽與建議學習路線', 'amber'),
         },
         {
           text: domainLabelWithBadge('🤖 Project 2：AI 韌體實戰與自動化', 'courses/firmware-ai-workflow', 'rose', '章', true),
           link: '/courses/firmware-ai-workflow/',
           collapsed: active !== 'course',
-          items: [
-            { text: '總覽：目標、架構與課表 (01–03)', link: '/courses/firmware-ai-workflow/' },
-            { text: 'DEMO 1–2：ChatGPT、Codex 與 AGENTS.md', link: '/courses/firmware-ai-workflow/01-chatgpt-codex' },
-            { text: 'DEMO 3–4：Wi-Fi Driver Debug 與測試', link: '/courses/firmware-ai-workflow/02-wifi-debug-test' },
-            { text: 'DEMO 5–7：遠端 SSH、編譯與交付', link: '/courses/firmware-ai-workflow/03-remote-build' },
-            { text: 'DEMO 8 & 進階：Git、成熟度與履歷', link: '/courses/firmware-ai-workflow/04-git-maturity-career' },
-            { text: '課前準備、訊息與教學策略', link: '/courses/firmware-ai-workflow/05-prep-and-strategy' },
-          ],
+          items: buildProjectItems('courses/firmware-ai-workflow', '總覽：目標、架構與課表 (01–03)', 'rose'),
         },
         {
           text: domainLabelWithBadge('🖐️ Project 3：Edge AI 體感節奏遊戲', 'platform/projects/hand-gesture-game', 'sky', '頁', true),
           link: '/platform/projects/hand-gesture-game/',
           collapsed: active !== 'hgg',
-          items: [
-            { text: '總覽：系統架構與技術原理', link: '/platform/projects/hand-gesture-game/' },
-            { text: '模組 1：主程式入口與安全部署腳本', link: '/platform/projects/hand-gesture-game/01-entry-and-deploy' },
-            { text: '模組 2：抗卡頓 WebSocket 串流接收器', link: '/platform/projects/hand-gesture-game/02-recamera-streaming' },
-            { text: '模組 3：Hailo-10H NPU 與四層手勢引擎', link: '/platform/projects/hand-gesture-game/03-hailo-npu-and-detector' },
-            { text: '模組 4：VideoCore VII GPU 遊戲引擎', link: '/platform/projects/hand-gesture-game/04-gpu-game-engine' },
-          ],
+          items: buildProjectItems('platform/projects/hand-gesture-game', '總覽：系統架構與技術原理', 'sky'),
         },
         {
           text: domainLabelWithBadge('🚗 Project 4：A3C 高速公路強化學習', 'platform/projects/a3c-highway-rl', 'violet', '頁', true),
           link: '/platform/projects/a3c-highway-rl/',
           collapsed: active !== 'a3c',
-          items: [
-            { text: '架構、模擬動畫與程式碼', link: '/platform/projects/a3c-highway-rl/' },
-          ],
+          items: buildProjectItems('platform/projects/a3c-highway-rl', '架構、模擬動畫與程式碼', 'violet'),
         },
       ],
     },

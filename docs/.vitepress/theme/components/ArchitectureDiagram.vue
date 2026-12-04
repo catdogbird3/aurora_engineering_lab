@@ -1,6 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-  kind: 'system' | 'state-machine' | 'delivery' | 'maturity' | 'platform-workflow' | 'hand-gesture-game'
+  kind: 'system' | 'state-machine' | 'delivery' | 'maturity' | 'platform-workflow' | 'hand-gesture-game' | 'free-rag-failover'
 }>()
 </script>
 
@@ -393,7 +393,7 @@ defineProps<{
 
     <!-- 4. AI Maturity Levels -->
     <svg
-      v-else
+      v-else-if="kind === 'maturity'"
       viewBox="0 0 900 280"
       role="img"
       aria-label="AI 自動化成熟度 Lv.1 到 Lv.5 階梯圖"
@@ -436,6 +436,104 @@ defineProps<{
           font-size="11"
         >{{ lv.badge }}</text>
       </g>
+    </svg>
+
+    <!-- 7. Free High-Speed RAG & Multi-Engine Failover -->
+    <svg
+      v-else-if="kind === 'free-rag-failover'"
+      viewBox="0 0 960 350"
+      role="img"
+      aria-label="NT$0 多引擎免費高速 RAG 與 VLM 自動備援流程圖"
+      class="aurora-svg"
+    >
+      <defs>
+        <marker id="fr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0ea5e9" />
+        </marker>
+        <marker id="fr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+        </marker>
+        <marker id="fr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+        </marker>
+      </defs>
+
+      <!-- Top Flow: 1. Input -> 2. Local Recall -> 3. Cloudflare Worker -->
+      <rect x="16" y="20" width="230" height="114" rx="14" class="svg-box" />
+      <text x="131" y="45" text-anchor="middle" class="svg-tag">1. 使用者輸入</text>
+      <text x="131" y="70" text-anchor="middle" class="svg-title">提問 / 網址 / 圖片</text>
+      <rect x="34" y="86" width="194" height="30" rx="8" class="svg-pill" />
+      <text x="131" y="106" text-anchor="middle" class="svg-pill-text">文字 / URL / 壓縮後 VLM 圖</text>
+
+      <line x1="248" y1="77" x2="292" y2="77" stroke="#0ea5e9" stroke-width="2.5" marker-end="url(#fr-sky)" />
+      <text x="270" y="66" text-anchor="middle" class="svg-edge">5ms</text>
+
+      <rect x="296" y="20" width="276" height="114" rx="14" class="svg-box" />
+      <text x="434" y="45" text-anchor="middle" class="svg-tag">2. 前端知識召回（零延遲）</text>
+      <text x="434" y="70" text-anchor="middle" class="svg-title">rag.data.ts 本地檢索</text>
+      <rect x="314" y="86" width="240" height="30" rx="8" class="svg-pill" />
+      <text x="434" y="106" text-anchor="middle" class="svg-pill-text">Bigram + 同義詞命中 Top-5 段落</text>
+
+      <line x1="574" y1="77" x2="618" y2="77" stroke="#0ea5e9" stroke-width="2.5" marker-end="url(#fr-sky)" />
+      <text x="596" y="66" text-anchor="middle" class="svg-edge">HTTPS</text>
+
+      <rect x="622" y="20" width="322" height="114" rx="14" class="svg-box-highlight" />
+      <text x="783" y="45" text-anchor="middle" class="svg-tag">3. Cloudflare Worker 安全轉發</text>
+      <text x="783" y="70" text-anchor="middle" class="svg-title">CORS 鎖定 + Secrets 隱藏 Key</text>
+      <rect x="640" y="86" width="286" height="30" rx="8" class="svg-fix-pill" />
+      <text x="783" y="106" text-anchor="middle" class="svg-fix-text">可選：遇網址先代抓文字再進 LLM</text>
+
+      <!-- Vertical connector down to Failover Tier Row -->
+      <line x1="783" y1="136" x2="783" y2="164" stroke="#10b981" stroke-width="2.5" />
+      <line x1="126" y1="164" x2="834" y2="164" stroke="#10b981" stroke-width="2" />
+      <line x1="126" y1="164" x2="126" y2="186" stroke="#10b981" stroke-width="2" marker-end="url(#fr-emerald)" />
+      <line x1="362" y1="164" x2="362" y2="186" stroke="#f59e0b" stroke-width="2" marker-end="url(#fr-amber)" />
+      <line x1="598" y1="164" x2="598" y2="186" stroke="#0ea5e9" stroke-width="2" marker-end="url(#fr-sky)" />
+      <line x1="834" y1="164" x2="834" y2="186" stroke="#0ea5e9" stroke-width="2" marker-end="url(#fr-sky)" />
+
+      <!-- Tier 1: Groq -->
+      <rect x="16" y="192" width="220" height="118" rx="14" class="svg-box-highlight" />
+      <text x="126" y="217" text-anchor="middle" class="svg-fix-text">第一順位（速度優先）</text>
+      <text x="126" y="242" text-anchor="middle" class="svg-title">Groq LPU (~0.6s)</text>
+      <text x="126" y="264" text-anchor="middle" class="svg-sub">GPT-OSS / Qwen3.8 VLM</text>
+      <rect x="34" y="274" width="184" height="24" rx="8" class="svg-pill" />
+      <text x="126" y="290" text-anchor="middle" class="svg-pill-text">Compound 支援讀網址</text>
+
+      <!-- Failover arrow 1 -> 2 -->
+      <line x1="238" y1="250" x2="250" y2="250" stroke="#f59e0b" stroke-width="2" marker-end="url(#fr-amber)" />
+
+      <!-- Tier 2: Cerebras -->
+      <rect x="252" y="192" width="220" height="118" rx="14" class="svg-box" />
+      <text x="362" y="217" text-anchor="middle" class="svg-tag">第二順位（429/503 接手）</text>
+      <text x="362" y="242" text-anchor="middle" class="svg-title">Cerebras Inference</text>
+      <text x="362" y="264" text-anchor="middle" class="svg-sub">每日 100 萬免費 Tokens</text>
+      <rect x="270" y="274" width="184" height="24" rx="8" class="svg-pill" />
+      <text x="362" y="290" text-anchor="middle" class="svg-pill-text">超高速長文摘要備援</text>
+
+      <!-- Failover arrow 2 -> 3 -->
+      <line x1="474" y1="250" x2="486" y2="250" stroke="#0ea5e9" stroke-width="2" marker-end="url(#fr-sky)" />
+
+      <!-- Tier 3: Workers AI / Gemini -->
+      <rect x="488" y="192" width="220" height="118" rx="14" class="svg-box" />
+      <text x="598" y="217" text-anchor="middle" class="svg-tag">第三順位（邊緣／多模態）</text>
+      <text x="598" y="242" text-anchor="middle" class="svg-title">Workers AI / Gemini</text>
+      <text x="598" y="264" text-anchor="middle" class="svg-sub">10K Neurons / 原生看圖</text>
+      <rect x="506" y="274" width="184" height="24" rx="8" class="svg-pill" />
+      <text x="598" y="290" text-anchor="middle" class="svg-pill-text">免外部 Key 或多模態備援</text>
+
+      <!-- Failover arrow 3 -> 4 -->
+      <line x1="710" y1="250" x2="722" y2="250" stroke="#0ea5e9" stroke-width="2" marker-end="url(#fr-sky)" />
+
+      <!-- Tier 4: Local Fallback / Ollama -->
+      <rect x="724" y="192" width="220" height="118" rx="14" class="svg-box" stroke-dasharray="5 4" />
+      <text x="834" y="217" text-anchor="middle" class="svg-tag">最終兜底（0 上限）</text>
+      <text x="834" y="242" text-anchor="middle" class="svg-title">純本地檢索 / Ollama</text>
+      <text x="834" y="264" text-anchor="middle" class="svg-sub">斷網仍顯示來源卡片</text>
+      <rect x="742" y="274" width="184" height="24" rx="8" class="svg-pill" />
+      <text x="834" y="290" text-anchor="middle" class="svg-pill-text">本機顯卡離線無 Token 上限</text>
+
+      <!-- Bottom Caption -->
+      <text x="480" y="336" text-anchor="middle" class="svg-sub">任一雲端 API 遇到 429 限流或 503 尖峰忙碌時自動無縫降級，確保網站知識雲與本機工作流穩定不中斷</text>
     </svg>
   </figure>
 </template>

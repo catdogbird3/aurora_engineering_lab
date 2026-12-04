@@ -136,3 +136,18 @@ export function buildDomainSidebar(
     },
   ]
 }
+
+export function buildProjectItems(
+  relDir: string,
+  overviewLabel = '📌 總覽與建議路線',
+  tone: BadgeTone = 'mint'
+): DefaultTheme.SidebarItem[] {
+  const absDir = path.join(DOCS_ROOT, relDir)
+  const cleanPrefix = `/${relDir.replace(/^\/+|\/+$/g, '')}/`
+  const items: DefaultTheme.SidebarItem[] = []
+  if (fs.existsSync(path.join(absDir, 'index.md'))) {
+    items.push({ text: overviewLabel, link: cleanPrefix })
+  }
+  items.push(...buildDirectoryItems(absDir, cleanPrefix, tone))
+  return items
+}

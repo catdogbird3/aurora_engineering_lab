@@ -87,15 +87,7 @@
    - **第二順位（大額度備援）**：若 Groq 回傳 `429`（額度滿）或 `503`（尖峰忙碌），Worker 自動改打 **Cerebras**（每日 100 萬免費 Token）或 **Cloudflare Workers AI**（`env.AI`）。
    - **最終兜底（純前端本地檢索）**：就算所有外部網路都中斷，前端仍保留純本地關鍵字＋中文 Bigram 檢索卡片，保證永遠找得到筆記。
 
-<InteractiveChecklist
-  storage-key="aurora-starter-free-rag-vlm"
-  title="免費高速 AI / VLM 實作檢核清單"
-  :items="[
-    '已註冊 Groq Console 並取得 API Key（確認 console.groq.com/settings/limits 可用模型）',
-    '已將 API Key 放入 Cloudflare Worker Secrets（絕不寫死在前端 JS/TS 中）',
-    '已設定 CORS Access-Control-Allow-Origin 僅允許自己的網站網域',
-    '若需處理圖片（VLM），已先壓縮圖片解析度並控管 TPM/TPD 消耗',
-    '若需絕對零限制與隱私保護，已於本機安裝 Ollama 離線備援'
-  ]"
-/>
+### 多引擎自動備援架構流程圖
+
+<ArchitectureDiagram kind="free-rag-failover" />
 
