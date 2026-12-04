@@ -1,9 +1,28 @@
 {
-  "notes": [
-    {
-      "file": "docs/platform/edge-ai/01-ai-starter-pack/08-free-rag-llm-vlm-guide.md",
-      "noteId": "pv_7zvFcQsyW7Emd44zq0w",
-      "title": "AI 實戰乾貨大禮包 Part6 - 免費高速 LLM／VLM 與雲端 RAG 實戰指南"
+  "files": {
+    "docs/platform/edge-ai/01-ai-starter-pack/01-ai-practical-handbook.md": {
+      "noteId": "T0sPn59FSZmpLL2ppk_cyA"
+    },
+    "docs/platform/edge-ai/01-ai-starter-pack/02-ai-coding-ide-modes.md": {
+      "noteId": "5pAVz4sMSVa-NTyBIhOn1A"
+    },
+    "docs/platform/edge-ai/01-ai-starter-pack/03-infineon-edge-ai-course.md": {
+      "noteId": "Gng31uljQEC2qaUUDqGTMg"
+    },
+    "docs/platform/edge-ai/01-ai-starter-pack/04-nuvoton-endpoint-ai.md": {
+      "noteId": "Tfc3qikYSwaWtlRwHI-Law"
+    },
+    "docs/platform/edge-ai/01-ai-starter-pack/05-openmv-ae3-alif-npu.md": {
+      "noteId": "Gm-SapSDS4qEfo6em4gQAw"
+    },
+    "docs/platform/edge-ai/01-ai-starter-pack/06-ai-40-prompts.md": {
+      "noteId": "6M_LfF6dSR6zknaBn5RzNg"
+    },
+    "docs/platform/edge-ai/01-ai-starter-pack/07-ai-coding-ide-10-prompts.md": {
+      "noteId": "BYrArbRQS96kPrk3nVca7w"
+    },
+    "docs/platform/edge-ai/01-ai-starter-pack/08-free-rag-llm-vlm-guide.md": {
+      "noteId": "pv_7zvFcQsyW7Emd44zq0w"
     }
-  ]
+  }
 }
