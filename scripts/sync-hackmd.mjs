@@ -21,12 +21,12 @@ if (!mapData.files) mapData.files = {}
 const FAILOVER_MERMAID = [
   '```mermaid',
   'flowchart TD',
-  '    A[1. 使用者輸入：提問 / 網址 / 圖片] -->|5ms| B[2. 前端知識召回：rag.data.ts Top-5]',
-  '    B -->|HTTPS| C[3. Cloudflare Worker 安全轉發：CORS + Secrets]',
-  '    C --> D[第一順位：Groq LPU 約0.6s / 支援 VLM & Compound]',
-  '    D -->|429 限流 / 503 忙碌| E[第二順位：Cerebras 每日 100 萬免費 Tokens]',
-  '    E -->|失敗降級| F[第三順位：Workers AI 10K Neurons / Gemini]',
-  '    F -->|離線兜底| G[純本地檢索卡片 / 本機 Ollama 0 上限]',
+  '    A["1. 使用者輸入：提問 / 網址 / 圖片"] -->|"5ms"| B["2. 前端知識召回：rag.data.ts Top-5"]',
+  '    B -->|"HTTPS"| C["3. Cloudflare Worker 安全轉發：CORS + Secrets"]',
+  '    C --> D["第一順位：Groq LPU（約 0.6s，支援 VLM 與 Compound）"]',
+  '    D -->|"429 限流 / 503 忙碌"| E["第二順位：Cerebras（每日 100 萬免費 Tokens）"]',
+  '    E -->|"失敗降級"| F["第三順位：Workers AI（10K Neurons）/ Gemini"]',
+  '    F -->|"離線兜底"| G["純本地檢索卡片 / 本機 Ollama（0 上限）"]',
   '```',
 ].join('\n')
 
