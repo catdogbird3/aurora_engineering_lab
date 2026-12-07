@@ -1,5 +1,5 @@
 import DefaultTheme from 'vitepress/theme'
-import type { Theme } from 'vitepress'
+import { useData, type Theme } from 'vitepress'
 import { h } from 'vue'
 import PromptCard from './components/PromptCard.vue'
 import InteractiveChecklist from './components/InteractiveChecklist.vue'
@@ -19,9 +19,14 @@ import './custom.css'
 export default {
   extends: DefaultTheme,
   Layout() {
+    const { page } = useData()
     return h(DefaultTheme.Layout, null, {
       'layout-top': () => [h(AuroraBackdrop), h(AuroraStarIntro)],
       'layout-bottom': () => [h(VisitorCounter), h(RagAssistant)],
+      // Outside the issue body so adding or hiding an issue cannot hide the calendar.
+      'doc-before': () => page.value.relativePath === 'platform/ai-daily.md'
+        ? h(DigestCalendar, { title: 'AI 技術知識日報日曆', kind: 'daily' })
+        : null,
     })
   },
   enhanceApp({ app }) {
