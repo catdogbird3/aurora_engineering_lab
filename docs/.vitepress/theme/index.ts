@@ -26,7 +26,9 @@ export default {
       // Outside the issue body so adding or hiding an issue cannot hide the calendar.
       'doc-before': () => page.value.relativePath === 'platform/ai-daily.md'
         ? h(DigestCalendar, { title: 'AI 技術知識日報日曆', kind: 'daily' })
-        : null,
+        : page.value.relativePath === 'platform/edge-ai-weekly.md'
+          ? h(DigestCalendar, { title: 'Edge AI 研究週報日曆', kind: 'weekly' })
+          : null,
     })
   },
   enhanceApp({ app }) {

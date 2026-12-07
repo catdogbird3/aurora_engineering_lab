@@ -2,8 +2,6 @@
 
 > 以下歷史週報按原刊日期保存，非今日重新查證結果。僅收錄可取得的原文，缺期不補造。
 
-<DigestCalendar title="Edge AI 研究週報日曆" kind="weekly" />
-
 ## 2026-12-04｜Edge AI 多模態研究週報
 
 ### 本週優先讀
@@ -181,6 +179,614 @@
 **工程門檻**： homoglyph 下 EER 增幅至少比 Char-KWS 少 30%；INT8 EER 絕對惡化不超過 1 個百分點；峰值 RAM &lt; 8MB；單次 query 在目標 Linux ARM／NPU &lt; 20ms。
 
 註：數值為作者報告；「工程推論」與門檻是本週報的部署判讀，不是作者實測。
+
+## 2026-11-13｜Edge AI 多模態研究週報
+
+### 本週結論
+
+最近 7 天符合「有原始資料、具可核對數值、能討論部署」的內容不多，本期精選 3 項本週新發布／實作更新，另加 1 篇 2026-11-04 的聲源定位知識補充。沒有找到同等品質、且於本週新發布的嵌入式 VAD、遠場 ASR 或波束成形研究，因此不以舊聞湊數。
+
+### 最值得看
+
+1. Benchmarking Vendor-Guided Optimizations on Edge NPUs：同時測 Hailo-8、Hailo-10H、DEEPX DX-M1、Mobilint Regulus，清楚拆開 NPU runtime 與完整前後處理。對選料與驗收最有直接價值。
+2. Multi-Node Transformers：在 Jetson Orin Nano／NX 與 Raspberry Pi 5 組成的實機測試床上，同時回報 INT8 精度、FPS、RAM、功耗與跨節點流量；數據完整，但仍是預印本。
+
+### 一、四款 Edge NPU 的「核心延遲」與「端到端延遲」排名可能不同
+
+類型／日期：預印本與延伸技術報告，2026-11-10。
+問題與新意：作者把部署分為 Baseline、Vendor-Guided NPU Only（固定共同 I/O 與主機端前後處理）及 Vendor-Guided End-to-End（使用各廠原生 pipeline），避免把模型轉換、NPU runtime、前處理與後處理混成一個數字。
+
+作者證據：四款平台為 Hailo-8（26 TOPS）、Hailo-10H（20 TOPS）、DX-M1（25 TOPS）與 Regulus（10 TOPS）；前三者共用 Jetson Orin Nano／Ubuntu 22.04，Regulus 使用自家 SOM／Yocto。工作負載為 ImageNet-1K ResNet50、COCO 2017 YOLOv5m 與 YOLOv8s-pose，batch 1。Vendor-Guided NPU Only 在 12 組中的 10 組同時改善精度與 runtime-call latency；完整原生 pipeline 在 12 組都降低 system latency，但只有 4 組精度提高。相較 NPU-only 最佳化，原生 E2E pipeline 再降低 10.4%–70.7% system latency。ResNet50 的三款同主機 NPU 排名更出現反轉：DX-M1 的 runtime-call 最慢，但原生 E2E system latency 最低。
+
+限制／可重現性：未統一量測功耗，無法推論每次推論能耗；各廠軟體版本、量化與 GStreamer pipeline 都會影響結果。Regulus 主機不同，不能用其 E2E 數字做純 NPU 排名。論文未提供公開程式庫連結。
+
+產品價值／部署層級：適合 Linux 邊緣 NPU 選型；不適合直接外推 MCU／DSP。工程驗收應至少固定輸入解碼、resize、normalization、NMS 與 CPU 頻率，分別記錄 runtime-call 與 camera-to-result p50／p95／p99，並同時驗證精度。
+
+原文：arXiv，2026-11-10
+<https://arxiv.org/abs/2611.13563>
+程式碼：作者未報告公開程式庫。
+
+### 二、共享視覺編碼器＋多節點配置：Jetson 上同時做偵測與區域描述
+
+類型／日期：預印本，2026-11-08。
+問題與新意：傳統物件偵測與 dense region captioning 各跑一次視覺 backbone；作者改用 48.2M 參數的共享 Swin-T encoder，再把 detection、region extraction、caption decoder 分成可配置階段，以 MINLP 依據負載、RAM、功耗與中間 tensor 傳輸成本分配至多個節點。
+
+作者證據：測試床有四台 Jetson Orin Nano／NX 與兩台 Raspberry Pi 5；高吞吐運算實際落在 NVIDIA 節點，Pi 5 只做控制與監測。單台 Orin Nano 上，雙 backbone FP16 基線為 14.2 FPS、6.2 GB、14.8 W、mAP50 31.4、CIDEr 94.2；共享 encoder FP16 為 22.5 FPS、3.9 GB、13.2 W、31.1／93.8；共享 INT8 為 38.1 FPS、3.5 GB、11.8 W、30.6／92.1。四路 30 FPS 輸入、100 Mbps、5 ms link delay 下，MINLP 配置完成 35.2 FPS、平均 28.4 ms、6.8 MB/s 傳輸；單節點則為 11.3 FPS、88.4 ms。
+
+限制／可重現性：共享方案與基線 backbone 容量不同，不能把全部改善歸因於「共享」本身；四路 offered load 為 120 FPS，但完成吞吐只有 35.2 FPS，系統會丟棄過期 frame，因此 28.4 ms 不是每一幀都處理。資料與訓練細節需依全文重建，作者未提供程式庫連結。
+
+產品價值／部署層級：適合 Orin 類 Linux GPU／高階 NPU；3.5 GB 峰值 RAM 明顯不屬 MCU／DSP。對智慧相機可參考「只傳 region record／embedding，不傳整張 feature map」以降低網路成本；正式產品還要量測啟動、熱降頻、攝影機解碼與長時間功耗。
+
+原文：arXiv，2026-11-08
+<https://arxiv.org/abs/2611.11291>
+程式碼：作者未報告公開程式庫。
+
+### 三、AV-SyncBench 可重現套件：把「時間同步」與「聲源語意匹配」分開測
+
+類型／日期：Interspeech 2026 已審查論文；本週可查到新的完整重現套件，程式庫未標正式 release tag，查核日 2026-11-13。
+問題與新意：許多音視覺指標把聲音是否來自正確物體、嘴形是否同步混為一談。AV-SyncBench 以原始片段對上「只改時間」或「只換聲源音色」的負樣本，做成受控 pairwise 判斷，涵蓋 global offset、local jitter、global speed、聲音／樂器音色替換。
+
+作者證據：3,269 段真實影片、38,390 個樣本、10 種語音／音樂／環境聲情境。全球位移測試中，Synchformer 在 50／100／200／300／500 ms 的 pairwise accuracy 分別為 0.510／0.541／0.582／0.622／0.662，整體 0.583；SparseSync 整體 0.569。50 ms 幾乎接近隨機，表示「在一般 offset 分類做得好」不代表能抓到產品需要的小偏移。程式庫提供 pinned CUDA 12.6／PyTorch 2.10 環境、Synchformer 與 ImageBind adapter、manifest 驗證與 run card；完整資料約 68.19 GB。
+
+限制／可重現性：這是評測，不是可直接部署的同步修正器。完整套件需大容量儲存與 GPU，ImageBind 上游授權為 CC BY-NC-SA 4.0；repo 目前也未為新 adapter 明示獨立授權。音視覺產品仍要加入自家鏡頭 rolling shutter、音訊 clock drift、frame drop 與唇部遮擋案例。
+
+產品價值／部署層級：評測端適合桌機 GPU／Linux；但其 pairwise 測試思想可縮小成裝置 CI：以 50–500 ms 人工偏移、音色替換與 frame jitter 測試同步偵測器。它不能直接證明任何模型能在 MCU／NPU 即時執行。
+
+論文：ISCA Archive，Interspeech 2026
+<https://www.isca-archive.org/interspeech_2026/zhou26g_interspeech.html>
+程式庫：GitHub，本週查核 2026-11-13
+<https://github.com/Duck-Boss/AV-SyncBench>
+
+### 四、知識補充（超出 7 天）：兩支實體麥克風形成可移動虛擬陣列
+
+類型／日期：預印本，2026-11-04。
+問題與新意：一支移動麥克風加一支固定參考麥克風，利用 fiber-optic position sensing 重建移動軌跡；每個短時間窗形成一組虛擬麥克風位置與 TDOA 雙曲面，多個時間窗交會後估計 3D DOA，不需預先固定移動軌跡。
+
+作者證據：192 kHz 同步雙麥克風、0.5 秒視窗，在低反射實驗室測 16 個方位／仰角位置。方位角有 13/16 個位置的中位誤差落在 ±3.39° 容差內，全部有效窗中約 76% 合格；仰角為 12/16 與約 71%。1–6 m 距離有效窗率均為 100%。語音輸入平均方位／仰角誤差為 -1.8°／-3.8°，但有效窗率降到 70%；移動聲源（約 0.64 m/s）有效窗率 95%。
+
+限制／可重現性：只測單一聲源與低反射空間；音訊和光纖位置系統沒有共同硬體時鐘，作者在後處理手動對齊，因此不是即時串流成果。需要雷射、光纖干涉量測與 FPGA Red Pitaya，校準與後處理負擔高；多人、混響與低 SNR 尚未驗證。
+
+產品價值／部署層級：目前較像研究儀器或可動結構／機器人感測，不是一般兩麥小裝置方案。TDOA 與幾何求交可由 MCU／DSP 實作，但光纖解調、192 kHz 取樣與軌跡同步較適合 FPGA＋Linux；產品若已有可量測的機構運動，可借用「已知運動擴大虛擬孔徑」概念。
+
+原文：arXiv，2026-11-04
+<https://arxiv.org/abs/2611.06285>
+作者使用的 OpenRRI 程式庫：
+<https://github.com/Range-Resolved-Interferometry/openrri>
+
+本週小型驗證實驗：NPU 延遲拆帳，不只量 inference
+
+目標：確認一個視覺 pipeline 的瓶頸究竟在模型、前處理、後處理，還是資料搬運。
+
+必要條件：任一 Linux 邊緣板（Jetson、Hailo、DEEPX 等皆可）、現有分類／偵測模型、100–500 張可重複測試影像；若無功耗計，可先略過能耗。
+
+步驟：
+1. 固定 CPU／NPU performance mode、batch=1、輸入解析度與模型版本；暖機 50 次。
+2. 連續跑至少 500 次，分開記錄 image decode、resize／normalize、runtime call、decode／NMS、總時間。
+3. 回報每段 p50／p95／p99；同時在固定 100 張標註子集驗證 accuracy／mAP，避免只追求速度。
+4. 再換成 vendor-native pipeline，重跑相同流程；若 I/O 格式或 NMS 改變，明確列出，不把它稱為「純 NPU 加速」。
+5. 若可量功耗，再記錄平均瓦數與 energy per frame；單看 TOPS 或平均延遲不足以做選型。
+
+判定指標：E2E p95、runtime-call p95、前後處理占比、精度差、峰值 RAM、平均功耗／每幀能量。若 E2E 排名與 runtime 排名不同，就重現了本週第一篇研究最重要的工程結論。
+
+——
+本期搜尋範圍為 2026-11-06 至 2026-11-13；第 4 篇已明確標為 2026-11-04 的知識補充。
+
+## 2026-11-06｜Edge AI 多模態研究週報
+
+### 本週最值得看
+
+1. 分散式六麥克風陣列＋Sony Spresense：本週少數真正把 TinyML、TDoA、LoRa 與大範圍實地定位串成完整系統的工作。它提供 MCU 級處理時間，但也誠實揭露測試以喇叭播放模擬槍聲，尚未做 live-fire。
+
+2. ARCTIC 麥克風陣列自定位：只用單一聲源及房間早期反射，就估算兩組非共平面陣列的相對位置與方向。對無法精密量測安裝幾何的會議室、智慧音箱或機器人陣列很有價值，但尚無嵌入式延遲／功耗證據。
+
+### 本週範圍說明
+
+涵蓋 2026/10/30–11/06。真正具備新實機部署證據的研究偏少，且集中在音訊；本週沒有找到品質相當、又有嵌入式實測的新視覺或音視覺融合論文。昨日知識日報已寫過 PlantVLM-Edge、ScienceVision 與 PianoBench，因此本週不重複。以下 5 篇均為預印本，尚未同儕審查。
+
+### 一、分散式麥克風網路：Spresense 上的即時事件偵測與定位
+
+問題與新意：
+每個 Microphone Array Unit（MAU）含 6 顆 PDM MEMS 麥克風、Sony Spresense 多核心 Cortex-M4F 與 LoRa。系統先用全因果、時域低複雜度 SDES 偵測衝擊聲並抑制回聲，再觸發 TinyML 分類；定位端以 eGCC 估計陣列內 TDoA，將各 MAU 的 AoA 融合成全域位置。這種「便宜前級閘門→神經分類→只傳角度資訊」的分層設計，比持續跑神經網路或回傳原始多聲道音訊更符合低功耗節點。
+
+作者證據：
+獨立連續音訊測試含 138 個槍聲與 140 個非槍聲事件，正確辨識 113／138 個槍聲並正確排除 123／140 個非槍聲；Accuracy 84.9%、F1 84.3%、MCC 0.70。Spresense 上 3 秒窗的 MFCC/DSP 為 90 ms、分類 45 ms，線性換算每 1 秒音訊共 45 ms。戶外覆蓋約 25,595 m² 時平均定位誤差 6.34 m；更大範圍仍低於 15 m。
+
+限制與可重現性：
+實地定位用高保真喇叭播放槍聲，未重現彈道衝擊波、槍械方向性或非線性聲源；live-fire 留待未來。論文未提供完整程式碼、模型大小、RAM、整機功耗或太陽能續航；MCC 0.70 仍代表誤報／漏報不可忽略。
+
+嵌入式價值／部署層級：
+作者證據支持 MCU／DSP 等級的事件閘門與分類，但不支持直接宣稱量產可靠度。工程推論：可把 SDES 放 MCU 常駐、TinyML 僅事件觸發，eGCC 用 DSP／M4F；網關才做多節點融合。若移植到 RT700，可利用 PDM 多通道與 DSP 指令，但仍需重測麥克風時鐘偏差、陣列公差與 LoRa 延遲。
+
+原文（預印本，2026/11/02）：
+<https://arxiv.org/abs/2611.02591>
+
+程式碼：
+作者未報告公開程式庫。
+
+### 二、ARCTIC：利用房間反射自校準分散式麥克風陣列
+
+問題與新意：
+傳統分散式陣列需要人工量測每組陣列的位置與朝向。ARCTIC 從同一聲源的 room impulse response（RIR）擷取早期反射，將每組陣列看到的影像聲源轉成 3D 點雲，再以「以真實聲源為錨點的全等三角形排序搜尋」對齊兩組未標記點雲。它特別處理反射點缺失、假點與噪聲。
+
+作者證據：
+在 6 個房間、36 組真實 RIR 中，相對兩個 baseline，平均角度誤差低於 5°、徑向位置誤差低於 10 cm；另有模擬實驗。作者公開 ARCTIC 程式碼。
+
+限制與可重現性：
+需要能估出 3D 影像聲源的陣列與品質足夠的早期反射；家具移動、強吸音、非同步取樣、陣列幾何誤差及同時多聲源可能破壞點雲。論文未報 MCU／DSP 的 RAM、延遲、功耗，也不是連續線上校準實驗。
+
+嵌入式價值／部署層級：
+工程推論：RIR 擷取與 FFT 可在 DSP／Linux 邊緣裝置完成，但點雲配準較適合安裝時離線執行，不必常駐 MCU。它能把「人工量尺＋治具」改成一次聲學校準；量產前仍應保留物理基準點與失敗回退。
+
+原文（預印本，2026/10/30）：
+<https://arxiv.org/abs/2610.41547>
+
+程式碼：
+<https://github.com/tguffroy/ARCTIC>
+
+### 三、跨會議自動建立聲紋：必須把「拒絕註冊」視為正式輸出
+
+問題與新意：
+研究把多場會議的匿名 diarization clusters 與預期出席名單交叉比對，嘗試免人工錄音建立多人的聲紋。難點是名單不等於實際說話者：有人列席但沒說話，也可能有未列名者發言。方法因此允許 abstain（證據不足就不註冊），並以「成功率 vs. 污染率」而非單一準確率評估。
+
+作者證據：
+真實內部資料含 63 場會議、84 人；合成 benchmark 依相同結構建立。主要合成條件在 10% 污染預算下，strong success／contamination 為 35.16%／9.34%。把合成資料選出的 threshold 原樣套到真實會議，只剩 8%／4%；在真實標籤上重新調 threshold 才達 22%／8%。使用真實 diarization 前端後，飽和 strong success 比 oracle clustering 再下降約三分之一。
+
+限制與可重現性：
+主要 benchmark 使用 oracle 會議內 speaker clusters 並移除重疊語音；這正是實際多人會議最難滿足的假設。作者表示將釋出 benchmark generator 與評測程式，但論文頁目前沒有可直接查核的程式庫連結。未報嵌入式算力、RAM、延遲。
+
+嵌入式價值／部署層級：
+這不是 MCU 模型，而是 Linux 邊緣／伺服器層的長期身分管理。工程推論：裝置端只做 VAD／分段／embedding，上層做跨場次關聯；產品 UI 必須呈現「未知／需要確認」，不可強迫每個 cluster 都配一個名字。涉及聲紋生物特徵時，還需明確同意、刪除機制與加密保存。
+
+原文（預印本，2026/11/03）：
+<https://arxiv.org/abs/2611.04394>
+
+程式碼：
+作者表示將釋出，但目前未提供可查核連結。
+
+### 四、GDBack：只改相位、不明顯改頻譜，也能植入聲紋後門
+
+問題與新意：
+GDBack 用串接二階 analytic all-pass filters 對訓練音訊施加共同的 group-delay 轉換。理想 all-pass filter 保留幅度頻譜、改變頻率相關相位，因此傳統只看 mel magnitude 或波形圖的資料稽核可能看不出觸發器。
+
+作者證據：
+在 LibriSpeech、VoxCeleb1，跨 ECAPA-TDNN、x-vector、RawNet3 六個設定，數位測試攻擊成功率均超過 94%，平均 97.00%，正常辨識精度接近乾淨模型。真實 over-the-air 測試以手機喇叭播放、1 m 外電腦錄音，每模型 200 段：ECAPA-TDNN 96.5%、x-vector 99.0%、RawNet3 78.0%。
+
+限制與可重現性：
+這是 poison-only 設定，前提是攻擊者能污染訓練資料；OTA 只測一般房間、1 m、單一播放／錄音配置。不同麥克風、codec、AEC、採樣率與混響可能改變相位觸發。論文未見公開程式碼，也未提供邊緣硬體效能。
+
+嵌入式價值／部署層級：
+工程推論：聲紋產品的資料驗收不能只比幅度頻譜，應加入 group delay、相位補償敏感度與 OTA 重播測試。MCU 可做簡單 all-pass／相位異常特徵；完整後門掃描與重新訓練較適合 Linux／伺服器。模型來源、資料 lineage、簽章與 clean-set regression 比單純剪枝更重要，因論文顯示保留正常精度時，剪枝抑制效果有限。
+
+原文（預印本，2026/11/01）：
+<https://arxiv.org/abs/2611.01721>
+
+程式碼：
+作者未報告公開程式庫。
+
+### 五、GigaSpeech 3：弱標註語料要靠跨資料集驗證，不是只看自身 WER
+
+問題與新意：
+GigaSpeech 3 從每種方言約 51–63 小時人工轉錄起步，建立阿爾及利亞、埃及、伊拉克、沙烏地與敘利亞五種阿拉伯方言的 39,028 小時、約 1,027 萬段弱標註語音。流程結合 ASR-biased self-supervised learning、自動轉錄、資料篩選與 noisy-student 迭代。
+
+作者證據：
+五個方言專用 Zipformer 在 GigaSpeechBench 的 macro WER 為 23.86%，比涵蓋五方言的最強第三方系統相對降低 16.6%；以模型預測方言 ID 的多方言系統為 25.51%。在 MASC、Casablanca、SADA 共 8 個外部條件中，GigaSpeech 3 訓練的 Zipformer 在六個受測模型中均取得最低 WER；Qwen3-ASR 微調也在 8 個條件改善。
+
+限制與可重現性：
+資料卡明確指出轉錄為機器弱標註，可能含辨識／正規化錯誤、MSA 混入、code-switching、人口與主題偏差。完整資料約 4.82 TB，且授權為 research-only；不可因公開下載就假設可商用。論文沒有 MCU／NPU 延遲、量化或功耗結果。
+
+嵌入式價值／部署層級：
+價值在訓練資料方法，不是直接部署。工程推論：若做低資源語種 ASR，可先用大模型產弱標註，再訓練較小 Zipformer；但量產前必須用獨立人工標註的遠場、混響、不同麥克風與 code-switching 測試集驗證。最終部署層級取決於另行蒸餾、量化與 runtime，不能從語料規模推論可上 MCU。
+
+原文（預印本，2026/11/02）：
+<https://arxiv.org/abs/2611.02476>
+
+官方程式庫：
+<https://github.com/Antares-97/GigaSpeech3>
+
+資料集：
+<https://huggingface.co/datasets/speechcolab/gigaspeech3>
+
+小型驗證實驗｜事件中心化 GCC-PHAT 是否真的更穩？
+
+目標：
+不用槍聲，以拍手、木塊敲擊或氣球聲比較「整段 GCC-PHAT」與「事件中心短窗＋能量加權」的 TDoA 穩定度。
+
+必要條件：
+同步雙聲道錄音介面或同一 ADC 的兩顆麥克風、48 kHz/16-bit；麥克風間距已知（例如 20 cm）；捲尺；可加入風扇噪音與有反射的房間。不要使用兩台各自取樣的 USB 麥克風，時鐘不同會污染 TDoA。
+
+步驟：
+1. 在 0°、30°、60° 各錄 10 次衝擊聲，另做安靜與風扇噪音兩組。
+2. Baseline 對整段 1 秒做 GCC-PHAT。
+3. 實驗組先以短時能量找事件，再只取事件附近 1024 samples；若有多個窗，以能量加權 TDoA。
+4. 由已知幾何計算理論 TDoA，和兩種估計比較。
+
+建議指標：
+TDoA MAE（samples／µs）、角度 MAE、p95 誤差、失敗率、每秒音訊 CPU 時間、峰值 RAM；若能在目標板上跑，再記錄平均／峰值功耗。先看噪音與反射是否讓 p95 改善，不要只看平均值。
+
+判定建議：
+若事件中心化方法讓 p95 TDoA 誤差下降至少 20%，且 CPU 時間沒有增加超過 10%，才值得進一步整合；這是工程驗收門檻，不是論文結論。
+
+—
+本週所有主題均區分作者證據與工程推論；未提供模型大小、RAM、功耗、程式碼或嵌入式硬體者，均明確標示為未報告。
+
+## 2026-10-30｜Edge AI 多模態研究週報
+
+### 本週最值得看
+
+1. Falcon／RealSSA：最值得看。它不只再做一個雙人乾淨資料集模型，而是把串流音視覺目標語者抽取放到 1–5 位動態近場干擾者、額外 10–15 位遠場干擾者、混響、突發噪音與真實錄音中測試；同時公開模型、計算量、桌機 CPU/GPU 延遲與記憶體。
+2. VLA-HWBench：最值得看。它在 Jetson AGX Thor 與 AMD Ryzen AI Max+ PRO 395 上實測 18 個開源 VLA，證明「模型參數少」不是可靠的邊緣延遲預測器，動作生成方式與主機端前處理反而更關鍵。
+
+本週共精選 5 篇。Falcon、StreamSE、S2SND-v2、VLA-HWBench 為 2026/10/23–10/27 新預印本；LAU-NetV2 論文已由 Interspeech 2026 審查接受，官方程式庫於本週公開／更新。除 LAU-NetV2 外，其餘尚未完成正式同儕審查。
+
+### 一、Falcon＋RealSSA：更接近真實多人場景的串流 AVTSE
+
+問題與新意：
+既有 causal AVTSE 常只測兩人混音，忽略遠場人聲、動態人數、混響與突發噪音。RealSSA-Sim 同時改變人數、幾何與聲學條件；RealSSA-Real 以單一 iPhone 17 Pro 在八種環境錄製 83分55秒、10名參與者，僅作測試。Falcon 以單次 encoder-decoder 執行多尺度時頻分離，並以 encoder-space speaker contrastive loss 抑制近場洩漏，不增加推論成本。
+
+作者證據：
+Falcon 0.5M 參數、10.6G MACs（2秒、16kHz 音訊＋50張 96×96 灰階嘴部影格）。在 RealSSA-Sim 得 SI-SNRi 7.7 dB、SDRi 8.2 dB；RealSSA-Real DNSMOS 3.276、WER 32.74%、speaker similarity 42.23。相較 causal AV-TFGridNet，參數少 91.9%、MAC 少 95%、RTX 3090 latency 少 91%。作者量測為 RTX 3090 51.3ms、單執行緒 Xeon Gold 6226R 1361.2ms／2秒輸入，CPU RAM 125.3MB、GPU memory 364.7MB。視覺端仍需要三個未來影格，即 120ms look-ahead；並非完全零等待。
+
+限制與部署判斷：
+RealSSA-Real 規模仍小，且 contrastive loss 依賴模擬資料中的乾淨干擾源。51.3ms 是桌機 GPU 對完整 2秒片段的 forward pass，不是嵌入式逐 hop 端到端延遲；臉部偵測、追蹤、嘴部裁切也未計入。工程推論：適合 Linux 邊緣裝置／NPU PoC，不適合 MCU；上板前要驗證 120ms 視覺等待、前處理與缺失影像降級。
+
+來源（預印本，2026-10-23）：
+<https://arxiv.org/abs/2610.32749>
+程式碼／Demo：
+<https://cslikai.cn/Falcon/>
+
+### 二、StreamSE：手機單核 CPU 的全因果生成式語音增強
+
+問題與新意：
+生成式增強常依賴非因果上下文或多步取樣。StreamSE 在凍結 neural audio codec 的 continuous latent 中直接回歸乾淨 latent，條件包含先前自己的輸出；每幀只做一次 forward、無 iterative sampling、無 look-ahead。截斷 RVQ 粗層後，每幀 token 數減半，作者稱混響魯棒性反而提升。
+
+作者證據：
+20M 參數；論文比較中是唯一串流生成式模型，感知品質匹配或超過離線生成式基準，完整管線可在單一 smartphone CPU core 即時執行。
+
+限制與部署判斷：
+公開摘要未列手機 SoC、P95 latency、取樣率、RAM、功耗與多人重疊語音結果，也未公開程式碼，因此可重現性偏低。工程推論：目前較適合 Android／Linux CPU 或高階 DSP，不應直接推論可上 MCU；需要另測熱節流、長時間 RTF、遠場混響與跨麥克風泛化。
+
+來源（預印本；NeurIPS 2026 On-Device Intelligence Workshop，2026-10-27）：
+<https://arxiv.org/abs/2610.37024>
+程式碼：未報告。
+
+### 三、LAU-NetV2：空氣麥克風＋貼膚加速度計的 MCU 即時降噪
+
+問題與新意：
+單靠空氣麥克風在極低 SNR 容易失效。LAU-NetV2 從貼膚 accelerometer 提取 harmonic 與 VAD cue，以 FiLM 調變小型 U-Net，避免昂貴的雙 encoder 或 attention。
+
+作者證據：
+TAPS 60名說話者（40/10/10）搭配 6,000 段 DNS noise，SNR -20至20dB。完整模型 45.59k 參數、65.71M MAC/s，整體 PESQ 2.78、STOI 0.88；baseline U-Net 為 1.78／0.69。40% structured channel pruning 後，STM32H753 latency 由 87.12ms 降至 48.66ms，PESQ 2.62；Flash/RAM 由 224.38/232.32KiB 降至 153.73/151.22KiB。另以 92.27dBA server-room noise 的實體穿戴原型驗證。
+
+限制與部署判斷：
+需要貼膚感測器、機構耦合與雙感測器同步；不同佩戴位置、皮膚接觸、動作雜訊與加速度計個體差異可能造成 domain shift。48.66ms 是模型推論，不等同完整 ADC、特徵、buffer、DAC 端到端延遲。這是本期唯一有明確 MCU／RAM／Flash 實測者，最適合做助聽、喉部穿戴或強噪工業通訊 PoC。
+
+來源（Interspeech 2026 已審查；本週官方實作公開／更新）：
+<https://www.isca-archive.org/interspeech_2026/song26g_interspeech.html>
+程式碼：
+<https://github.com/yhsong06/LAU-NetV2>
+
+### 四、S2SND-v2：同一框架兼顧 online／offline diarization
+
+問題與新意：
+重疊語音會污染 speaker embedding，且訓練時已知說話者與線上推論遇到「遲到的新說話者」有落差。S2SND-v2 使用 speaker-adapted w2v-BERT 2.0、overlap-aware activity-query masking，以及 late-speaker training，並比較完整與剪枝前端。
+
+作者證據：
+剪枝系統在八個測試集平均 DER 為 online 14.52%、offline 12.03%。這證明剪枝後仍能維持跨資料集競爭力，但公開摘要沒有模型大小、MAC、記憶體、實測硬體、串流 chunk／look-ahead 或功耗。
+
+限制與部署判斷：
+w2v-BERT 2.0 前端即使剪枝，未有硬體數據就不能稱 edge-ready；online 平均 DER 也會掩蓋個別資料集的重疊、人數與遠場差異。工程推論：先視為 Linux 邊緣盒／手機 NPU 研究候選，不是 MCU 模型；驗收需拆出 overlap DER、speaker-count stress、first-speaker latency 與長時間記憶成長。
+
+來源（預印本；投稿 ICASSP 2027，2026-10-26）：
+<https://arxiv.org/abs/2610.34707>
+程式碼：未報告。
+
+### 五、VLA-HWBench：18 個 VLA 在兩種邊緣硬體上的七階段延遲拆解
+
+問題與新意：
+VLA 論文多只報任務成功率，且把推論粗分兩三段。VLA-HWBench 在 NVIDIA Jetson AGX Thor 與 AMD Ryzen AI Max+ PRO 395 實測 18 個開源模型，將推論拆成七階段，直接分析模型、runtime 與硬體瓶頸。
+
+作者證據：
+Jetson 上不同配置 latency 相差 82倍，AMD 相差157倍；參數量最多只能解釋15%的 latency variance。action-generation strategy 在19個 Jetson 配置中的14個主導延遲；少數 flow-matching step 產生長 action chunk 的模型較可能跟上控制迴圈，token-by-token 模型則不行。4-bit weight＋kernel fusion 讓 π0.5 與 GR00T N1.7 比 PyTorch＋torch.compile 快2.6–2.9倍，但只在 Jetson、且只支援這兩個模型。優化後 GR00T N1.7 的 CPU preprocessing 比例由12%升至39%。
+
+限制與部署判斷：
+這是 latency benchmark，不是任務成功率、功耗、熱節流或長時間穩定性評測；結果也不能外推到 Orin Nano、RT700 或一般 NPU。實務價值是提醒：量化或縮模型後，camera decode、resize、tokenization、host-to-device copy 可能變成主瓶頸。適合 Linux 邊緣機器人主控的選型與 profiling，不屬 MCU。
+
+來源（預印本 v2，2026-10-27）：
+<https://arxiv.org/abs/2610.34717>
+程式碼：論文摘要未報告。
+
+### 本週結論
+
+作者證據最完整的是 LAU-NetV2：它真的報了 MCU、Flash、RAM、延遲與剪枝後品質。Falcon 的資料設計與真實環境很有價值，但硬體仍是 RTX 3090／Xeon，不能把「比基準快11.1倍」直接翻成 NPU 可量產。StreamSE 提供有吸引力的手機單核結果，卻仍缺設備、功耗與程式碼。S2SND-v2 則是演算法進展，不是部署完成證明。
+
+小型驗證實驗：缺失影像＋端到端延遲壓力測試
+
+目的：
+驗證 Falcon 類 AVTSE 在智慧眼鏡／充電盒情境中，遇到影像延遲、遮擋或人臉追蹤丟失時是否安全降級，而不是輸出錯誤說話者。
+
+必要條件：
+1. 一段雙人或三人重疊語音，16kHz。
+2. 對應 25fps 人臉／唇部影片；若無 Falcon 環境，可用任何 AVTSE PoC。
+3. 可記錄每幀時間戳、CPU/GPU/NPU latency 與輸出音訊。
+
+測試組：
+A. 正常同步。
+B. 影像落後音訊 40、80、120、200ms。
+C. 每10秒遮擋2秒。
+D. 隨機丟失10%、30%、50%影格。
+E. 完全無影像，確認是否切回 audio-only。
+
+衡量指標：
+- SI-SDRi／WER：內容品質。
+- Speaker similarity、錯誤語者能量比：身分安全。
+- P50／P95／P99 端到端延遲與 RTF：即時性。
+- 峰值 RAM、平均／峰值功耗、熱節流後 RTF：部署成本。
+- Recovery time：影像恢復後回到正常輸出的時間。
+- Fail-safe rate：視覺失效時能否降級，而非持續輸出錯誤人聲。
+
+建議通過門檻先訂為：P95低於產品預算、RTF<1、完全缺失影像時不崩潰、錯誤語者能量不高於audio-only baseline；品質門檻則依實際麥克風與場景再校正。
+
+## 2026-10-23｜Edge AI 多模態研究週報
+
+### 本週判讀
+
+本週最值得看的兩篇：
+
+1. SpikeAid：少見同時交代因果串流、模型規模、FPGA 資源與板上功耗的助聽器研究。它證明神經形態方法能把降噪與寬動態範圍壓縮（WDRC）合併，但 2.81 W 仍不是耳戴產品功耗，不能把開發板結果直接視為量產可行。
+
+2. RealComm：重要性不在提出更大的模型，而在量到「數位檔案測得很好，經真實電話鏈路後可能失效」。這對語音防偽、客服與會議終端的驗證流程，比單一 benchmark 排名更有產品價值。
+
+以下以 2026/10/16–10/23 新公開內容為主。SpikeAid、RealComm、SENTRY、AVTime 均為預印本；AR 眼鏡 ANC 已列 EUSIPCO 2026 論文集。未找到公開程式碼者已明確標示。
+
+### 一、SpikeAid：串流脈衝式助聽器，同時做降噪與 WDRC
+
+發生什麼／新意
+作者提出因果（causal）SNN，把噪音抑制與 WDRC 聯合最佳化；Delayed Resonate-and-Fire Neuron 用多時間尺度狀態處理語音。相較先降噪、再接固定壓縮器的串接方式，目標是避免兩段最佳化互相牽制。
+
+作者證據
+模型 994k 參數。在作者的助聽器任務中，SpikeAid 的 PESQ 2.214、STOI 0.8412、HASPI 0.4365；NR-Net＋固定 WDRC 為 2.091／0.8103／0.4254。FPGA 為 Zynq UltraScale+ XCZU5EV（250 MHz），使用 8,092 LUT、7,400 FF、38.5 BRAM、96 DSP48，板上功耗 2.81 W；報告吞吐 138.12 samples/s、49.15 samples/J。作者估計每次神經運算能耗 0.88 μJ，但這是運算模型估值，不等於整機電池功耗。
+
+限制／可重現性
+沒有公開程式庫；尚無真人配戴、真實麥克風、長時間聆聽與端到端聲學延遲。文中的桌機 Xeon 8338C 與 RTX 3090 是研究基線，不能據此推估 MCU／DSP。2.81 W 開發板也遠高於典型耳戴裝置預算。
+
+工程判讀
+適合先在 FPGA／Linux 邊緣板驗證；若要進耳機 SoC，須重新量測 frame size、演算法延遲、狀態 RAM、定點溢位、量化後 HASPI／HASQI，以及每聲道整鏈功耗。尚不足以宣稱 MCU 可部署。
+
+來源（預印本，2026/10/16–17）
+<https://arxiv.org/abs/2610.24696>
+<https://arxiv.org/html/2610.24696>
+
+### 二、RealComm：真實手機通話讓深偽音訊偵測器大幅退化
+
+發生什麼／新意
+RealComm 建立同一語句的數位原檔與真實手機通話配對資料，涵蓋聲學／有線注入、聽筒／擴音、降噪開關，以及英文／中文。它把電信 codec、AGC、AEC、降噪、喇叭與麥克風合成一條可量化的 domain shift。
+
+作者證據
+測試集含 560 個來源、42 種通話條件，共 23,520 通話檔；加上 560 個數位配對檔為 24,080。零樣本 EER 從數位到通話：WavLM-L 4.64%→40.00%、AASIST 7.50%→40.19%、Teffic 0%→37.95%。以聲學＋電話條件調適後，Teffic pooled-call EER 降至 22.37%，仍遠未解決；同時 In-the-Wild EER 惡化 0.85 個百分點。
+
+限制／可重現性
+測試集仍在準備、需人工申請；訓練／開發集不公開，因此調適結果目前不能完整重現。資料只覆蓋作者選定的手機、網路與生成器，不能代表 VoIP、藍牙或新 codec。EER 也不等於實務上固定低誤拒率時的 FAR。
+
+工程判讀
+對客服、門禁、會議與通話閘道最直接：驗收資料必須穿過實際產品鏈路。部署宜在 Linux gateway／手機 AP；不建議只靠單一分數自動掛斷，應結合風險分級、挑戰問句與人工覆核。
+
+來源（預印本，2026/10/20；程式庫）
+<https://arxiv.org/abs/2610.27459>
+<https://github.com/AmphionTeam/RealComm>
+
+### 三、AR 眼鏡 ANC：用聲源方向選擇虛擬感測濾波器
+
+發生什麼／新意
+AR 眼鏡無法把誤差麥克風放在耳道。論文分析固定 auxiliary filter（AF）在校正方向與實際噪音方向不一致時的退化，改用有限 AF bank，再依聲源方向（DOA）選擇濾波器，以降低反覆校正需求。
+
+作者證據
+模擬顯示匹配方向時固定 AF 有效，角度失配後性能明顯下降；DOA 選擇的 AF bank 可回復大部分控制效果。公開版本未報告單一可引用的降噪 dB、MIPS、RAM、延遲、功耗或實機硬體，因此不能量化產品收益。
+
+限制／可重現性
+是方向敏感度分析與模擬，未證明真實頭部轉動、眼鏡位移、多人／多聲源、混響與 DOA 誤差下仍穩定；未找到公開程式碼。濾波器切換瞬態與錯選風險尚未充分回答。
+
+工程判讀
+若產品已有麥克風陣列 DOA，AF bank 比連續線上辨識更易落在 DSP／高階 MCU；成本主要是多組係數 RAM、方向分類與無爆音切換。PoC 必須測最差角度，而不只平均衰減。
+
+來源（EUSIPCO 2026 已審查論文，2026/10/20 上傳）
+<https://arxiv.org/abs/2610.28263>
+
+### 四、SENTRY：面向串流邊緣端的整數音訊深偽偵測
+
+發生什麼／新意
+SENTRY 用整數 lifting wavelet、Walsh–Hadamard、microstatistics 與長期頻譜特徵，前端主要是加法、位移、比較與 bitwise 操作；再融合監督式 GBT 與只用真實語音建立的 Mahalanobis OOD 分數。
+
+作者證據
+WaveFake 封閉集 accuracy 98.75%、EER 1.25%；ASVspoof 2019 LA 經 8 kHz μ-law 後 accuracy 94.75%、EER 5.05%。特徵前端在單一 Arm Cortex-A53 做 bit-exact 驗證；分類／融合器合成至 Xilinx Zynq UltraScale+ MPSoC，未用 DSP slice，收到完整特徵向量後的決策延遲為 220 ns。
+
+限制／可重現性
+220 ns 不含音訊窗、特徵計算與串流等待，不能稱端到端延遲；總 RAM、功耗與完整 MCU 實測未報告。未見公開程式碼；對未見生成器的穩健性仍是未解問題，且融合 AUC 並非每個設定都優於監督模型。
+
+工程判讀
+架構對 Cortex-A／FPGA 很友善，也可能下放高階 MCU，但要先取得完整 feature-window、定點位寬、樹模型大小及 worst-case cycles。較適合做低成本第一級篩檢，再把可疑片段送較強模型。
+
+來源（預印本，2026/10/17）
+<https://arxiv.org/abs/2610.24468>
+
+### 五、AVTime：用雙向對齊改善密集音視覺事件描述
+
+發生什麼／新意
+AVTime-50K 約含 5 萬影片、187 萬個聯合事件；作者以 ASR、場景切換和 PANNs 建立自適應時間邊界，再用 BiTSA reward 同時檢查「給時間找事件」與「給事件找時間」，降低字幕內容對、時間卻錯的情況。
+
+作者證據
+7B 模型在 LongVALE 上 mIoU 12.62、SODA-c 3.69、CIDEr 20.75；30B MoE 提升至 17.76／4.44／31.37，AVTimeBench 平均分由 21.59 升至 34.36。作者公開 Hugging Face collection，包含資料、模型與程式資源。
+
+限制／可重現性
+結果是 GPU 級離線模型；未報嵌入式硬體、RAM、功耗、串流延遲或量化。資料標註依賴 Qwen3-Omni teacher，可能繼承教師偏差；音視訊不同步、遮擋或缺失模態下的降級仍需另外測。
+
+工程判讀
+不適合 MCU／DSP。較實際的產品切法是：裝置端以輕量 VAD／ASR／視覺事件偵測產生時間戳，Linux 邊緣裝置或雲端才做跨模態描述；若需要即時警報，不能直接用這組離線數字承諾延遲。
+
+來源（預印本，2026/10/19；模型／資料／程式）
+<https://arxiv.org/abs/2610.26046>
+<https://huggingface.co/collections/Apryle/avtime>
+
+本週共同工程訊號
+
+• 「有 FPGA／Arm 結果」不等於「可進耳戴 MCU」：先確認數字是否包含前處理、音訊窗與 I/O。
+• 音訊模型的最大風險常是實際信號鏈，不只是參數量：電話 codec、AEC、AGC、降噪與麥克風會改變分布。
+• 多模態同步應被當成測試維度：固定偏移、漂移、遮擋與缺失模態都要單獨畫 degradation curve。
+
+小型驗證實驗：配對式通話鏈路壓力測試
+
+必要條件：兩支手機或一支手機＋喇叭／麥克風、10 段真人語音、10 段合成語音；既有偵測器可選，沒有模型也可先只比特徵漂移。無需付費服務。
+
+步驟：
+1. 保留 20 段數位原檔。
+2. 每段各錄兩次：聽筒近接、有擴音的 0.5 m 聲學重播；若可設定，再各做降噪開／關。
+3. 固定 16 kHz 單聲道輸出，記錄每段 SNR、音量、電話型號與條件。
+4. 有模型時比較原檔與通話檔的 EER、固定 FAR=1% 時的 FRR、score shift；部署板上另量 real-time factor、端到端決策延遲、CPU、peak RAM 與整板功耗。
+5. 沒有模型時，先比較 log-Mel 均值／變異與頻帶能量距離，找出哪個鏈路造成最大漂移。
+
+通過門檻不要先抄論文；先用產品風險定義。例如 security gate 可把 FAR 優先設嚴，客服輔助則可容許較高誤報但不得自動阻斷。最重要的是保留 paired ID，才能把退化歸因到鏈路而非語句差異。
+
+## 2026-10-16｜Edge AI 多模態研究週報
+
+### 本週最值得看
+
+1. Seeing at the Edge：少見的「整機功耗＋溫度＋延遲」VLM 實測，不只報 TOPS。對 Raspberry Pi 5／Hailo-10H 與 Jetson Orin Nano 的選型很有參考價值。
+2. Target Speaker Extraction 的 semantic-acoustic 分工：把「說什麼」與「誰、怎麼說」分開處理，在 Libri2Mix 將 dWER 從 0.388 降至 0.118；但尚未證明串流與端側可行。
+
+本週精選共 5 項。前 4 項為論文，第 5 項為官方模型卡／技術發布。凡作者未報告模型大小、RAM、延遲、功耗或程式碼，均明確標示，桌機結果不外推為嵌入式可行。
+
+1. Seeing at the Edge：VLM 在 Pi NPU 與 Jetson GPU 的整機能耗
+
+狀態：arXiv 預印本 v1，2026/10/14；尚未同儕審查。程式碼與原始量測資料未公開。
+
+問題與新意：
+作者對 Qwen2-VL-2B-Instruct 與文字版模型做整機量測，平台是 Raspberry Pi 5 8GB＋Hailo-10H AI HAT+ 2（40 TOPS、8GB）以及 Jetson Orin Nano Super 8GB。研究把每次請求的固定能耗與隨輸出 token 增長的能耗分開，避免只用平均瓦數掩蓋 prefill／decode 差異。
+
+作者證據：
+- Pi 從 CPU 改為 Hailo NPU，VLM 每輸出 token 能耗由 1959 mJ 降至 676 mJ，下降 65.5%；平均功率由 9.22 W 降至 6.56 W，decode 快 2.75 倍。
+- 30 分鐘持續測試中，Pi CPU backend 到 83.0–84.9°C 並觸發 throttling；NPU backend 約 53.0–55.0°C，未觸發 throttle。
+- Jetson GPU 的固定請求成本較低，適合短回答；Pi NPU 每 token 成本較低，兩者約在 38–44 個輸出 token 附近交叉。
+- 作者明確表示比較的是「部署 stack」，不是純晶片，因兩端量化格式與 serving 軟體不同。
+
+限制與重現性：
+只有單一 Qwen2-VL-2B 家族與每平台一台硬體；交叉點依賴少量 prompt／圖片。INA228 未以可追溯負載校正，絕對 Joule 應視為工程近似。Hailo 路徑依賴專有編譯模型；雖列出 HailoRT 4.21.0、llama.cpp b9412 等版本，未附完整程式碼與 raw data。
+
+嵌入式價值：
+適合 Linux 邊緣裝置，不適合 MCU／DSP。最大啟示是限制輸出長度往往比降低影像解析度更省電，因典型請求中 decode 佔主要能耗。產品驗收要量整機牆插功耗、溫度、TTFT、每 token 能耗及 30 分鐘熱穩態。
+
+來源：
+<https://arxiv.org/abs/2610.20136>
+
+2. What Makes Codec Tokens Effective for Target Speaker Extraction?
+
+狀態：arXiv 預印本 v1，2026/10/12；未標示已審查。程式碼未報告。
+
+問題與新意：
+目標語者抽取（TSE）需要從多人混音中，依 enrollment utterance 取出指定語者。論文指出，單純把 unified codec token 換成語意／聲學拆分 token 反而可能退化；真正有效的是任務分工：discriminative branch 先取目標語者的語意內容，generative branch 再預測粗聲學 token 並細化。
+
+作者證據：
+在 Libri2Mix 上，相較 unified-codec baseline，dWER 從 0.388 降至 0.118，且作者稱感知品質與說話者一致性維持競爭力。消融顯示增益來自 task-aware semantic-acoustic modeling，而非「拆 token」本身。
+
+限制與失敗情境：
+摘要未報告參數量、MACs、RAM、測試 GPU、real-time factor、串流因果性、量化或跨麥克風測試。Libri2Mix 是合成雙人混音，不能代表遠場混響、babble、多人重疊與不同麥克風頻響。生成式解碼也可能累積延遲或產生內容改寫。
+
+嵌入式價值：
+目前較適合 GPU／Linux 邊緣裝置研究，不宜直接宣稱可上 RT700 DSP／NPU。產品上可借用「語意判別＋聲學重建」分工：DSP 先做 causal beamforming／NR，較高階 SoC 再做目標語者抽取。驗收需額外加入 SI-SDRi、dWER、speaker similarity、RTF、算法延遲及 target-absent 誤輸出率。
+
+來源：
+<https://arxiv.org/abs/2610.16858>
+
+3. AMemOps：長音訊串流中的記憶更新測試
+
+狀態：arXiv 預印本 v1，2026/10/13；未審查。程式碼未報告。
+
+問題與新意：
+音訊記憶不只要辨認「曾聽過的來源」，還要更新它的最新屬性、保留未變屬性，並在來源不存在時拒答。AMemOps 把這三個操作分開評估，並用成對控制條件改變錄音、身分與較早事件。
+
+作者證據：
+使用測試樂器的其他錄音訓練後，參考 delta-rule memory 相對 matched attention 的更新優勢增加 13.4 個百分點。研究也使用 120 秒 retrieval delay，區分一致重複帶來的幫助、衝突舊值的干擾與 erase 機制的效果。
+
+限制與失敗情境：
+未報告 MCU／NPU 硬體、RAM、延遲、功耗或量化。主要以樂器來源建立測試，不代表多人語音、移動聲源、遠場混響或跨麥克風泛化。它是 benchmark／記憶機制研究，不是可直接部署的演算法。
+
+嵌入式價值：
+適合轉化為產品測試規格：latest-value accuracy、stale-value retention、absent-source false acceptance。若安全帽或智慧眼鏡要記住「哪台設備剛才異音、現在是否仍異常」，這三項比總 accuracy 更能抓風險。部署層級較像 Linux edge 上的事件記憶；MCU／DSP 可只保留事件 ID、時間戳與小型 state table。
+
+來源：
+<https://arxiv.org/abs/2610.18652>
+
+4. Scaling Laws for Multimodal Data Mixtures
+
+狀態：NeurIPS 2026 Spotlight；arXiv 版本發布於 2026/10/10，屬已接受會議成果。程式碼／完整訓練 recipe 在摘要頁未列出。
+
+問題與新意：
+研究文字、視覺與音訊共同預訓練時，資料比例與跨模態干擾如何隨模型與 token 規模改變。使用 MoE 做 268 次實驗，模型 457M–8.3B，資料最高 150B tokens。
+
+作者證據：
+- 音訊呈 model-heavy：增加參數比單純增加音訊 token 更有利；文字與視覺則需要較平衡的模型／資料擴張。
+- 視覺或音訊資料重複超過 2 次後，增益很小。
+- 干擾不對稱：視覺會明顯干擾音訊學習，音訊對文字與視覺的干擾相對小。
+
+限制：
+這是訓練 scaling law，不是端側推論 benchmark；沒有 MCU／NPU 延遲、功耗、算子或量化結果。結論受 tokenizer、資料品質、MoE router 與訓練目標影響，不能直接套用任何音視覺模型。
+
+嵌入式價值：
+若產品要共用音訊／視覺 backbone 或 MoE，先做 modality-specific validation，不能只看整體 loss。可讓音訊保留專屬 expert 或 adapter，避免視覺資料量大時淹沒語音、說話者或聲學事件能力。部署推論仍需另做算子與記憶體驗證。
+
+來源：
+<https://arxiv.org/abs/2610.14423>
+
+5. NVIDIA Nemotron 3.5 Bolt 74B-A9B 24GB
+
+狀態：NVIDIA 官方模型卡與 open-weight 發布，2026/10/15；屬廠商技術發布，不是獨立審查論文。權重可下載。
+
+問題與新意：
+74B total／9B active 的 Mamba-2／Transformer LatentMoE，搭配 C-RADIO v4-H 視覺編碼器；以 IQ2 量化感知訓練封裝為 24GB，支援文字、圖片、影片輸入與最長 256K context。
+
+廠商證據：
+官方模型卡列出 Terminal-Bench 2.1 50.98、BrowseComp 66.75、WebArena Vision 50.86；對照 Qwen3.6-35B-A3B BF16 分別為 44.38、48.74、36.60。支援 vLLM、llama.cpp、Ollama、LM Studio、Unsloth，官方 vLLM recipe 使用 FP8 KV cache、FlashInfer、chunked prefill 及 speculative decoding。
+
+限制：
+數據是 NVIDIA 自評，模型精度格式與 baseline 不完全一致。24GB 指 packed weights，不含 KV cache、影像 token、runtime workspace 與作業系統；256K context 不代表能在 24GB 單卡實用運作。也沒有 MCU／DSP／低功耗 NPU 路徑。
+
+嵌入式價值：
+適合 RTX PC、DGX Spark 或 Linux GPU 工作站，不是 MCU 級視覺模型。可作智慧眼鏡／巡檢產品的地端 gateway：接收端側濃縮後的影像與事件，而不是直接常駐在眼鏡。導入前要實測不同影像數、context 與輸出長度的峰值 VRAM、TTFT、TPOT、工具正確率與熱功耗。
+
+來源：
+<https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/>
+<https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB>
+
+本週工程結論
+
+- 真正最接近產品部署證據的是 Seeing at the Edge，因為它量到整機能源與熱穩態。
+- TSE 與 AMemOps 的研究價值高，但尚缺串流、遠場、跨麥克風、RAM、延遲及量化證據。
+- 多模態訓練要防「視覺淹沒音訊」；多模態部署則要防「權重裝得下，但 KV cache、影像 token 與熱功耗撐不住」。
+
+小型驗證實驗：Pi 5／Hailo 或任一 NPU 的 VLM 能耗拆解
+
+必要條件：
+- Raspberry Pi 5＋Hailo-10H／同級 NPU，或 Jetson Orin Nano。
+- 可固定輸出長度的 VLM runtime。
+- USB 功率計或板上電流／功率 telemetry。
+- 10 張固定測試圖；不需要付費 API。
+
+步驟：
+1. 固定同一模型、影像與 prompt，輸出 16、32、64、128 tokens。
+2. 各條件重複 5 次，記錄總能量、平均功率、TTFT、總延遲與峰值溫度。
+3. 再以純文字輸入重做，估算影像帶來的固定能耗。
+4. 連續執行 30 分鐘，記錄降頻、錯誤與後 10 分鐘吞吐。
+5. 若可切 CPU／NPU backend，使用相同輸入比較；明確註記量化格式與 runtime 版本。
+
+衡量指標：
+- mJ／output token
+- J／request
+- TTFT、ms／output token
+- 峰值 RAM／VRAM
+- 峰值與穩態溫度
+- 30 分鐘吞吐下降率
+- 任務正確率或簡單人工 pass rate
+
+判定建議：
+不能只用最低 mJ/token 選平台。若裝置多為短回答，固定成本與 TTFT 更重要；若輸出較長，per-token energy 與熱穩態更重要。另需確認 NPU 是否真的執行主要 graph，而不是 CPU fallback。
 
 ## 2026-10-09｜Edge AI 多模態研究週報
 
