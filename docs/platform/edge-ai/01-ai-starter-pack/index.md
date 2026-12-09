@@ -12,5 +12,6 @@
 | [Part 4｜Edge AI 實戰：新唐 Nuvoton 路線](/platform/edge-ai/01-ai-starter-pack/04-nuvoton-endpoint-ai) | 官方入口、板卡決策表、Lab N1–N4 與 NuML Studio | Edge AI 第二條路線（4.1–4.4） |
 | [Part 5｜Edge AI 實戰：OpenMV AE3 雙 NPU](/platform/edge-ai/01-ai-starter-pack/05-openmv-ae3-alif-npu) | Alif 雙 NPU 視覺板、30 分鐘上板 Lab A–C 與控制 MCU | 視覺邊緣 AI（5.1–5.7） |
 | [Part 6｜免費高速 LLM／VLM 與雲端 RAG 指南](/platform/edge-ai/01-ai-starter-pack/08-free-rag-llm-vlm-guide) | Groq、Cerebras、Workers AI、Gemini 與 Ollama：額度、VLM 支援與連網讀網址 | 免費 AI 架構選型（6.1–6.5） |
+| [Part 7｜Antigravity Skill 與實戰斜線指令指南](/platform/edge-ai/01-ai-starter-pack/09-antigravity-skills-and-commands) | Rules vs Skills、內建實用 Skill、`/plan` / `/grill-me` / `/compact` 等指令與自訂範本 | AI IDE 進階工作流（7.1–7.4） |
 | [附錄 A｜40 個通用 AI 實戰提示詞](/platform/edge-ai/01-ai-starter-pack/06-ai-40-prompts) | 涵蓋任務拆解、文件、溝通、簡報、研究、SQL 與品質管理 | 隨時複製套用（01–40） |
 | [附錄 B｜AI Coding IDE 10 組工程實戰提示詞](/platform/edge-ai/01-ai-starter-pack/07-ai-coding-ide-10-prompts) | Repo 理解、修 Bug、UART Review、RTOS Race 與總驗收 | 工程師專用（01–10） |
