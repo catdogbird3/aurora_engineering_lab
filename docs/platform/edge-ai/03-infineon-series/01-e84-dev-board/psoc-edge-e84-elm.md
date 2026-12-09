@@ -1,5 +1,5 @@
 ---
-title: "PSOC Edge E84 本地端語言模型 (ELM) 零基礎實戰手冊"
+title: "PSOC™ Edge E84 本地端語言模型 (ELM) 零基礎實戰手冊"
 description: "從 GitHub SAML SSO 授權、ModusToolbox 專案建立、64 MB Octal Flash Provisioning、燒錄到串口實測的完整一步步新手指南"
 ---
 
