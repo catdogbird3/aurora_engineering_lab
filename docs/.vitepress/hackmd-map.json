@@ -34,11 +34,11 @@
     },
     "docs/platform/edge-ai/03-infineon-series/01-e84-dev-board/index.md": {
       "noteId": "ZLdfXBE7QcmZLPX7CkroAA",
-      "hash": "a3ad2d37625b2b72"
+      "hash": "33d489598a13911c"
     },
     "docs/platform/edge-ai/03-infineon-series/index.md": {
       "noteId": "-LQem3N2TQGIl9ecAbPX4Q",
-      "hash": "76e22dd8dd476fca"
+      "hash": "fb7798b63b9a4c40"
     },
     "docs/platform/edge-ai/01-ai-starter-pack/09-antigravity-skills-and-commands.md": {
       "noteId": "RBr8W8SOQjCjgVAaxtIFqQ",
@@ -51,6 +51,10 @@
     "docs/platform/donate.md": {
       "noteId": "5uHELae5ROWqnGQD7lc20A",
       "hash": "1dc9f22a34d6fed9"
+    },
+    "docs/platform/edge-ai/03-infineon-series/01-e84-dev-board/psoc-edge-e84-voice-id.md": {
+      "noteId": "i3NMqZkbQu61KbaxMCkBHg",
+      "hash": "3f56c66147fcd859"
     }
   }
 }
