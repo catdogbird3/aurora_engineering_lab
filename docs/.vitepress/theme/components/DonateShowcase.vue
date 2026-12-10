@@ -27,7 +27,7 @@ const tiers: DonateTier[] = [
       '支持每週 Edge AI 論文與技術日報更新',
       '新台幣計價 · 綠界 ECPay 安全結帳',
     ],
-    ecpayUrl: '',
+    ecpayUrl: 'https://p.ecpay.com.tw/DF8BA02',
   },
   {
     id: 'cloud',
