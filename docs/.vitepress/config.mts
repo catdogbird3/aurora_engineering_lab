@@ -109,6 +109,7 @@ export default defineConfig({
         items: [
           { text: '平台技術工作流', link: '/platform/' },
           { text: '個人技術作品集', link: '/platform/portfolio' },
+          { text: '☕ 贊助支持', link: '/platform/donate' },
         ],
       },
     ],

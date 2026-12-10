@@ -14,6 +14,7 @@ import VisitorCounter from './components/VisitorCounter.vue'
 import PortfolioShowcase from './components/PortfolioShowcase.vue'
 import ArticleCountBadge from './components/ArticleCountBadge.vue'
 import RagAssistant from './components/RagAssistant.vue'
+import DonateShowcase from './components/DonateShowcase.vue'
 import './custom.css'
 
 export default {
@@ -45,5 +46,6 @@ export default {
     app.component('PortfolioShowcase', PortfolioShowcase)
     app.component('ArticleCountBadge', ArticleCountBadge)
     app.component('RagAssistant', RagAssistant)
+    app.component('DonateShowcase', DonateShowcase)
   },
 } satisfies Theme
