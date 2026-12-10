@@ -55,7 +55,7 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: false,
   sitemap: {
-    hostname: 'https://catdogbird3.github.io',
+    hostname: 'https://catdogbird3.github.io/aurora_engineering_lab',
   },
   markdown: {
     math: true,
@@ -76,7 +76,7 @@ export default defineConfig({
     ['meta', { property: 'og:site_name', content: 'Aurora Engineering Lab' }],
     ['meta', { property: 'og:title', content: 'Aurora Engineering Lab｜AI 工程實戰、韌體 BLE 與 Edge AI 知識庫' }],
     ['meta', { property: 'og:description', content: 'AI 工程實戰教學、韌體開發技術筆記、PSOC™ Edge / Nuvoton / OpenMV / SELD 研究與技術知識庫平台' }],
-    ['meta', { property: 'og:image', content: 'https://catdogbird3.github.io/aurora-scenery.jpg' }],
+    ['meta', { property: 'og:image', content: 'https://catdogbird3.github.io/aurora_engineering_lab/aurora-scenery.jpg' }],
     ['meta', { name: 'keywords', content: 'Aurora Engineering Lab, Edge AI, 韌體工程, BLE, Zephyr, FreeRTOS, PSOC Edge, E84, SELD, AI 實戰' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
