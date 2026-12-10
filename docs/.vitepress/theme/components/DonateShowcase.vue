@@ -19,8 +19,8 @@ const tiers: DonateTier[] = [
     id: 'coffee',
     badge: '小額支持',
     icon: '☕',
-    title: '請作者喝一杯美式咖啡',
-    priceNtd: 60,
+    title: '請作者喝一杯飲品',
+    priceNtd: 30,
     desc: '感謝每一份鼓勵，支持站長持續整理免費開源的韌體、BLE 與 Edge AI 實戰筆記。',
     perks: [
       '數位內容贊助（無實體商品寄送）',
@@ -34,7 +34,7 @@ const tiers: DonateTier[] = [
     badge: '最受歡迎',
     icon: '⚡',
     title: '贊助知識雲與開發實驗',
-    priceNtd: 150,
+    priceNtd: 60,
     desc: '協助分攤開發板實驗環境、圖床與自動化腳本維護，讓技術手冊保持零門檻公開。',
     perks: [
       '數位內容贊助（無實體商品寄送）',
@@ -49,7 +49,7 @@ const tiers: DonateTier[] = [
     badge: '深度支持',
     icon: '🚀',
     title: '深度專題與開源專案贊助',
-    priceNtd: 500,
+    priceNtd: 100,
     desc: '支持完整端到端專題撰寫（含可編譯範例程式、SVG 架構圖與完整除錯流程）。',
     perks: [
       '數位內容贊助（無實體商品寄送）',
