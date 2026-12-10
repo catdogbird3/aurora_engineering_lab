@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -9,6 +10,19 @@ export interface RagChunk {
   section: string
   url: string
   snippet: string
+}
+
+export interface LatestArticle {
+  title: string
+  date: string
+  url: string
+  domain: string
+  tone: RagChunk['tone']
+}
+
+export interface RagDataPayload {
+  chunks: RagChunk[]
+  latestArticle: LatestArticle | null
 }
 
 function resolveDocsRoot(): string {
@@ -75,10 +89,58 @@ function walkMd(dir: string, out: string[] = []): string[] {
   return out
 }
 
-function buildRagChunks(): RagChunk[] {
+function collectGitDates(docsRoot: string): Map<string, { ts: number; date: string }> {
+  const map = new Map<string, { ts: number; date: string }>()
+  try {
+    const repoRoot = path.resolve(docsRoot, '..')
+    const raw = execSync(
+      'git -c core.quotepath=false log -n 300 --date=format:%Y-%m-%d --name-only --format="__COMMIT__:%ct|%ad" -- docs/',
+      { cwd: repoRoot, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] }
+    )
+    let curTs = 0
+    let curDate = ''
+    for (const line of raw.split(/\r?\n/)) {
+      const trimmed = line.trim()
+      if (!trimmed) continue
+      if (trimmed.startsWith('__COMMIT__:')) {
+        const parts = trimmed.slice('__COMMIT__:'.length).split('|')
+        curTs = Number(parts[0]) || 0
+        curDate = parts[1] || ''
+        continue
+      }
+      if (!trimmed.endsWith('.md') || !curDate) continue
+      const relPosix = trimmed.replace(/^docs\//, '')
+      if (!map.has(relPosix)) {
+        map.set(relPosix, { ts: curTs, date: curDate })
+      }
+    }
+  } catch {
+    // Fallback to filesystem mtime if git is unavailable
+  }
+  return map
+}
+
+function isArticlePage(relPosix: string): boolean {
+  if (relPosix === 'index.md' || relPosix.endsWith('/index.md')) return false
+  if (relPosix === 'platform/donate.md' || relPosix === 'platform/portfolio.md') return false
+  return true
+}
+
+function formatDateYmd(ms: number): string {
+  const d = new Date(ms)
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
+}
+
+function buildRagData(): RagDataPayload {
   const docsRoot = resolveDocsRoot()
   const files = walkMd(docsRoot)
+  const gitDates = collectGitDates(docsRoot)
   const chunks: RagChunk[] = []
+  let latestArticle: LatestArticle | null = null
+  let latestTs = -1
   let seq = 0
 
   for (const absFile of files) {
@@ -94,6 +156,27 @@ function buildRagChunks(): RagChunk[] {
 
     const { domain, tone } = classifyDomain(relPosix)
     const baseUrl = toUrl(relPosix)
+
+    if (isArticlePage(relPosix)) {
+      const gitMeta = gitDates.get(relPosix)
+      let ts = gitMeta ? gitMeta.ts : 0
+      let date = gitMeta ? gitMeta.date : ''
+      if (!gitMeta) {
+        const stat = fs.statSync(absFile)
+        ts = Math.floor(stat.mtimeMs / 1000)
+        date = formatDateYmd(stat.mtimeMs)
+      }
+      if (ts > latestTs) {
+        latestTs = ts
+        latestArticle = {
+          title: pageTitle,
+          date,
+          url: baseUrl,
+          domain,
+          tone,
+        }
+      }
+    }
 
     // Split by ## headings so every chunk points cleanly to its section
     const sections = raw.split(/\r?\n(?=##\s+)/)
@@ -128,16 +211,16 @@ function buildRagChunks(): RagChunk[] {
     }
   }
 
-  return chunks
+  return { chunks, latestArticle }
 }
 
-declare const data: RagChunk[]
+declare const data: RagDataPayload
 export { data }
 
 export default {
   watch: ['../../**/*.md'],
-  load(): RagChunk[] {
-    return buildRagChunks()
+  load(): RagDataPayload {
+    return buildRagData()
   },
 }
 

@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
 import { useData, useRouter, withBase } from 'vitepress'
-import { data as chunks, type RagChunk } from '../rag.data'
+import { data as ragData, type RagChunk } from '../rag.data'
+
+const chunks = ragData.chunks
+const latestArticle = ragData.latestArticle
 
 const WORKER_URL = 'https://aurora-rag-proxy.catdogbird3.workers.dev'
 
@@ -112,10 +115,33 @@ const relatedNotes = computed<RagChunk[]>(() => {
 })
 
 const quickPrompts = [
+  '目前最新文章與發布日期？',
   'BLE 封包與 DFU 學習路線？',
   'FreeRTOS 與 Zephyr 筆記差異？',
   'HandGestureGame 如何壓低延遲？',
 ]
+
+function pushLatestArticleReply() {
+  if (!latestArticle) return
+  messages.value.push({
+    id: `a-${Date.now()}`,
+    role: 'assistant',
+    text: `目前最新文章為 **${latestArticle.title}**，最新發布日期為 \`${latestArticle.date}\`，點擊下方卡片即可閱讀：`,
+    citations: [
+      {
+        id: 'latest-article',
+        domain: latestArticle.domain,
+        tone: latestArticle.tone,
+        title: latestArticle.title,
+        section: `最新發布日期：${latestArticle.date}`,
+        url: latestArticle.url,
+        snippet: '',
+      },
+    ],
+    badge: '最新文章資訊',
+  })
+  scrollToBottom()
+}
 
 function scrollToBottom() {
   nextTick(() => {
@@ -155,8 +181,18 @@ async function askQuestion(preset?: string) {
   })
   scrollToBottom()
 
+  const isLatestQuery = /最新(文章|發布|更新|一篇|筆記|日期)/.test(q)
+  if (isLatestQuery && latestArticle && !useAi.value) {
+    pushLatestArticleReply()
+    return
+  }
+
   const hits = searchChunks(q, 5)
   if (!hits.length) {
+    if (isLatestQuery && latestArticle) {
+      pushLatestArticleReply()
+      return
+    }
     messages.value.push({
       id: `a-${Date.now()}`,
       role: 'assistant',
@@ -188,8 +224,12 @@ async function askQuestion(preset?: string) {
       )
       .join('\n\n')
 
+    const latestContext = latestArticle
+      ? `\n\n【站內最新文章資訊】\n目前最新文章為「${latestArticle.title}」（領域：${latestArticle.domain}），最新發布日期為 ${latestArticle.date}。`
+      : ''
+
     const prompt = `你是 Aurora Engineering Lab 的技術知識雲小助手（使用繁體中文，語氣親切精簡）。
-請嚴格根據以下檢索到的站內筆記片段回答使用者問題，不要捏造未出現的數據或連結；最後可建議使用者閱讀對應編號的來源筆記。
+請嚴格根據以下檢索到的站內筆記片段回答使用者問題，不要捏造未出現的數據或連結；最後可建議使用者閱讀對應編號的來源筆記。${latestContext}
 
 【使用者問題】
 ${q}
@@ -300,6 +340,25 @@ ${contextText}`
             {{ useAi ? '🤖 AI 總結' : '⚡ 純檢索' }}
           </button>
         </div>
+
+        <button
+          v-if="latestArticle"
+          type="button"
+          class="rag-latest-bar"
+          :title="`點擊閱讀最新文章：${latestArticle.title}`"
+          @click="openChunk(latestArticle.url)"
+        >
+          <div class="rag-latest-row">
+            <span class="rag-latest-pill">NEW</span>
+            <span class="rag-latest-text">
+              目前最新文章為 <strong>{{ latestArticle.title }}</strong>
+            </span>
+          </div>
+          <div class="rag-latest-meta">
+            <span>最新發布日期：{{ latestArticle.date }}</span>
+            <span class="rag-latest-go">立即閱讀 →</span>
+          </div>
+        </button>
 
         <div ref="scrollEl" class="rag-body">
           <!-- Welcome / Context-Aware Related Notes -->
@@ -501,6 +560,65 @@ ${contextText}`
   background: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
   border-color: var(--vp-c-brand-1);
+}
+
+.rag-latest-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 14px;
+  border: none;
+  border-bottom: 1px solid var(--aurora-card-border);
+  background: rgba(14, 165, 233, 0.08);
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.rag-latest-bar:hover {
+  background: rgba(14, 165, 233, 0.14);
+}
+
+.rag-latest-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--vp-c-text-1);
+}
+
+.rag-latest-pill {
+  flex-shrink: 0;
+  margin-top: 1px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+  color: #ffffff;
+}
+
+.rag-latest-text strong {
+  color: var(--vp-c-text-1);
+  font-weight: 800;
+}
+
+.rag-latest-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  color: var(--vp-c-text-2);
+}
+
+.rag-latest-go {
+  font-family: var(--vp-font-family-base);
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
 }
 
 .rag-body {
