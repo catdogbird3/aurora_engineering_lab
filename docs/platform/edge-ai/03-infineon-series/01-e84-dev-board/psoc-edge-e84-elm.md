@@ -201,9 +201,9 @@ python -m serial.tools.list_ports -v
 ```
 
 ### 5.2 開啟串口終端機（`1000000` baud, `8N1`）
-使用 Python `miniterm`（加上 `--raw` 可正常顯示彩色文字、`--exit-char 3` 可用 `Ctrl + C` 退出）：
+使用 Python `miniterm`（建議在**獨立 PowerShell 視窗**開啟，避免在 IDE 內建終端機 ConPTY 下 `--raw` 卡住）：
 ```powershell
-python -m serial.tools.miniterm COM18 1000000 --eol CRLF --raw --exit-char 3
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "python -m serial.tools.miniterm COM18 1000000 --eol CRLF --raw"
 ```
 *(若使用 MobaXterm / Tera Term：選 Serial、`COM18`、Speed 手動填入 `1000000`、`8N1`、Flow control `None`。)*
 
@@ -216,7 +216,15 @@ python -m serial.tools.miniterm COM18 1000000 --eol CRLF --raw --exit-char 3
 3. **語音輸入（STT）**：按一下開發板 **`BTN1`** 開始錄音（對著板載 `MIC` 說英文），再按一次 **`BTN1`** 結束錄音，系統會自動轉文字並觸發 ELM 生成故事。
 4. **正確退出**：
    - 先輸入 `quit` 按 Enter 結束板子對話迴圈（會印出 `Goodbye!`）。
-   - 再按 **`Ctrl + C`**（若使用預設設定未加 `--exit-char 3`，需先切回**英文輸入法**再按 **`Ctrl + ]`**）即可退出 `miniterm`。
+   - 再切回**英文輸入法**按 **`Ctrl + ]`**（或直接關閉獨立視窗）即可退出 `miniterm`。
+
+### 5.4 提示詞實測技巧：單字 vs 完整句子（6.49M 微模型特性）
+實測發現，這顆 6.49M 參數的 INT4 微模型在輸入前會先串接系統提示詞與對話模板（單字輸入實際 `Prompt Tokens` 即達 `27`）：
+- 若只輸入單字（例如 `bird` 或 `cat`），主題權重太低，模型容易滑回訓練集中最常見的故事開頭（例如 *Tim and Mr. Bear*）。
+- 改輸入**完整句子**（例如 `Tell me a short story about a little blue bird.`，`Prompt Tokens = 38`）後，模型即可穩定圍繞小藍鳥生成完整故事（實測 `TTFT = 1.1s`、`Decode TPS = 13.18 tok/s`）。
+- 若要重置多輪對話上下文或微調輸出收斂程度，可使用內建斜線指令：`/reset`、`/params`、`/set temperature 0.3`。
+
+![ELM 單字與完整句子提示詞實測對比](/edge-ai/psoc-edge-elm/elm_prompt_comparison.png)
 
 ---
 
@@ -228,4 +236,5 @@ python -m serial.tools.miniterm COM18 1000000 --eol CRLF --raw --exit-char 3
 | `edgeprotecttools` 報錯不支援目標或驗證失敗 | 晶片為 `B0` 但未加 `--rev b0` | 指令加上 `-t pse8xs2 --rev b0` |
 | 燒錄完成但串口完全沒輸出或開機卡住 | 開發板仍處於出廠 **16 MB Quad Flash** 模式 | 依 **Step 3** 完成 **64 MB Octal Flash Provisioning** |
 | 串口印出亂碼 | Baud rate 設成 `115200` | ELM 韌體預設為 **`1000000` baud (1 Mbps)** |
-| `miniterm` 按 `Ctrl + ]` 無法退出 | 中文輸入法啟用中，送出了全形 `】` | 切回英文輸入法再按，或啟動時加上 `--exit-char 3` 改用 `Ctrl + C` 退出 |
+| `miniterm` 在 IDE 內建終端機卡死或 `Ctrl + ]` 無法退出 | ConPTY 下 `--raw`／`--exit-char 3` 衝突，或中文輸入法送出全形 `】` | 改用獨立 PowerShell 視窗／MobaXterm 開啟，退出時切回英文輸入法按 `Ctrl + ]` |
+| 輸入單字（如 `bird`、`cat`）卻生成不相干故事 | 6.49M 微模型單字權重不足，被預設先驗蓋過 | 改用完整英文句子提示（例如 `Tell me a short story about a little blue bird.`）並適時使用 `/reset` |
