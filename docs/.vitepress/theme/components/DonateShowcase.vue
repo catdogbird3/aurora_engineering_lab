@@ -42,7 +42,7 @@ const tiers: DonateTier[] = [
       '新台幣計價 · 信用卡 / ATM / 超商代碼',
     ],
     featured: true,
-    ecpayUrl: '',
+    ecpayUrl: 'https://p.ecpay.com.tw/DB4503C',
   },
   {
     id: 'deep',
@@ -56,7 +56,7 @@ const tiers: DonateTier[] = [
       '優先許願想看的技術主題或除錯實戰案例',
       '新台幣計價 · 綠界 ECPay 安全結帳',
     ],
-    ecpayUrl: '',
+    ecpayUrl: 'https://p.ecpay.com.tw/14B584B',
   },
 ]
 
