@@ -54,6 +54,9 @@ export default defineConfig({
   description: 'AI 工程實戰教學、韌體開發技術筆記、Edge AI 研究與技術知識庫平台',
   cleanUrls: true,
   lastUpdated: false,
+  sitemap: {
+    hostname: 'https://catdogbird3.github.io',
+  },
   markdown: {
     math: true,
     config(md) {
@@ -69,6 +72,12 @@ export default defineConfig({
   },
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: `${base}logo.png` }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: 'Aurora Engineering Lab' }],
+    ['meta', { property: 'og:title', content: 'Aurora Engineering Lab｜AI 工程實戰、韌體 BLE 與 Edge AI 知識庫' }],
+    ['meta', { property: 'og:description', content: 'AI 工程實戰教學、韌體開發技術筆記、PSOC™ Edge / Nuvoton / OpenMV / SELD 研究與技術知識庫平台' }],
+    ['meta', { property: 'og:image', content: 'https://catdogbird3.github.io/aurora-scenery.jpg' }],
+    ['meta', { name: 'keywords', content: 'Aurora Engineering Lab, Edge AI, 韌體工程, BLE, Zephyr, FreeRTOS, PSOC Edge, E84, SELD, AI 實戰' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;800&family=Quicksand:wght@600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap' }],
