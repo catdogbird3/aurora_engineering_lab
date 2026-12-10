@@ -50,7 +50,7 @@ description: "從 GitHub SAML SSO 授權、ModusToolbox 專案建立、64 MB Oct
 
 ## 三、Step 1：授權 GitHub SAML SSO 並 Clone 專案
 
-> **路徑長度警告**：Windows 有 260 字元路徑上限（`MAX_PATH`）。請將專案放在**短路徑**（例如 `D:\Firmware\Infineon\ELM` 或 `C:\nexus\ELM`），避免編譯時出現 `file not found`。
+> **路徑長度警告**：Windows 有 260 字元路徑上限（`MAX_PATH`）。請將專案放在**短路徑**（例如 `C:\nexus\ELM`），避免編譯時出現 `file not found`。
 
 ### 1.1 若遇到 GitHub 403 / SAML SSO 錯誤
 若 `git clone` 出現：
@@ -66,7 +66,7 @@ description: "從 GitHub SAML SSO 授權、ModusToolbox 專案建立、64 MB Oct
 
 ### 1.2 Clone 官方專案
 ```powershell
-git clone https://github.com/Infineon/nexus-conversational-ai-psoc-edge.git D:\Firmware\Infineon\ELM
+git clone https://github.com/Infineon/nexus-conversational-ai-psoc-edge.git C:\nexus\ELM
 ```
 
 ---
@@ -80,15 +80,15 @@ git clone https://github.com/Infineon/nexus-conversational-ai-psoc-edge.git D:\F
 ```powershell
 & "$env:USERPROFILE\ModusToolbox\tools_3.9\project-creator\project-creator-cli.exe" `
   --board-id KIT_PSE84_EVAL_EPC2 `
-  --app-path D:\Firmware\Infineon\ELM\psoc-edge-stt-elm `
-  --target-dir D:\Firmware\Infineon\ELM `
+  --app-path C:\nexus\ELM\psoc-edge-stt-elm `
+  --target-dir C:\nexus\ELM `
   --user-app-name elm_app `
   --use-modus-shell
 ```
 完成後會自動生成 `elm_app/`、`elm_app/bsps/TARGET_APP_KIT_PSE84_EVAL_EPC2/` 與 `mtb_shared/`。
 
 ### 2.2 指定 GCC 工具鏈路徑
-打開 `D:\Firmware\Infineon\ELM\elm_app\common_app.mk`，將 `CY_COMPILER_GCC_ARM_DIR` 指向本機的 `14.2.1/gcc`（注意使用正斜線 `/`）：
+打開 `C:\nexus\ELM\elm_app\common_app.mk`，將 `CY_COMPILER_GCC_ARM_DIR` 指向本機的 `14.2.1/gcc`（注意使用正斜線 `/`）：
 ```makefile
 CY_COMPILER_GCC_ARM_DIR?=C:/Users/<YOUR_USER>/Infineon/Tools/mtb-gcc-arm-eabi/14.2.1/gcc
 ```
@@ -96,11 +96,11 @@ CY_COMPILER_GCC_ARM_DIR?=C:/Users/<YOUR_USER>/Infineon/Tools/mtb-gcc-arm-eabi/14
 ### 2.3 編譯三核心韌體（CM33_s + CM33_ns + CM55）
 使用 ModusToolbox 內建的 `modus-shell` 執行編譯：
 ```powershell
-& "$env:USERPROFILE\ModusToolbox\tools_3.9\modus-shell\bin\bash.exe" -lc "cd /cygdrive/d/Firmware/Infineon/ELM/elm_app && make build -j8"
+& "$env:USERPROFILE\ModusToolbox\tools_3.9\modus-shell\bin\bash.exe" -lc "cd /cygdrive/c/nexus/ELM/elm_app && make build -j8"
 ```
 編譯成功後會產出最終合併燒錄檔：
-- `D:\Firmware\Infineon\ELM\elm_app\build\app_combined.hex`
-- Flash Loader：`D:\Firmware\Infineon\ELM\elm_app\bsps\TARGET_APP_KIT_PSE84_EVAL_EPC2\config\GeneratedSource\PSE84_SMIF.FLM`
+- `C:\nexus\ELM\elm_app\build\app_combined.hex`
+- Flash Loader：`C:\nexus\ELM\elm_app\bsps\TARGET_APP_KIT_PSE84_EVAL_EPC2\config\GeneratedSource\PSE84_SMIF.FLM`
 
 ---
 
@@ -120,8 +120,8 @@ $EPT = "$env:USERPROFILE\Infineon\Tools\ModusToolbox-Edge-Protect-Security-Suite
 
 ### 3.2 初始化 EPSS 工作區與建立金鑰 / CSR
 ```powershell
-mkdir D:\Firmware\Infineon\ELM\epss_prov
-cd D:\Firmware\Infineon\ELM\epss_prov
+mkdir C:\nexus\ELM\epss_prov
+cd C:\nexus\ELM\epss_prov
 
 # 1. 初始化工作區（若晶片為 B0 請加 --rev b0）
 & $EPT -t pse8xs2 --rev b0 init
@@ -147,11 +147,11 @@ cd D:\Firmware\Infineon\ELM\epss_prov
 1. 打開瀏覽器前往 **Infineon Edge Protect Signing Service**：`https://osts.infineon.com/epss/home` 並登入。
 2. 點選 **`+ Upload New Certificate Request`**。
 3. **MCU Revision** 選擇 **`PSOC Edge E8x2/E8x3/E8x5/E8x6`**。
-4. 上傳剛剛產生的 `D:\Firmware\Infineon\ELM\epss_prov\packets\oem_csr.bin` 並送出。
-5. 下載簽發後的 `.bin` 憑證，儲存為 `D:\Firmware\Infineon\ELM\epss_prov\keys\oem_cert.bin`。
+4. 上傳剛剛產生的 `C:\nexus\ELM\epss_prov\packets\oem_csr.bin` 並送出。
+5. 下載簽發後的 `.bin` 憑證，儲存為 `C:\nexus\ELM\epss_prov\keys\oem_cert.bin`。
 
 ### 3.4 修改 Policy 為 Octal Flash 並執行 Provisioning
-編輯 `D:\Firmware\Infineon\ELM\epss_prov\policy\policy_oem_provisioning.json`，找到 `external_flash` 區塊並修改如下：
+編輯 `C:\nexus\ELM\epss_prov\policy\policy_oem_provisioning.json`，找到 `external_flash` 區塊並修改如下：
 ```json
 "external_flash": {
   "smif_chip_select": { "value": 0 },
@@ -179,15 +179,15 @@ cd D:\Firmware\Infineon\ELM\epss_prov
 
 ### 方法 A：CLI 指令燒錄（推薦）
 ```powershell
-& "$env:USERPROFILE\ModusToolbox\tools_3.9\modus-shell\bin\bash.exe" -lc "cd /cygdrive/d/Firmware/Infineon/ELM/elm_app && make qprogram"
+& "$env:USERPROFILE\ModusToolbox\tools_3.9\modus-shell\bin\bash.exe" -lc "cd /cygdrive/c/nexus/ELM/elm_app && make qprogram"
 ```
 燒錄約需 3～4 分鐘，完成後會自動驗證並重啟開發板。
 
 ### 方法 B：使用 `mtb-programmer.exe` 圖形介面燒錄
 1. 開啟 `C:\Infineon\Tools\ModusToolboxProgtools-2.0\mtb-programmer\mtb-programmer.exe`。
 2. 選擇 **KitProg3** 裝置並點 **Connect**。
-3. 點 **Open** 載入 `D:\Firmware\Infineon\ELM\elm_app\build\app_combined.hex`。
-4. Flash Loader 選擇 `D:\Firmware\Infineon\ELM\elm_app\bsps\TARGET_APP_KIT_PSE84_EVAL_EPC2\config\GeneratedSource\PSE84_SMIF.FLM`。
+3. 點 **Open** 載入 `C:\nexus\ELM\elm_app\build\app_combined.hex`。
+4. Flash Loader 選擇 `C:\nexus\ELM\elm_app\bsps\TARGET_APP_KIT_PSE84_EVAL_EPC2\config\GeneratedSource\PSE84_SMIF.FLM`。
 5. 點 **Program** 開始燒錄。
 
 ---
@@ -228,7 +228,85 @@ Start-Process powershell -ArgumentList "-NoExit", "-Command", "python -m serial.
 
 ---
 
-## 八、常見問題排解 (Troubleshooting)
+## 八、原廠韌體與 SDK 記憶體安全 Bug 盤點與修復紀錄
+
+在對專案內各子目錄進行全面記憶體安全稽核後，我們整理出原廠應用層與底層 SDK 的潛在風險，並針對專案自有程式碼完成修復與重新編譯驗證（以下 `elm_app/proj_cm55/` 與範本 `psoc-edge-stt-elm/proj_cm55/` 共用相同原始碼，已同步更新）。
+
+### 8.1 專案應用層已修復問題（`proj_cm55/`）
+
+| 檔案 | 問題類型與原廠缺陷 | 修復方式 |
+| :--- | :--- | :--- |
+| `app/ifx_elm_ppl_io.c` | **Off-by-one 緩衝區溢位（高）**：`ifx_elm_ppl_base64_encode()` 迴圈條件為 `j + 4 <= out_max`，寫滿時 `out[j] = '\0'` 會越界寫入 1 byte，且缺乏空指標檢查 | 入口驗證 `out != NULL && out_max > 0` 與 `in != NULL && in_len > 0`，迴圈條件改為 `j + 4 < out_max` 保留 NUL 結尾空間 |
+| `app/ifx_elm_ppl_io.c` | **未檢查來源長度（高）**：`ifx_elm_ppl_write_record()` 直接將 `r->id_len`（`uint8_t` 最大 255）傳給 `memcpy`，若超過 `IFX_ELM_PPL_MAX_ID_LEN`（64）會造成越界讀取 | 加入 `buf == NULL \|\| r == NULL \|\| off < 0 \|\| r->id_len > IFX_ELM_PPL_MAX_ID_LEN` 檢查並回傳 `-1`（保留既有 3 參數簽章相容性） |
+| `ifx_stt_audio.c` | **ISR 共用狀態競態與指令重排（中）**：`proj_cm55` 啟用 `-Ofast`，但 ISR 共用的 `s_buf` 與 `s_max_samples` 非 `volatile`，啟停錄音時亦未停用 PDM 通道或進臨界區 | 引入 `cy_syslib.h`、將 `s_buf` 與 `s_max_samples` 改為 `volatile`；啟停前先呼叫 `Cy_PDM_PCM_DeActivate_Channel()`，並以 `Cy_SysLib_EnterCriticalSection()`／`ExitCriticalSection()` 與 `__DMB()` 保護狀態 |
+| `lwmem/lwmem.c` | **`size_t` 整數溢位繞回（中）**：`prv_alloc()` 與 `prv_realloc()` 的 `LWMEM_ALIGN(size) + LWMEM_BLOCK_META_SIZE` 在接近 `SIZE_MAX` 時會溢位；`lwmem_calloc_ex()` 的 `size * nitems` 亦無溢位檢查 | 在 `prv_alloc()`／`prv_realloc()` 加入 `size > (SIZE_MAX - LWMEM_BLOCK_META_SIZE - LWMEM_ALIGN_BITS)` 上限檢查；在 `lwmem_calloc_ex()` 加入 `nitems != 0 && size > (SIZE_MAX / nitems)` 防呆 |
+| `app/elm_stt_input.c` | **缺少空指標檢查（低）**：`elm_input_next()` 僅檢查 `bufsize == 0`，未驗證 `buf == NULL` | 入口條件改為 `if (buf == NULL \|\| bufsize == 0) return 0;` |
+
+#### 關鍵修復對照範例
+
+1. **Base64 結尾 NUL 越界保護（`app/ifx_elm_ppl_io.c`）**
+```c
+// Before: j 可能到達 out_max，導致 out[j] = '\0' 越界寫入 1 byte
+while (i < in_len && j + 4 <= out_max) { ... }
+out[j] = '\0';
+
+// After: 加入指標/容量驗證並嚴格保留 1 byte 給 '\0'
+if (out == NULL || out_max <= 0) { return 0; }
+if (in == NULL || in_len <= 0) { out[0] = '\0'; return 0; }
+while (i < in_len && j + 4 < out_max) { ... }
+out[j] = '\0';
+```
+
+2. **PDM 音訊 ISR 共用緩衝區臨界區保護（`ifx_stt_audio.c`）**
+```c
+static volatile uint32_t s_max_samples = 0U;
+static int16_t * volatile s_buf        = NULL;
+
+// 啟動錄音前先停用通道並以臨界區 + __DMB() 確保參數在 arm ISR 前落實
+Cy_PDM_PCM_DeActivate_Channel(PDM0, STT_PDM_CHANNEL_IDX);
+uint32_t intr_state = Cy_SysLib_EnterCriticalSection();
+s_recording   = false;
+s_write_idx   = 0U;
+s_isr_error   = false;
+s_max_samples = max_samples;
+s_buf         = buf;
+Cy_SysLib_ExitCriticalSection(intr_state);
+__DMB();
+s_recording = true;
+Cy_PDM_PCM_Activate_Channel(PDM0, STT_PDM_CHANNEL_IDX);
+```
+
+3. **`lwmem` 記憶體配置溢位檢查（`lwmem/lwmem.c`）**
+```c
+// prv_alloc() / prv_realloc()
+if (size == 0 || size > (SIZE_MAX - LWMEM_BLOCK_META_SIZE - LWMEM_ALIGN_BITS)) {
+    return NULL;
+}
+
+// lwmem_calloc_ex()
+if (nitems != 0 && size > (SIZE_MAX / nitems)) {
+    return NULL;
+}
+```
+
+### 8.2 原廠共享庫（`mtb_shared/`）潛在風險盤點（未修改第三方原始碼）
+
+> 原則上不直接修改 `mtb_shared/` 內的原廠 release 套件，以下紀錄供上游追蹤或量產審查時留意：
+
+| 套件／檔案 | 潛在風險說明 |
+| :--- | :--- |
+| `serial-memory` (`mtb_serial_memory.c`) | 奇數位址單 byte 讀取模擬路徑將 1-byte `buf` 與 `length + 1` 直接傳給 `Cy_SMIF_MemNumRead()`，可能造成 1 byte 越界寫入 |
+| `mtb-srf` (`mtb_srf.c`) | `mtb_srf_is_memory_ns_accessible()` 的 `start_addr + length` 存在 32-bit 溢位繞過 TrustZone 邊界檢查風險，跨區段檢查亦可能漏檢剩餘位元組；`mtb_srf_request_execute()` 未確認非安全端傳入的 vector 數量是否滿足預期 |
+| `ml-middleware` (`mtb_ml_model.cpp`)、`se-rt-services-utils` (`ifx_se_psacrypto_pqc.c`) | 部分模型初始化與金鑰匯入路徑存在 `calloc` 未判空或錯誤退出時未釋放先前配置記憶體的風險 |
+| `freertos` (`tasks.c`)、`mtb-dsl-pse8xxgp` (`viv_dc_os.c`) | `vTaskList()`、`vTaskGetRunTimeStats()`、`viv_os_sprint()` 使用無界 `strcpy`／`sprintf`／`vsprintf`，量產韌體建議停用或改用有界版本 |
+
+### 8.3 修復後建置驗證結果
+* 以 ModusToolbox `make build -j8` 完成 `proj_cm33_s`、`proj_cm33_ns`、`proj_cm55` 編譯及 `edgeprotecttools` 簽章合併，**全程零錯誤**，成功產出 `elm_app/build/app_combined.hex`（`36,274,919` bytes）。
+* 記憶體區段用量皆在安全範圍內：`CM55_DTCM_INTERNAL` 94%、`CM55_ITCM_INTERNAL` 13%、`PSRAM` 3%。
+
+---
+
+## 九、常見問題排解 (Troubleshooting)
 
 | 問題現象 | 可能原因 | 解決方式 |
 | :--- | :--- | :--- |
