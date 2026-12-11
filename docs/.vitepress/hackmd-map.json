@@ -30,7 +30,7 @@
     },
     "docs/platform/edge-ai-weekly.md": {
       "noteId": "exQq5nksTLW7CQcjtCxuCQ",
-      "hash": "1daa2028097795c4"
+      "hash": "d204e6b1ab149bdd"
     },
     "docs/platform/edge-ai/03-infineon-series/01-e84-dev-board/index.md": {
       "noteId": "ZLdfXBE7QcmZLPX7CkroAA",
@@ -71,6 +71,10 @@
     "docs/courses/firmware-ai-workflow/04-git-maturity-career.md": {
       "noteId": "6_HgW9cURPWFOHWVr_7gxw",
       "hash": "39d4442b2ff672cd"
+    },
+    "docs/platform/ai-daily.md": {
+      "noteId": "s1MLfRGiQ_mDD8ticu9g_Q",
+      "hash": "da059cf1fefe16ad"
     }
   }
 }
