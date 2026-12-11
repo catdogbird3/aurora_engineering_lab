@@ -37,6 +37,10 @@ const prompt01 = `請先以唯讀方式分析目前專案，不要修改任何�
 這個 DEMO 是要讓學員看到：AI 可以**先理解整個專案**（包含進入點、狀態機、Build System 與潛在風險），而不只是分析單一 Function。確認草稿無誤後，再寫入 `ARCHITECTURE.md`。
 :::
 
+### DEMO 1 操作畫面模擬（VS Code + Codex 唯讀分析）
+
+![DEMO 1 VS Code 與 Codex 唯讀分析大型專案示意](/courses/firmware-ai-workflow/demo1_codex_readonly.gif)
+
 ---
 
 ## 05｜DEMO 2：建立 AI 專案規則 `AGENTS.md`
@@ -81,4 +85,8 @@ const prompt01 = `請先以唯讀方式分析目前專案，不要修改任何�
 - **Validation**：明確區分單元測試與需要實機硬體才能測的項目。
 - **Security**：守住公司原始碼、憑證與燒錄部署的資安邊界。
 :::
+
+### DEMO 2 操作畫面模擬（AGENTS.md 護欄測試）
+
+![DEMO 2 AGENTS.md 專案規範與越權防護攔截示意](/courses/firmware-ai-workflow/demo2_agents_md.gif)
 

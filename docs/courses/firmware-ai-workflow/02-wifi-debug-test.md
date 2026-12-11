@@ -68,6 +68,10 @@ void wifi_process(void)
 
 這段是整個工作流中最關鍵的轉折點：讓學員親眼看到 AI 操作 Terminal、建立重現測試、讀取錯誤訊息、做最小範圍修改，再重新執行編譯與測試的閉環過程。
 
+### DEMO 3 操作畫面模擬（自動重現與最小修改閉環）
+
+![DEMO 3 Wi-Fi Driver 自動 Debug 與閉環驗證示意](/courses/firmware-ai-workflow/demo3_wifi_auto_debug.gif)
+
 ---
 
 ## 07｜DEMO 4：Test Case 與 AI Debug 的結合
@@ -92,6 +96,8 @@ void wifi_process(void)
 可點擊切換「修正前 / 修正後」的測試結果輸出：
 
 <TestDemoCompare />
+
+![DEMO 4 Test Case 驅動回歸測試與實機邊界示意](/courses/firmware-ai-workflow/demo4_test_case_loop.gif)
 
 ### 測試框架與實機邊界
 

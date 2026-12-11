@@ -34,6 +34,10 @@ git commit -m "Fix WiFi reconnect state transition"
 - 不可讓 AI 自行發布量產版本或未經審核直接燒錄。
 :::
 
+### DEMO 8 操作畫面模擬（Hotfix 分支、Diff 審查與 git bisect）
+
+![DEMO 8 Git Hotfix 分支保護與 git bisect 除錯示意](/courses/firmware-ai-workflow/demo8_git_hotfix.gif)
+
 ---
 
 ## 12｜進階：AI 自動化成熟度

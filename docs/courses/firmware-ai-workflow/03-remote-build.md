@@ -89,6 +89,10 @@ tmux attach -t firmware-build
 
 即使在外部網路不穩，也不會因為 SSH 斷線而中斷編譯流程。
 
+### DEMO 5 操作畫面模擬（Remote-SSH 與 tmux 工作階段）
+
+![DEMO 5 VPN Remote-SSH 連線與 tmux 防斷線示意](/courses/firmware-ai-workflow/demo5_remote_ssh_tmux.gif)
+
 ---
 
 ## 09｜DEMO 6：AI 自動編譯 Firmware
@@ -128,6 +132,10 @@ chmod +x build.sh
   button-label="複製 Prompt"
   :prompt="prompt03"
 />
+
+### DEMO 6 操作畫面模擬（pipefail 攔截與最小修補）
+
+![DEMO 6 遠端 build.sh pipefail 攔截錯誤與 AI 修補示意](/courses/firmware-ai-workflow/demo6_remote_build.gif)
 
 ---
 
@@ -175,4 +183,8 @@ Release/
 ::: info 為什麼要打包完整交付目錄？
 讓負責燒錄的同仁明確知道這個 `.bin` 對應哪個 Commit 版本、修改了什麼內容、以及通過了哪些測試，而不是收到一個來路不明的單一二進位檔。
 :::
+
+### DEMO 7 操作畫面模擬（跨主機 SCP 交付與 SHA-256 校驗）
+
+![DEMO 7 燒錄檔 SHA-256 校驗與 SCP 自動交付示意](/courses/firmware-ai-workflow/demo7_artifact_delivery.gif)
 
