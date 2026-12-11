@@ -55,6 +55,22 @@
     "docs/platform/edge-ai/03-infineon-series/01-e84-dev-board/psoc-edge-e84-voice-id.md": {
       "noteId": "i3NMqZkbQu61KbaxMCkBHg",
       "hash": "3f56c66147fcd859"
+    },
+    "docs/courses/firmware-ai-workflow/01-chatgpt-codex.md": {
+      "noteId": "eUzNpakXQnKiwseMFZqzHA",
+      "hash": "b7aa3be9fbb31ab2"
+    },
+    "docs/courses/firmware-ai-workflow/02-wifi-debug-test.md": {
+      "noteId": "uaswSoDnSeKT8NhUZ7X0nw",
+      "hash": "2389840e3a09b08e"
+    },
+    "docs/courses/firmware-ai-workflow/03-remote-build.md": {
+      "noteId": "eYDtpIjLTxugKZ3G8jAbjA",
+      "hash": "b849d63a590b372a"
+    },
+    "docs/courses/firmware-ai-workflow/04-git-maturity-career.md": {
+      "noteId": "6_HgW9cURPWFOHWVr_7gxw",
+      "hash": "39d4442b2ff672cd"
     }
   }
 }
