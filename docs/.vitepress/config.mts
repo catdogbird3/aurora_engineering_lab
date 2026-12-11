@@ -1,4 +1,4 @@
-import { defineConfig, type DefaultTheme } from 'vitepress'
+import { defineConfig, type DefaultTheme, type HeadConfig } from 'vitepress'
 import { buildDomainSidebar, buildProjectItems, domainLabelWithBadge } from './sidebar-builder.mts'
 
 function buildUnifiedCourseProjectsSidebar(active: 'starter' | 'course' | 'hgg' | 'a3c' | 'overview'): DefaultTheme.SidebarItem[] {
@@ -55,7 +55,26 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: false,
   sitemap: {
-    hostname: 'https://catdogbird3.github.io/aurora_engineering_lab',
+    hostname: 'https://catdogbird3.github.io/aurora_engineering_lab/',
+  },
+  transformHead({ pageData, title, description }) {
+    if (pageData.isNotFound) return
+    const siteBaseUrl = 'https://catdogbird3.github.io/aurora_engineering_lab/'
+    const cleanPath = pageData.relativePath
+      .replace(/(^|\/)index\.md$/, '$1')
+      .replace(/\.md$/, '')
+    const canonicalUrl = new URL(cleanPath, siteBaseUrl).toString()
+    const head: HeadConfig[] = [
+      ['link', { rel: 'canonical', href: canonicalUrl }],
+      ['meta', { property: 'og:url', content: canonicalUrl }],
+    ]
+    if (title) {
+      head.push(['meta', { property: 'og:title', content: title }])
+    }
+    if (description) {
+      head.push(['meta', { property: 'og:description', content: description }])
+    }
+    return head
   },
   markdown: {
     math: true,
@@ -78,6 +97,13 @@ export default defineConfig({
     ['meta', { property: 'og:description', content: 'AI 工程實戰教學、韌體開發技術筆記、PSOC™ Edge / Nuvoton / OpenMV / SELD 研究與技術知識庫平台' }],
     ['meta', { property: 'og:image', content: 'https://catdogbird3.github.io/aurora_engineering_lab/aurora-scenery.jpg' }],
     ['meta', { name: 'keywords', content: 'Aurora Engineering Lab, Edge AI, 韌體工程, BLE, Zephyr, FreeRTOS, PSOC Edge, E84, SELD, AI 實戰' }],
+    ['script', { type: 'application/ld+json' }, JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Aurora Engineering Lab',
+      url: 'https://catdogbird3.github.io/aurora_engineering_lab/',
+      description: 'AI 工程實戰教學、韌體開發技術筆記、Edge AI 研究與技術知識庫平台',
+    })],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;800&family=Quicksand:wght@600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap' }],
