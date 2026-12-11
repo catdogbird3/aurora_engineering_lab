@@ -43,6 +43,8 @@
 | **`antigravity-guide`** | 查詢 Antigravity IDE、CLI (`agy`)、快速鍵與官方功能導覽 | 「Antigravity IDE 有哪些快速鍵和編輯器整合功能？」 |
 | **`migrate-agent-settings`** | 把 Cursor、Claude Code、Codex 或 Gemini CLI 的設定一鍵遷移過來 | 「幫我把 `.cursorrules` 跟原本的設定遷移成 Antigravity Plugin」 |
 
+![Antigravity 必學內建 Skills 實戰示範](/edge-ai/ai-starter-pack/skill_demo.gif)
+
 ---
 
 ## 7.3 實戰斜線指令（Slash Commands）速查表
@@ -57,12 +59,15 @@
 * **`/goal`**：適合長時間（例如過夜）或目標明確的重型任務，要求 Agent 更徹底執行、直到目標完全達成才停止。
 * **`/boost`**：面對棘手 Bug、架構選型或效能瓶頸時，啟用深度思考、多角度策略規劃與嚴謹驗證。
 * **`/teamwork`**：大型任務需要多個自主代理平行分工、彼此協作時啟動。
+* **`/swarm`**：啟動協調者與多個擁有獨立工作區（`share`/`branch`）的 Worker，透過共享訊息板自動派工、接力回報與合流審查。
 
 ### 3. 上下文、自動化與特殊能力類
 * **`/compact`**：對話進行很久、Context 快塞滿時，主動壓縮並摘要目前上下文，釋放空間並保持專注。
 * **`/browser`**：需要 AI 操作真實瀏覽器、測試網頁 UI 或登入後動態頁面時使用。
 * **`/schedule`**：設定單次計時器或週期性背景執行排程。
 * **`/learn`**：當你剛剛糾正完 AI 的錯誤，或好不容易打通複雜的環境設定時，叫它把這套經驗持久化保存下來。
+
+![Antigravity 實戰斜線指令全流程示範](/edge-ai/ai-starter-pack/slash_commands_demo.gif)
 
 ---
 
