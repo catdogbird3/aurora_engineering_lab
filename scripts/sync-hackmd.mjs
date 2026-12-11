@@ -11,7 +11,8 @@ if (!TOKEN) {
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const MAP_PATH = path.join(ROOT, 'docs/.vitepress/hackmd-map.json')
-const SITE_BASE = 'https://catdogbird3.github.io'
+const SITE_BASE = 'https://catdogbird3.github.io/aurora_engineering_lab'
+const MAX_HACKMD_BYTES = 85_000
 
 const mapData = fs.existsSync(MAP_PATH)
   ? JSON.parse(fs.readFileSync(MAP_PATH, 'utf-8'))
@@ -48,7 +49,8 @@ function toLiveUrl(relPath) {
 function toHackmdMarkdown(raw, relPath) {
   const liveUrl = toLiveUrl(relPath)
   return raw
-    .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
+    .replace(/\r\n/g, '\n')
+    .replace(/^---\n[\s\S]*?\n---\n/, '')
     .replace(/<ArchitectureDiagram\s+kind=["']free-rag-failover["']\s*\/>/g, FAILOVER_MERMAID)
     .replace(
       /<(ArchitectureDiagram|InteractiveChecklist|PromptCard|TestDemoCompare|PortfolioShowcase|DigestCalendar|HomeInteractiveShowcase)[\s\S]*?\/>/g,
@@ -61,16 +63,69 @@ function toHackmdMarkdown(raw, relPath) {
     )
 }
 
+function fitForHackmdLimit(content, liveUrl) {
+  if (Buffer.byteLength(content, 'utf8') <= MAX_HACKMD_BYTES) {
+    return content
+  }
+
+  const notice =
+    `\n\n---\n\n> 📚 **篇幅精簡提示**：本文累計內容超過 HackMD 單頁容量上限（100 KB），此公開筆記僅自動同步最新章節；完整歷史歸檔與互動檢視請見線上版：[Aurora Engineering Lab](${liveUrl})\n`
+  const budget = MAX_HACKMD_BYTES - Buffer.byteLength(notice, 'utf8')
+
+  const sections = content.split(/\n(?=## )/)
+  if (sections.length > 1) {
+    let kept = sections[0]
+    for (let i = 1; i < sections.length; i++) {
+      const candidate = `${kept}\n${sections[i]}`
+      if (Buffer.byteLength(candidate, 'utf8') > budget) {
+        if (i === 1) {
+          // Even intro + first section exceeds budget; truncate cleanly below
+          kept = candidate
+        }
+        break
+      }
+      kept = candidate
+    }
+    if (Buffer.byteLength(kept, 'utf8') <= budget) {
+      return `${kept.trimEnd()}${notice}`
+    }
+    content = kept
+  }
+
+  const lines = content.split('\n')
+  const out = []
+  let bytes = 0
+  for (const line of lines) {
+    const lineBytes = Buffer.byteLength(line + '\n', 'utf8')
+    if (bytes + lineBytes > budget) break
+    out.push(line)
+    bytes += lineBytes
+  }
+  return `${out.join('\n').trimEnd()}${notice}`
+}
+
 function getChangedDocFiles() {
   try {
     const out = execSync('git diff --name-only --diff-filter=AM HEAD~1 HEAD -- "docs/**/*.md"', {
       cwd: ROOT,
       encoding: 'utf-8',
     })
-    return out
+    const files = out
       .split(/\r?\n/)
       .map((s) => s.trim().replace(/\\/g, '/'))
       .filter((s) => s.endsWith('.md') && !s.startsWith('docs/.vitepress/'))
+
+    // When the sync script itself changes, retry pending oversized digest pages
+    const scriptChanged = execSync('git diff --name-only HEAD~1 HEAD -- "scripts/sync-hackmd.mjs"', {
+      cwd: ROOT,
+      encoding: 'utf-8',
+    }).trim()
+    if (scriptChanged) {
+      for (const digest of ['docs/platform/ai-daily.md', 'docs/platform/edge-ai-weekly.md']) {
+        if (!files.includes(digest)) files.push(digest)
+      }
+    }
+    return files
   } catch {
     return []
   }
@@ -100,7 +155,13 @@ for (const relPath of changedFiles) {
   }
 
   const title = extractTitle(raw, relPath)
-  const content = toHackmdMarkdown(raw, relPath)
+  const rawConverted = toHackmdMarkdown(raw, relPath)
+  const content = fitForHackmdLimit(rawConverted, toLiveUrl(relPath))
+  if (content !== rawConverted) {
+    console.log(
+      `Trimmed ${relPath} for HackMD limit: ${Buffer.byteLength(rawConverted, 'utf8')} -> ${Buffer.byteLength(content, 'utf8')} bytes`
+    )
+  }
 
   // Safety: ONLY update or create notes mapped to docs/ in this repo.
   // Never delete any HackMD note and never touch unmapped private notes.
