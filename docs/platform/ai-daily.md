@@ -1,5 +1,104 @@
 # AI 技術知識日報
 
+## 2026-12-16｜小型語音、瀏覽器生成與實機 Agent 的部署界線
+
+### 今天最值得注意的重點
+
+首看 Phonon：新的小型英文語音模型提供 Raspberry Pi 5 單核心測試，讓端側語音產品有更具體的起點；但模型採非商用授權，不能直接當作商用產品方案。其次是 Ash 真實機器人展示：值得學的是資料與部署流程，不是把兩段成功影片解讀成量產可靠度。
+
+本期日期為 2026-12-16（Asia/Taipei），精選 4 則於 12 月 15 日發布的原始技術內容。Phonon 是先前主題的縮小模型重大更新；Ash 是既有模型的新實機展示。以下數據均標明來源性質，沒有把桌機 GPU 結果當成 MCU 或 NPU 可行性。
+
+### 1. Phonon 小模型：英文 TTS 縮到可認真評估端側部署
+
+**發生什麼**： Gradium 發布 4.5M、6.8M、13M 三款英文語音合成模型。不同於先前多語言擴展，這次重點是縮小模型；型號參數不含 2.7M 音訊 codec，4.5M 版本合計為 7.2M。
+
+**核心原理與證據**： 採因果 Transformer、知識蒸餾與縮小的解碼器。作者報告 4.5M 版本在 Raspberry Pi 5 單 CPU 核心達 9.6 倍即時生成速度、首段音訊延遲 12 ms；含 codec 的 q8 下載大小為 11.5 MB。這是作者測試，不等同應用端完整回應延遲，RAM 與功耗未報告。
+
+**限制與適用條件**： 這三款是英文模型，採 CC BY-NC 4.0 非商用授權。模型檔大小不等於執行時 RAM；Pi 5 結果也不能外推至 MCU。4.5M 版提供 9 個內建聲音。
+
+**實際可怎麼用**： 工程推論：適合先做 Linux 邊緣裝置的離線英文提示音原型，測試文字前處理、首音延遲與長句穩定性。正式產品仍需解決商用授權，並量測音訊緩衝、CPU 負載及整機功耗。
+
+來源：Gradium／Hugging Face 作者技術文章，2026-12-15。
+
+[https://huggingface.co/blog/phonon-small](https://huggingface.co/blog/phonon-small)
+
+官方程式庫；本期查核日 2026-12-16。
+
+[https://github.com/gradium-ai/xn-ptts](https://github.com/gradium-ai/xn-ptts)
+
+### 2. Diffusers.js：生成式影像、影片與音樂進入瀏覽器
+
+**發生什麼**： Hugging Face 推出 Diffusers.js 預覽版，透過 WebGPU 在瀏覽器本機執行多類擴散模型。它是新的 JavaScript 推論工具，不是單一新模型。
+
+**核心原理與證據**： 使用自訂 WebGPU kernels，支援 safetensors、GGUF 等權重格式，以及 LoRA、scheduler、CPU offload。官方表示目前涵蓋 8 個模型家族，並對選定 checkpoint 比較固定 seed 的瀏覽器與 Python pipeline 結果；這不代表所有模型組合都已相容。
+
+**限制與適用條件**： 目前為 0.0.1-preview.1，API 可能變動。部分示例首次下載需數 GB；需要支援 WebGPU 的瀏覽器與足夠記憶體。本文未提供可用來判定各類裝置效能的統一硬體基準，不能宣稱所有電腦皆即時。
+
+**實際可怎麼用**： 工程推論：適合建立不必架設推論伺服器的產品展示頁。先檢查 GPU 可用性，再下載模型；固定套件版本、序列化推論請求，使用後釋放 GPU 資源。本機推論也不等於網頁完全沒有遙測，仍應檢查網路行為。
+
+來源：Hugging Face 官方發布文章，2026-12-15。
+
+[https://huggingface.co/blog/diffusersjs](https://huggingface.co/blog/diffusersjs)
+
+官方程式庫；本期查核日 2026-12-16。
+
+[https://github.com/huggingface/diffusers.js](https://github.com/huggingface/diffusers.js)
+
+### 3. Ash 上真實機器手臂：小型 VLA 的部署證據與缺口
+
+**發生什麼**： Multiverse Computing 展示 Ash 在 SO-101 手臂執行放筆入杯、遞送點心兩項任務。這是 12 月初模型發布後的新實機展示：前方與腕部相機、文字指令輸入，由 Jetson Orin Nano Super 8GB 處理。
+
+**核心原理與證據**： Ash-DROID 為 1.51B 參數，相較 π0.5 的 3.62B 更小。任務資料結合模擬軌跡及影像重繪；不能稱為完全未用真實資料，因其一般 SO-101 微調曾用公開真實資料。新桌機對照測試在 RTX 5080 16GB、PyTorch BF16 下，決策延遲中位數為 Ash 78 ms、π0.5 131 ms。
+
+**限制與適用條件**： 文中 Jetson 的 230 ms／決策、21 W 整板功耗沿用先前測試，並非這兩段影片的新量測。尚無大量重複試驗成功率；特定 SO-101 微調 checkpoint 尚未公開。每次決策可產生一段動作，不能把決策頻率當作馬達伺服更新率。
+
+**實際可怎麼用**： 工程推論：適合作為 Linux 邊緣 GPU 的 VLA 原型參考，而不是 MCU 控制器替代品。保留獨立限位、急停與低階閉迴路；另外測試遮擋、物體位置偏移及相機延遲，才能知道展示成功能否轉成產品可靠度。
+
+來源：Multiverse Computing 作者實作報告，2026-12-15；其中引用的既有 Jetson 基準不是本日新實測。
+
+[https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm](https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm)
+
+官方基礎模型權重；不等於展示用微調版本，本期查核日 2026-12-16。
+
+[https://huggingface.co/MultiverseComputingCAI/Ash-DROID](https://huggingface.co/MultiverseComputingCAI/Ash-DROID)
+
+### 4. Nemotron Decision：Agent 不一定每一步都要生成長答案
+
+**發生什麼**： NVIDIA 發布 Nemotron 3.5 Decision 8B，輸入狀態、問題與候選選項，輸出各選項機率，用於 Agent 決策，而非逐字生成解釋。
+
+**核心原理與證據**： Fast 模式可共享狀態處理多個問題；Accurate 模式讓個別問題與狀態充分結合。官方文章引用 Decision Index 的單張 RTX PRO 6000 測試，決策延遲中位數為 18 ms。這是官方引用的基準，並非本報獨立重測，也不是整個 Agent 工作流程耗時。
+
+**限制與適用條件**： 8B 模型仍有明顯記憶體與運算需求。候選集合設計不良時，模型只能在錯誤選項中選擇；輸出的機率亦不能直接視為已校準的可靠度。不能單憑它批准高風險控制或外部操作。
+
+**實際可怎麼用**： 工程推論：可測試用於工具路由、文件重排、告警分類，把容易定義的選擇題與自由生成分開。先保留「未知／交人工」選項，再比較現有規則系統的錯誤率、拒答率與端到端延遲，避免只追求模型單次速度。
+
+來源：NVIDIA 官方技術文章，2026-12-15。
+
+[https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/)
+
+官方 NVFP4 模型權重；本期查核日 2026-12-16。
+
+[https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4)
+
+### 每日一個知識點｜信心分數不等於真實可靠度
+
+機率校準（probability calibration）是問：模型說「80% 有把握」的一群案例，實際是否約有 80% 正確？它不是保證某一筆答案有 80% 的客觀正確機率，也不是準確率的同義詞。
+
+例如語音設備將指令分成「開機」「關機」「未知」。模型在安靜環境很準，但遇到多人交談仍報出 0.95 的信心，便可能過度自信。此時單純設 0.9 門檻仍不安全；要用未參與調整的資料，分別檢查安靜、遠場與噪音條件下的誤接受。
+
+工程重點是為「不確定」留路：拒絕執行、要求重說或交人工。提高門檻通常會增加拒絕率；產品要同時衡量誤動作風險與使用者重試成本，不能只看一個平均準確率。以上為基礎概念與工程說明，並非上述模型新增實測結果。
+
+### 5–10 分鐘小練習｜設計一張決策驗收表
+
+必要條件：紙筆或試算表即可，不需下載模型、API 金鑰或付費服務；本報不代為執行任何付費操作。
+
+花 3 分鐘列出 10 個語音控制案例：4 個清楚指令、3 個多人交談或遠場案例、3 個無關聲音。先寫下正確動作或「應拒絕」，不要先看模型輸出。
+
+再花 3 分鐘定義兩種錯誤：該拒絕卻執行的「誤接受」，以及有效指令被拒絕的「誤拒絕」。標出哪種錯誤代價較高，並指定高風險操作必須二次確認。
+
+最後花 2 分鐘寫下驗收欄位：環境、正確標籤、模型選項、信心分數、是否執行、完整延遲。今天只完成測試設計；10 筆資料不足以證明校準或可靠度，後續需擴充成獨立且涵蓋真實環境的測試集。
+
+
 ## 2026-12-15｜語音 Agent、可驗證推論與手機多模態
 
 ### 今天最值得注意的重點
