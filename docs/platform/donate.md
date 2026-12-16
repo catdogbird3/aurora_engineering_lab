@@ -18,5 +18,5 @@ description: "支持免費開源的韌體工程、Edge AI 與開發實戰筆記�
 - **商品／服務性質**：本頁面所有贊助皆為 <strong>數位知識內容與開源技術筆記自願性贊助</strong>（非實體商品買賣，無需物流寄送）。
 - **計價幣別與收款方式**：所有金額皆以 <strong>新台幣（TWD / NT$）</strong> 計價，透過 <strong>綠界科技 ECPay 個人收款連結</strong> 處理安全結帳（支援信用卡、ATM 虛擬帳號、超商代碼等依綠界頁面開放之方式）。
 - **公開瀏覽權限**：全站技術筆記皆為公開可瀏覽內容，不因是否贊助而設有任何閱讀權限限制或登入牆。
-- **聯絡方式**：若對贊助款項或內容有任何疑問，歡迎透過 GitHub Repository（[catdogbird3/aurora_engineering_lab](https://github.com/catdogbird3/aurora_engineering_lab)）Issue 與站長聯繫。
+- **聯絡信箱（客服聯繫）**：[catdogbird3@gmail.com](mailto:catdogbird3@gmail.com)（對贊助款項或內容有任何疑問，亦可透過 GitHub Repository [catdogbird3/aurora_engineering_lab](https://github.com/catdogbird3/aurora_engineering_lab) Issue 與站長聯繫）
 

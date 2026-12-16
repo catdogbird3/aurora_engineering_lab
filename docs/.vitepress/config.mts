@@ -279,7 +279,7 @@ export default defineConfig({
     sidebarMenuLabel: '章節導覽',
     returnToTopLabel: '回到頂部',
     footer: {
-      message: 'Built with VitePress · Hosted on GitHub Pages · NT$0 Open-Source Stack',
+      message: 'Built with VitePress · Hosted on GitHub Pages · Contact: catdogbird3@gmail.com',
       copyright: 'Aurora Engineering Lab · 網站建立日期：2026-12-02',
     },
   },
