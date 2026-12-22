@@ -1,5 +1,73 @@
 # AI 技術知識日報
 
+## 2026-12-22｜端側推測解碼與硬體迴路驗證
+
+### 今天重點
+
+本期查核至 2026/12/22 上午，精選三則 12/21 原始發布；未湊足四則。首看 Microduck：AI 在 Jetson 上跑、物理世界在工作站模擬，是值得借鏡的硬體迴路驗證。其次看端側推測解碼：加速需要額外算力，不是所有小晶片都適用。
+
+### 1. Microduck：把 Agent 放進硬體迴路
+
+**發生什麼**： NVIDIA 公開 Isaac Sim 與 Microduck 原生 API 整合教學，讓同一應用接口取得相機、感測器狀態並發出動作。
+
+**原理與證據**： Jetson Orin Nano 執行 Agent、控制器及本地 Cosmos／Nemotron 模型；GPU 工作站模擬機器人和環境。作者展示坐下、站起、找藍球等任務，不是量產成功率測試。
+
+**限制**： 實體部署仍列為下一步；不能把模擬影片當真機驗證。未報告完整延遲、功耗與失敗率。
+
+**實際應用**： 工程推論：適合 Linux 邊緣機器人原型，先測指令解析、感測回授與停止條件；馬達閉迴路和緊急停止仍應獨立於語言模型。跨機 TCP 延遲也要納入測量。
+
+NVIDIA 作者教學｜2026-12-21
+
+[https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck](https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck)
+
+官方程式庫｜教學所連結版本，使用時固定 commit
+
+[https://github.com/NVIDIA-AI-IOT/Microduck-with-Jetson](https://github.com/NVIDIA-AI-IOT/Microduck-with-Jetson)
+
+### 2. LFM3 DFlash2：先草擬，再由目標模型驗證
+
+**發生什麼**： Liquid AI 12/21 公布文字與視覺語言模型的 DFlash2 drafter，針對四位元 LFM3 調整。
+
+**原理與證據**： 小型草稿模型先提議多個 token，再由目標模型驗證。官方索引內容指出 Apple 參考引擎需 M5／A19 或更新晶片的 Metal 4 Neural Accelerators；較少剩餘算力的 M4 另有 DSpark 選項。
+
+**限制**： 本次原文全文開啟失敗，僅核對到官方搜尋索引，因此不採用標題「最高 4.5 倍」作為已充分查證的效能結論。完整測試條件、峰值 RAM 與功耗尚待回查；亦不視為 MCU 可用方案。
+
+**實際應用**： 工程推論：已有相容設備時，可將 target-only 與 target＋drafter 放在相同量化、採樣、輸入長度下比較。不要只測短時間最高 tokens/s，還要量穩態溫度與首 token 延遲。
+
+Liquid AI 官方文章索引｜2026-12-21；全文取得受限
+
+[https://huggingface.co/blog/LiquidAI/lfm3-dflash2](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)
+
+官方參考引擎（文章索引提供）
+
+[https://github.com/Liquid4All/lfm3-metal](https://github.com/Liquid4All/lfm3-metal)
+
+### 3. Claude 5.6：視覺與程式能力，仍需分任務驗收
+
+**發生什麼**： Anthropic 12/21 發布 Opus 5.6、Sonnet 5.6，主打程式、分析與空間理解。
+
+**證據**： 官方 Terminal-Bench 4.1 表中，Opus 5.6 為 73.0%，前代 69.2%；Sonnet 5.6 為 67.9%，反低於前代 68.8%。報告通常採各模型最高 effort；這不是同硬體延遲實驗。
+
+**限制與應用**： 官方電路板馬達示範僅模擬，未實際製作。工程推論：可用於設計草案與測試案例，但需編譯、電氣規則檢查和實機量測驗收；不可從視覺展示推論電路可量產。換版前固定一組自家公開測試，逐項看回歸，不只看綜合榜單。
+
+Anthropic 官方公告｜2026-12-21
+
+[https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
+
+### 每日一個知識點：吞吐量不等於反應時間
+
+Throughput 是每秒處理多少工作；latency 是一次工作等多久。推測解碼可以一次確認多個 token，但還有草擬與驗證成本。就像一次搬十箱比較有效率，第一箱卻未必更早送達。
+
+語音產品尤其要分開量：使用者停止說話到第一段聲音的時間、後續播放是否斷續、整段完成時間。模型解碼很快，仍可能被 VAD 等待、網路或 TTS 緩衝拖慢。這是一般工程解釋，不是上述產品的實測結論。
+
+### 5–10 分鐘小操作：畫出延遲預算
+
+必要條件：紙筆或試算表，不需 API 或付費設備。
+
+選一個「說話後控制裝置」流程，分列收音／VAD、辨識、推理、命令傳輸、裝置回報與語音回應。先寫出每段想達到的時間，再將未知值標成待測，勿填成實測。
+
+比較兩個假設：推理從 400 ms 降為 200 ms；VAD 等待從 800 ms 降為 400 ms。其他部分相同時，後者節省更多，但可能截斷說話。驗收指標應同時包含端到端 p95 延遲、誤截斷率、錯誤動作率與取消成功率。這個練習用來找量測優先序，不代表可以直接縮短產品的安全等待。
+
 ## 2026-12-21｜音訊時間約束與可追蹤的 Agent
 
 ### 今天最值得注意的重點
