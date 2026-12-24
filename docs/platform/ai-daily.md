@@ -1,5 +1,85 @@
 # AI 技術知識日報
 
+## 2026-12-24｜語音框架成本與量化評測的公平比較
+
+### 今天重點
+
+最值得讀的是語音框架的資源實測：換框架之前，先分清「框架開銷」與「模型開銷」。另一個提醒是本地 LLM 量化：檔案更小、長文生成更快，都不代表你的短指令產品一定更好。
+
+查核日期：2026/12/24（台灣）。本期納入兩則 12/23 新實測與一則 12/21 官方更新作知識補充。近 24–48 小時未找到足夠可核對且不重複的第四則，因此不湊數。以下是技術文章與官方文件，不是已審查論文；工程建議另外標示。
+
+### 1. 語音 Agent 框架：少用 RAM，不等於整機只需這麼多 RAM
+
+**發生什麼**： Myned AI 於 12/23 公開四套語音框架比較，固定 Parakeet、Qwen／llama.cpp、Pocket TTS，讓框架各用兩個 CPU 核心；模型另行執行。測試機為 Google Cloud c3-highcpu-176，而非嵌入式開發板。
+
+**原理與證據**： 在約 600 ms 靜音結束規則下，HF Speech-to-Speech、LiveKit、Pipecat、Voice Pipes 的回覆首聲中位延遲依序為 2.41、1.92、2.18、1.93 秒；框架尖峰記憶體為 1,624、197、236、79 MiB。測試於 12/15–18 執行，主測試包含 3,734 個真實模型回合。
+
+**限制**： 作者也是 Voice Pipes 開發者。模型資源另計、僅英語、同機 WebSocket，非 WebRTC；部分停頓與插話是合成語音。「聽見問題」只要求逐字稿涵蓋至少七成問題用詞，不代表答案正確。並行測試用替身模型，不可當成整套 AI 的容量。
+
+**實際可怎麼用**： 工程推論：Linux 邊緣語音產品可借用其控制變因方法，不宜照排名選型。先固定音訊、模型及端點偵測，再分別量框架 RSS、模型 RAM、CPU 與端到端延遲。遠場、混響、多人同說和中文需另測；此結果不證明 MCU 能執行完整系統。
+
+Myned AI 作者實測文章｜2026-12-23
+
+[https://huggingface.co/blog/myned-ai/voice-frameworks-cpu-benchmark](https://huggingface.co/blog/myned-ai/voice-frameworks-cpu-benchmark)
+
+原始結果與重現程式庫｜實測 2026-12-15 至 12-18
+
+[https://github.com/myned-ai/voice-frameworks-cpu-benchmark/blob/main/docs/results.md](https://github.com/myned-ai/voice-frameworks-cpu-benchmark/blob/main/docs/results.md)
+
+[https://github.com/myned-ai/voice-frameworks-cpu-benchmark](https://github.com/myned-ai/voice-frameworks-cpu-benchmark)
+
+### 2. Clover-35B 量化實測：把「更快」拆成可驗證的條件
+
+**發生什麼**： 12/23 社群作者比較 Clover-35B-A3B-Preview 的 GGUF 量化與 Basalt NVFP4 執行路徑。模型總參數 35B、每次啟用約 3B；啟用量不是需儲存的完整權重大小。
+
+**原理與證據**： GGUF Q3_K_M 約 16 GB、IQ4_XS 約 18 GB。40 題 BFCL 中，Q3_K_M 為 75%、MXFP4_MOE 為 80%，託管 BF16 為 77.5%。只有兩題之差，不能認定量化提升能力。文章列出長輸出吞吐，但未清楚交代這組比較的完整硬體配置，因此不採用速度數字作硬體選型。
+
+**限制**： GGUF 開啟自我推測解碼，Basalt 則純自回歸；引擎和解碼方法同時變動，不是單一量化變因。程式題部分失敗來自評分容器缺依賴；樣本小、未提供足夠重複測試，不能把作者的 production 推薦直接視為普遍結論。
+
+**實際可怎麼用**： 工程推論：值得下載逐題紀錄作評測設計教材，而非先下載十幾 GB 權重。產品驗證應選自己的工具呼叫與程式片段，固定引擎、解碼、提示和依賴，再比較量化。權重以外還有 KV cache、工作區與作業系統；這類模型較適合有足夠 RAM 的工作站／Linux 邊緣主機，不能推論適合 MCU。
+
+Jason Xu 作者實測｜2026-12-23
+
+[https://huggingface.co/blog/jx25520/quantizing-clover-35b-for-local-performance](https://huggingface.co/blog/jx25520/quantizing-clover-35b-for-local-performance)
+
+逐題結果資料集｜隨文公開
+
+[https://huggingface.co/datasets/jx25520/clover-35b-quant-battery](https://huggingface.co/datasets/jx25520/clover-35b-quant-battery)
+
+### 3. 知識補充：Voxtral 3.1 的價值在串流控制，而非只多幾種語言
+
+**發生什麼**： Mistral 於 12/21 推出 Voxtral 3.1 音訊家族公開預覽。這比本期 48 小時窗口更早，特別標為補充；不是今天才發布。
+
+**原理與證據**： 官方新增可指定 2–5 個候選語言、離線說話者參考，以及即時 input_audio.flush_now／transcription.flush_done。Realtime 版本涵蓋 46 種語言與方言；官方宣稱 sub-500 ms，但發布說明未提供完整硬體、網路與延遲分布，不能當作產品保證。
+
+**限制**： 這是託管 API 公開預覽，不是已證明可在本地 NPU 運行的模型。語言支援不等於台灣口音、中英夾雜、遠場重疊語音已通過驗證。Flush 是要求處理已送出的音訊，不會憑空恢復尚未收到或被 VAD 截掉的語音。
+
+**實際可怎麼用**： 工程推論：按住說話、放開送出的裝置，可把明確按鍵事件與 flush 配對，並區分暫時逐字稿和完成事件。後端指令執行仍需去重與權限檢查；斷線要有本地提示或有限指令備援。未經核准的錄音不可直接上傳雲端。
+
+Mistral 官方發布說明｜2026-12-21
+
+[https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family/](https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family/)
+
+### 每日一個知識點：控制變因（Controlled Experiment）
+
+想知道「改 A 是否讓系統更好」，就應讓其餘條件盡量相同。韌體很熟悉這件事：同時改時脈、編譯器最佳化和 DMA 策略，即使快了，也不知道功勞屬於誰。
+
+AI 同樣如此。比較兩種量化時，若另一邊還換了引擎、開了推測解碼，量到的是整套配置差異，不是量化效果。這種混在一起的影響稱為混淆變因（confounder）。整套比較仍有產品價值，只是結論應寫成「配置 B 在這個工作負載更好」，不能寫成「某量化一定更好」。
+
+另一個陷阱是測量邊界：框架 RAM、模型 RAM、整機 RAM 是三件事。就像只量驅動程式的 buffer，不能宣稱那是整套韌體所需 RAM。把測量範圍畫清楚，往往比多跑一個排行榜更有用。
+
+### 5–10 分鐘小操作：替語音產品做一張公平測試卡
+
+必要條件：紙筆或試算表即可；不需 GPU、API 金鑰或付費服務。這是測試設計練習，不宣稱已完成實機驗證。
+
+第一步（2 分鐘）：選一個場景，例如中文語音開關燈。列出 5 句測試，包括句中停頓、改口、背景人聲、中英夾雜，以及說到一半取消。
+
+第二步（3 分鐘）：定義兩套配置，只更改一個變因，例如靜音等待 300 ms 與 600 ms；其他音訊、模型、採樣率與網路條件保持一致。數字是練習設定，不是通用最佳值。
+
+第三步（3 分鐘）：寫下必量欄位：句尾到首聲延遲、未說完就回覆次數、指令正確率、取消後誤執行次數、框架與模型各自尖峰 RAM。未實測欄位留空，不填估計值。
+
+最後問自己：若配置 A 快 200 ms，卻把「不要開燈」誤判成「開燈」，你還會選它嗎？速度不是唯一驗收條件。正式比較時再擴充樣本與重複次數，並用 p95 延遲看尾端卡頓，不能由這五句推估量產可靠度。
+
 ## 2026-12-23｜資料串流、生成訓練與多模態索引
 
 ### 今天重點
